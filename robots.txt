@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vansh287.github.io/portfolio/sitemap.xml
+Sitemap: https://vansh287.github.io/sitemap.xml

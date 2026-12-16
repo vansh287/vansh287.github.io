@@ -46,6 +46,14 @@ def build_jsonld(c):
         })
 
     person = c["person"]
+    # WebSite node: Google reads the site name shown above search results from
+    # this, on the domain's home page (so the site must live at the root).
+    graph.append({
+        "@type": "WebSite",
+        "name": c["meta"].get("site_name", person["name"]),
+        "alternateName": c["meta"].get("site_alt_names", []),
+        "url": c["meta"]["url"],
+    })
     graph.append({
         "@type": "Person",
         "name": person["name"],

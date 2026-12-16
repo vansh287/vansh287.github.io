@@ -2,10 +2,15 @@
   "_readme": "Everything on the site lives in this file. Edit it through the GUI (run 'Edit website.bat') or by hand, then run build.py. Type real characters (· – → &); they are escaped for you. Only fields ending in _html accept markup: <b>bold</b>, <i>italic</i>, <a class=\"inline\" href=\"...\">links</a>.",
   "meta": {
     "title": "Vansh Pandit · Computer vision",
+    "site_name": "Vansh Pandit",
+    "site_alt_names": [
+      "Vansh Pandit, personal website",
+      "vansh287.github.io"
+    ],
     "description": "Vansh Pandit is a BS-MS student in applied mathematics at IISER Thiruvananthapuram working in computer vision: segmentation, representation learning and generalisation. Most of the work so far has been in medical imaging, but the questions are not specific to medicine.",
     "og_description": "Computer vision: segmentation, representation learning, and whether a model still works on data it has never seen. Mostly medical imaging so far; open to the rest.",
-    "url": "https://vansh287.github.io/portfolio/",
-    "og_image": "https://vansh287.github.io/portfolio/og-image.png",
+    "url": "https://vansh287.github.io/",
+    "og_image": "https://vansh287.github.io/og-image.png",
     "last_updated": "September 2026",
     "footer_link_label": "Also written as a paper: Learning to See, Carefully",
     "footer_link_href": "paper.html",

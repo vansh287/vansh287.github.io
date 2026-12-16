@@ -129,4 +129,4 @@ Fonts rather than self-hosting them.
 ## Deploy
 
 Plain static files, served from `main` at
-[vansh287.github.io/portfolio](https://vansh287.github.io/portfolio/).
+[vansh287.github.io](https://vansh287.github.io/).
