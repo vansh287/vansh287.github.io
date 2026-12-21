@@ -143,9 +143,13 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   function run(){
     if(busy) return;
     busy = true;
-    p.classList.remove('run');
-    void p.offsetWidth;            /* restart the keyframes */
-    p.classList.add('run');
+    if(p.classList.contains('run')){
+      /* restart the keyframes a frame later rather than forcing a layout now */
+      p.classList.remove('run');
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ p.classList.add('run'); }); });
+    } else {
+      p.classList.add('run');
+    }
     setTimeout(function(){ busy = false; }, 2600);
   }
   run();
