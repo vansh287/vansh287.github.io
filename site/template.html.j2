@@ -412,6 +412,9 @@
 {%- if meta.footer_link_href %}
     <span><a class="altlink" href="{{ meta.footer_link_href|e }}">{{ meta.footer_link_label|e }} &rarr;</a></span>
 {%- endif %}
+{%- if meta.visits %}
+    <span class="visits" id="visits" data-key="{{ meta.visits.key|e }}" data-base="{{ meta.visits.base|e }}" title="Counted live since December 2026, starting from {{ meta.visits.base|e }}" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3C4.4 3 1.6 5.3.5 8c1.1 2.7 3.9 5 7.5 5s6.4-2.3 7.5-5C14.4 5.3 11.6 3 8 3Zm0 8.2A3.2 3.2 0 1 1 8 4.8a3.2 3.2 0 0 1 0 6.4Zm0-1.6a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2Z"/></svg><b></b> profile views</span>
+{%- endif %}
     <span>Last updated {{ meta.last_updated|e }}</span>
   </div>
 </footer>

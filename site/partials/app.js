@@ -194,3 +194,41 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     n.addEventListener('click', function(){ out.textContent = n.dataset.blurb; });
   });
 })();
+
+/* ---------- visit counter: a real count kept by a free counter service.
+   One browser adds at most one visit a day, so reloads don't inflate it, and
+   local previews never count. Nothing about the visitor is sent or stored
+   beyond the date of their last visit, in their own browser. If the service
+   is unreachable the counter simply stays hidden. ---------- */
+(function(){
+  var el = document.getElementById('visits');
+  if(!el || !window.fetch) return;
+  var base = parseInt(el.dataset.base, 10) || 0, out = el.querySelector('b');
+  var today = new Date().toISOString().slice(0, 10), seen = null;
+  try{ seen = localStorage.getItem('visited'); }catch(e){}
+  var count = location.hostname.slice(-10) === '.github.io' && seen !== today && !navigator.webdriver;
+  fetch('https://abacus.jasoncameron.dev/' + (count ? 'hit/' : 'get/') + el.dataset.key, {referrerPolicy:'no-referrer'})
+    .then(function(r){ return r.ok ? r.json() : r.status === 404 ? {value:0} : Promise.reject(); })
+    .then(function(d){
+      if(typeof d.value !== 'number') return;
+      if(count) try{ localStorage.setItem('visited', today); }catch(e){}
+      show(base + d.value);
+    }).catch(function(){});
+
+  function show(n){
+    var put = function(v){ out.textContent = Math.round(v).toLocaleString('en-IN'); };
+    el.hidden = false; put(n);
+    if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function(es){            /* counts up once, when first seen */
+      if(!es[0].isIntersecting) return;
+      io.disconnect();
+      var t0 = performance.now(), from = Math.max(0, n - 60);
+      (function step(now){
+        var p = Math.min(1, Math.max(0, (now - t0) / 1100));
+        put(from + (n - from) * (1 - Math.pow(1 - p, 3)));
+        if(p < 1) requestAnimationFrame(step);
+      })(t0);
+    });
+    io.observe(el);
+  }
+})();

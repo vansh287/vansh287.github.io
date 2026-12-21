@@ -651,6 +651,9 @@ footer{background:var(--band);color:var(--band-faint);font-size:.8rem;border-top
 footer .inner{padding-top:20px;padding-bottom:30px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 footer .altlink{color:var(--band-ink2);border-bottom:1px solid transparent;transition:color .16s,border-color .16s}
 footer .altlink:hover{color:var(--band-link);border-bottom-color:currentColor}
+footer .visits:not([hidden]){display:inline-flex;align-items:center;gap:6px}
+footer .visits svg{width:15px;height:15px;fill:var(--band-link)}
+footer .visits b{color:var(--band-ink);font-weight:600;font-variant-numeric:tabular-nums}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}

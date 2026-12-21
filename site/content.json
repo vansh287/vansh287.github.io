@@ -14,7 +14,11 @@
     "last_updated": "September 2026",
     "footer_link_label": "Also written as a paper: Learning to See, Carefully",
     "footer_link_href": "paper.html",
-    "og_image_alt": "Vansh Pandit, computer vision"
+    "og_image_alt": "Vansh Pandit, computer vision",
+    "visits": {
+      "key": "vansh287-github-io/visits",
+      "base": 400
+    }
   },
   "person": {
     "name": "Vansh Pandit",
