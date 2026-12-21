@@ -7,17 +7,31 @@ A single static page. No build step, no framework, no external requests.
 | `index.html` | The built site. **Generated — edit the content, not this file.** |
 | `site/content.json` | Every word on the site. |
 | `site/template.html.j2` | The page structure. |
-| `build.py` | Renders `content.json` + template → `index.html`. |
+| `site/partials/` | Styles, scripts and the two drawn figures. `scenes.js` (project drawings) and `figures.js` are copied to `js/` and load late. |
+| `build.py` | Renders `content.json` + template → `index.html`, and stamps the sitemap. |
 | `editor.py`, `site/editor.html` | The local editing app. |
 | `fonts/` | Gambetta (headings) and Switzer (text), Indian Type Foundry via Fontshare, free for commercial use. Self-hosted woff2. |
 | `img/vansh.jpg` | Portrait used in the introduction and the link-preview card. |
-| `figures/` | Figures from the HECKTOR paper, taken from the project repo (MIT). |
+| `figures/` | The original figures from the HECKTOR paper (MIT), linked from the redrawn versions on the page. |
 | `js/` | [COBE](https://github.com/shuding/cobe) and its WebGL layer `phenomenon`, self-hosted (12 KB together) for the globe. |
 | `og-image.html` → `og-image.png` | Source and output for the link-preview card. |
 | `robots.txt`, `sitemap.xml` | Crawl hints. |
 | `paper.html` | The paper edition — a second, standalone page linked from the footer. Hand-written, not generated. |
 
 ## Design notes
+
+**One idea: two ways of looking.** The tagline is *I teach machines to see*, so the page shows what a
+machine sees. Move over the photo and a lens shows its edges, found in the browser from the real
+pixels (blur, Sobel gradients, non-maximum suppression, coloured by direction). The project drawings
+follow the same rule: where one shows a computation, the computation is real.
+
+**Quiet, loud, quiet.** Text sections keep a heading rail on the left. Publication, Research and
+Where I've worked (`.wide`) take the full measure, because they carry pictures.
+
+**Figures are drawn in the page**, not pasted in, so they follow the theme and stay readable on a
+phone. The pipeline's wires are routed from where its boxes really are; the results can be ranked
+by the average or the weakest hospital. Chart colours are checked for colour-blind separation.
+
 
 Warm white ground, near-black ink, and a **single** accent — the ink blue `#1d4f91` — used
 only for links, small markers and the primary button. Gambetta sets the headings, Switzer

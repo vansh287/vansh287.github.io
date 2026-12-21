@@ -1,0 +1,25 @@
+{%- set R = f.results %}
+{%- macro pos(v, p) %}{{ '%.2f'|format((v - p.min) / (p.max - p.min) * 100) }}%{% endmacro %}
+    <figure class="fig" id="fig-results">
+      <div class="plate results">
+        <div class="resbar">
+          <ul class="key"><li><i class="dot avg"></i>{{ R.avg|e }}</li><li><i class="dot worst"></i>{{ R.worst|e }}</li></ul>
+          <div class="rank" role="group" aria-label="{{ R.rank|e }}" hidden><span aria-hidden="true">{{ R.rank|e }}</span><button type="button" data-by="worst" aria-pressed="true">{{ R.worst|lower|e }}</button><button type="button" data-by="avg" aria-pressed="false">{{ R.avg|lower|e }}</button></div>
+        </div>
+        <div class="panels">
+{%- for p in R.panels %}{% set two = p.rows[0].worst is defined %}
+          <table class="dots{% if not two %} one{% endif %}">
+            <caption>{{ p.title|e }} <span>{{ p.measure|e }}</span></caption>
+            <thead><tr><th scope="col"><span class="sr">Model</span></th><td></td><th scope="col">{{ 'Avg' if two else 'Index' }}</th>{% if two %}<th scope="col">Weak<span class="sr">est</span></th>{% endif %}</tr></thead>
+            <tbody>
+{%- for r in p.rows %}
+              <tr{% if r.pick %} class="pick"{% endif %} data-avg="{{ r.avg }}"{% if two %} data-worst="{{ r.worst }}"{% endif %}><th scope="row">{{ r.name|e }}{% if r.pick %}<span class="sr">, chosen</span>{% endif %}</th><td class="plot" aria-hidden="true">{% for t in p.ticks %}<i class="tick{% if p.chance is defined and t == p.chance %} chance{% endif %}" style="left:{{ pos(t, p) }}"></i>{% endfor %}{% if two %}<i class="span" style="left:{{ pos(r.worst, p) }};right:calc(100% - {{ pos(r.avg, p) }})"></i><i class="dot worst" style="left:{{ pos(r.worst, p) }}"></i>{% endif %}<i class="dot avg" style="left:{{ pos(r.avg, p) }}"></i></td><td class="n">{{ '%.2f'|format(r.avg) if two else '%.3f'|format(r.avg) }}</td>{% if two %}<td class="n">{{ '%.2f'|format(r.worst) }}</td>{% endif %}</tr>
+{%- endfor %}
+            </tbody>
+            <tfoot aria-hidden="true"><tr><td></td><td class="axis">{% for t in p.ticks %}<span style="left:{{ pos(t, p) }}">{{ ('%.2f'|format(t)).lstrip('0') if not two else ('%.1f'|format(t)).lstrip('0') }}</span>{% endfor %}{% if p.chance is defined %}<em style="left:{{ pos(p.chance, p) }}">chance</em>{% endif %}</td><td></td>{% if two %}<td></td>{% endif %}</tr></tfoot>
+          </table>
+{%- endfor %}
+        </div>
+      </div>
+      <figcaption><p><b>{{ f.caption_lead|e }}</b> {{ f.caption_html }} <a class="inline" href="{{ f.original|e }}" target="_blank" rel="noopener">Original figure</a></p></figcaption>
+    </figure>

@@ -10,11 +10,11 @@
     "description": "Vansh Pandit is a BS-MS student at IISER Thiruvananthapuram working on computer vision and medical imaging: segmentation, ultrasound and PET/CT.",
     "og_description": "Computer vision: segmentation, representation learning, and whether a model still works on data it has never seen. Mostly medical imaging so far; open to the rest.",
     "url": "https://vansh287.github.io/",
-    "og_image": "https://vansh287.github.io/og-image.png?v=2",
+    "og_image": "https://vansh287.github.io/og-image.png?v=3",
     "last_updated": "September 2026",
     "footer_link_label": "Also written as a paper: Learning to See, Carefully",
     "footer_link_href": "paper.html",
-    "og_image_alt": "Vansh Pandit, computer vision",
+    "og_image_alt": "Vansh Pandit: half photograph, half the edges a vision network sees",
     "visits": {
       "key": "vansh287-github-io/visits",
       "base": 400
@@ -49,7 +49,10 @@
     "photo_offset": 0.025,
     "photo_zoom": 1.095,
     "cv_label": "CV on request",
-    "cv_href": "mailto:vansh23@iisertvm.ac.in?subject=CV%20request"
+    "cv_href": "mailto:vansh23@iisertvm.ac.in?subject=CV%20request",
+    "machine_on": "See it as a machine",
+    "machine_off": "Back to the photo",
+    "machine_caption": "Edges, coloured by direction. Vision networks learn these first."
   },
   "intro": {
     "paragraphs_html": [
@@ -183,25 +186,275 @@
     "figures": [
       {
         "caption_lead": "Figure 1.",
-        "caption_html": "The pipeline. Segmentation feeds both staging heads; the survival model deliberately does not use the masks. The flame marks a learned component, the blue tag marks a fixed rule with no training at all.",
+        "caption_html": "The pipeline, redrawn from the paper. Segmentation feeds both staging heads; the survival model never sees an image.",
         "alt": "Three-stage pipeline diagram. Stage one crops a co-registered PET/CT pair to 3.27 mm and segments the primary tumour and nodes with a five-fold nnU-Net, scored by Dice. Stage two derives nodal stage from six geometric features of the segmented nodes, including greatest diameter, count and laterality, through an ordinal gradient booster and a fixed PET activity gate at tau 2.5; tumour stage fuses an ImageNet-initialised ConvNeXt on a 140 mm crop with a gradient-boosted tabular model over seventeen shape and PET features, weighted 60 image to 40 tabular. Stage three predicts recurrence-free survival with a Cox proportional-hazards model over clinical variables and predicted stage only, with imaging deliberately excluded as scanner-dependent.",
         "fallback": "figures/pipeline.png",
         "width": 2839,
         "height": 1520,
         "srcset": "figures/pipeline-640.webp 640w, figures/pipeline-900.webp 900w, figures/pipeline-1400.webp 1400w, figures/pipeline-2000.webp 2000w",
         "zoom": "figures/pipeline-full.webp",
-        "zoom_label": "Open the pipeline diagram at full size"
+        "zoom_label": "Open the pipeline diagram at full size",
+        "native": "pipeline",
+        "original": "figures/pipeline-full.webp",
+        "pipeline": {
+          "hint": "Choose a step to see what it does and what it feeds.",
+          "legend": {
+            "learned": "Learned from data",
+            "rule": "Fixed rule, no training",
+            "out": "Prediction"
+          },
+          "lanes": {
+            "seg": "Find it",
+            "n": "Stage the nodes: measure, then a metabolic gate",
+            "t": "Stage the tumour: an image model, blended with a tabular one",
+            "s": "Predict recurrence"
+          },
+          "nodes": [
+            {
+              "id": "scan",
+              "kind": "data",
+              "title": "PET/CT scan",
+              "sub": "",
+              "say": "One head and neck scan: CT for the anatomy, PET for the metabolism, resampled onto the same grid."
+            },
+            {
+              "id": "crop",
+              "kind": "rule",
+              "title": "Crop",
+              "sub": "head and neck, 3.27 mm",
+              "say": "The scan is cropped to the head and neck around the active region, then resampled to 3.27 × 0.98 × 0.98 mm."
+            },
+            {
+              "id": "unet",
+              "kind": "learned",
+              "title": "nnU-Net",
+              "sub": "five folds, averaged",
+              "say": "Five networks, one per training fold. Their voxel probabilities are averaged instead of making one network larger."
+            },
+            {
+              "id": "masks",
+              "kind": "data",
+              "title": "Tumour and nodes",
+              "sub": "",
+              "say": "Two outlines, the primary tumour and the involved lymph nodes. Both staging heads start here."
+            },
+            {
+              "id": "geom",
+              "kind": "rule",
+              "title": "Six measurements",
+              "sub": "size, count, side",
+              "say": "Six numbers read off the segmented nodes: presence, greatest diameter, volume, count, and two that describe which side they sit on."
+            },
+            {
+              "id": "ord",
+              "kind": "learned",
+              "title": "Ordinal model",
+              "sub": "gradient boosting",
+              "say": "A small gradient-boosted model turns the six numbers into a preliminary stage from N0 to N3."
+            },
+            {
+              "id": "gate",
+              "kind": "rule",
+              "title": "PET gate",
+              "sub": "SUV 2.5",
+              "say": "A fixed clinical threshold. If the nodes never reach an SUV of 2.5 on PET, the stage goes back to N0."
+            },
+            {
+              "id": "nst",
+              "kind": "out",
+              "title": "N stage",
+              "sub": "",
+              "say": "Nodal stage. This plain geometric head beat every image model we tried, on the average hospital and on the weakest one."
+            },
+            {
+              "id": "cnn",
+              "kind": "learned",
+              "title": "ConvNeXt",
+              "sub": "a 140 mm crop around the tumour",
+              "say": "An image network that starts from ImageNet weights and is fine-tuned on CT, PET and the tumour outline."
+            },
+            {
+              "id": "gb",
+              "kind": "learned",
+              "title": "Boosted trees",
+              "sub": "17 shape and PET features, plus clinical data",
+              "say": "A tabular model. Less accurate than the image network on its own, but steadier from one hospital to the next."
+            },
+            {
+              "id": "blend",
+              "kind": "rule",
+              "title": "60 : 40",
+              "sub": "image : tabular",
+              "say": "A fixed blend, so the prediction never rests on the image network alone. The weight was set before we tested alternatives."
+            },
+            {
+              "id": "tst",
+              "kind": "out",
+              "title": "T stage",
+              "sub": "",
+              "say": "Tumour stage, from T0 to T4."
+            },
+            {
+              "id": "clin",
+              "kind": "data",
+              "title": "Clinical data",
+              "sub": "",
+              "say": "Clinical variables, with a flag on every value that had to be filled in."
+            },
+            {
+              "id": "cox",
+              "kind": "learned",
+              "title": "Cox model",
+              "sub": "linear, no image features",
+              "say": "A linear survival model on the clinical data and the two predicted stages. Image features stay out because they depend on the scanner."
+            },
+            {
+              "id": "rfs",
+              "kind": "out",
+              "title": "Recurrence-free survival",
+              "sub": "",
+              "say": "A score that ranks patients by how long they are expected to stay free of recurrence."
+            }
+          ]
+        }
       },
       {
         "caption_lead": "Figure 2.",
-        "caption_html": "Why these components. Blue is the mean over held-out centres, orange is the worst one. Selecting on the worst centre instead of the mean is what put the geometric head and the linear survival model into the final pipeline.",
+        "caption_html": "Why these components, from the paper's tests on hospitals held out of training. The plain geometric head and the linear Cox model beat every higher-capacity model we tried. Rank by the average instead and the order below them changes: on the nodes, ConvNeXt falls from second to last.",
         "alt": "Three bar charts comparing candidate models for nodal staging, tumour staging and survival. Each candidate shows a blue bar for the mean over held-out centres and an orange bar for the worst held-out centre. The geometric nodal head, the ConvNeXt tumour model and the Cox survival model are outlined as the chosen components.",
         "fallback": "figures/model_comparison.png",
         "width": 1181,
         "height": 382,
         "srcset": "figures/models-640.webp 640w, figures/models-800.webp 800w, figures/models-1181.webp 1181w",
         "zoom": "",
-        "zoom_label": ""
+        "zoom_label": "",
+        "native": "results",
+        "original": "figures/models-1181.webp",
+        "results": {
+          "avg": "Average hospital",
+          "worst": "Weakest hospital",
+          "rank": "Rank by",
+          "panels": [
+            {
+              "title": "Nodal staging",
+              "measure": "balanced accuracy",
+              "min": 0.3,
+              "max": 0.75,
+              "ticks": [
+                0.3,
+                0.4,
+                0.5,
+                0.6,
+                0.7
+              ],
+              "rows": [
+                {
+                  "name": "Geometric head",
+                  "avg": 0.713,
+                  "worst": 0.615,
+                  "pick": true
+                },
+                {
+                  "name": "ConvNeXt",
+                  "avg": 0.58,
+                  "worst": 0.541
+                },
+                {
+                  "name": "DeiT",
+                  "avg": 0.591,
+                  "worst": 0.492
+                },
+                {
+                  "name": "MedViT",
+                  "avg": 0.587,
+                  "worst": 0.49
+                },
+                {
+                  "name": "MobileViT",
+                  "avg": 0.584,
+                  "worst": 0.484
+                }
+              ]
+            },
+            {
+              "title": "Tumour staging",
+              "measure": "balanced accuracy",
+              "min": 0.3,
+              "max": 0.75,
+              "ticks": [
+                0.3,
+                0.4,
+                0.5,
+                0.6,
+                0.7
+              ],
+              "rows": [
+                {
+                  "name": "ConvNeXt",
+                  "avg": 0.549,
+                  "worst": 0.408,
+                  "pick": true
+                },
+                {
+                  "name": "Boosted trees",
+                  "avg": 0.455,
+                  "worst": 0.373,
+                  "pick": true
+                },
+                {
+                  "name": "DeiT",
+                  "avg": 0.468,
+                  "worst": 0.361
+                },
+                {
+                  "name": "MobileViT",
+                  "avg": 0.439,
+                  "worst": 0.34
+                },
+                {
+                  "name": "MedViT",
+                  "avg": 0.444,
+                  "worst": 0.326
+                }
+              ]
+            },
+            {
+              "title": "Survival",
+              "measure": "concordance index",
+              "min": 0.48,
+              "max": 0.64,
+              "ticks": [
+                0.5,
+                0.55,
+                0.6
+              ],
+              "chance": 0.5,
+              "rows": [
+                {
+                  "name": "Cox",
+                  "avg": 0.622,
+                  "pick": true
+                },
+                {
+                  "name": "Survival forest",
+                  "avg": 0.602
+                },
+                {
+                  "name": "Extra-trees",
+                  "avg": 0.602
+                },
+                {
+                  "name": "Boosted survival",
+                  "avg": 0.588
+                },
+                {
+                  "name": "DeepSurv",
+                  "avg": 0.517
+                }
+              ]
+            }
+          ]
+        }
       }
     ],
     "bibtex": "@inproceedings{pandit2026geometry,\n  title     = {Geometry Meets Metabolism: Interpretable Segmentation, Staging, and Prognosis in Head and Neck PET/CT},\n  author    = {Pandit, Vansh and Shah, Ovais Iqbal and Jakhetiya, Vinit and Subudhi, Badri N.},\n  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026 Workshops and Challenges},\n  series    = {LNCS 17271},\n  publisher = {Springer Nature Switzerland},\n  year      = {2026},\n  url       = {https://papers.miccai.org/miccai-2026-sat/paper/HECKTOR_016.pdf}\n}"
@@ -222,7 +475,8 @@
           "CREATIS, Lyon (remote)",
           "Dec 2026 →"
         ],
-        "teaser": "tomo"
+        "teaser": "tomo",
+        "feature": true
       },
       {
         "title": "Reading ultrasound before it becomes a picture",
@@ -301,7 +555,7 @@
   "places": {
     "heading": "Where I've worked",
     "caption_lead": "Six places.",
-    "caption_idle": "Pick a place and the globe turns to it. Drag to spin it yourself.",
+    "caption_idle": "Pick a place and the globe turns to it, or drag to spin it yourself.",
     "map_alt": "Stylised map of the places Vansh has studied and worked: Lyon, Dresden, Kashmir, Jammu, Chennai and Thiruvananthapuram",
     "footnote": "Plotted loosely by geography, not to scale.",
     "nodes": [
@@ -314,7 +568,8 @@
         "home": false,
         "blurb": "Lyon, France. Master's thesis phase 1 on ultrasound tomography with CREATIS, remote, since December 2026.",
         "lat": 45.764,
-        "lng": 4.8357
+        "lng": 4.8357,
+        "side": "lb"
       },
       {
         "label": "Dresden",
@@ -325,7 +580,8 @@
         "home": false,
         "blurb": "Dresden, Germany. Quantitative ultrasound in QuantUS with TU Dresden, since March 2026.",
         "lat": 51.0504,
-        "lng": 13.7373
+        "lng": 13.7373,
+        "side": "rt"
       },
       {
         "label": "Jammu",
@@ -336,7 +592,8 @@
         "home": false,
         "blurb": "Jammu. PET/CT oncology pipelines at IIT Jammu for the MICCAI 2026 HECKTOR challenge.",
         "lat": 32.7266,
-        "lng": 74.857
+        "lng": 74.857,
+        "side": "lb"
       },
       {
         "label": "Kashmir",
@@ -347,7 +604,9 @@
         "home": false,
         "blurb": "Kashmir, home. The mountains everything else gets measured against.",
         "lat": 34.0837,
-        "lng": 74.7973
+        "lng": 74.7973,
+        "origin": true,
+        "side": "rt"
       },
       {
         "label": "Chennai",
@@ -358,7 +617,8 @@
         "home": false,
         "blurb": "Chennai. Statistical learning from scratch at IIT Madras, summer 2025.",
         "lat": 13.0827,
-        "lng": 80.2707
+        "lng": 80.2707,
+        "side": "r"
       },
       {
         "label": "Thiruvananthapuram",
@@ -369,7 +629,8 @@
         "home": true,
         "blurb": "Thiruvananthapuram, home base. BS-MS applied mathematics at IISER TVM, by the Arabian Sea.",
         "lat": 8.5241,
-        "lng": 76.9366
+        "lng": 76.9366,
+        "side": "lb"
       }
     ],
     "arcs": [

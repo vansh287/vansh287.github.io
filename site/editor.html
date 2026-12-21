@@ -360,8 +360,10 @@ const PAGES = {
     page('Photo', 'Drop in a new picture, then nudge the crop until your face sits well. The sliders show the crop that is actually in use, and every size the site needs is regenerated for you.',
       wrap,
       text('Alt text', C.person, 'photo_alt', {hint:'described for screen readers'}),
-      text('Caption, left', C.person, 'photo_caption_left'),
-      text('Caption, right', C.person, 'photo_caption_right')
+      text('Caption', C.person, 'photo_caption_right', {hint:'under the photo'}),
+      text('Caption, machine view', C.person, 'machine_caption', {hint:'shown while the photo is seen as edges; keep it to about 65 characters'}),
+      text('Button', C.person, 'machine_on', {hint:'turns the photo into the machine view'}),
+      text('Button, pressed', C.person, 'machine_off')
     );
 
     /* if there is no stored original, re-cropping cannot work — say so */
@@ -412,7 +414,7 @@ const PAGES = {
     cards(C.publication.glance, 'Row', (g) => [
       text('Label', g, 'label'), text('Value', g, 'value_html', {hint:HTML_HINT})
     ], {label:'', value_html:''}),
-    el('div', {class:'field'}, el('label', {}, 'Figure captions')),
+    el('div', {class:'field'}, el('label', {}, 'Figure captions'), el('p', {class:'hint'}, 'Figures 1 and 2 are drawn in the page. Their steps and numbers are in content.json, under publication.figures.')),
     cards(C.publication.figures, 'Figure', (f) => [
       text('Caption lead', f, 'caption_lead', {hint:'e.g. Figure 1.'}),
       area('Caption', f, 'caption_html'),
@@ -424,6 +426,7 @@ const PAGES = {
     text('Section heading', C.research, 'heading'),
     cards(C.research.items, 'Entry', (it) => [
       text('Title', it, 'title'),
+      check('Large picture across the page', it, 'feature'),
       lines('Paragraphs', it.paragraphs_html, it, 'paragraphs_html', {multiline:true, hint:HTML_HINT}),
       check('Ongoing', it, 'ongoing'),
       text('Ongoing label', it, 'ongoing_label', {hint:'defaults to “Ongoing”'}),
@@ -449,14 +452,13 @@ const PAGES = {
 
   places: () => page("Where I've worked", 'The globe. Latitude and longitude place each marker and decide where the globe turns when that button is pressed. The x/y numbers only position the flat map that is shown when a browser cannot do WebGL.',
     text('Section heading', C.places, 'heading'),
-    text('Lead line', C.places, 'globe_caption', {hint:'above the buttons'}),
-    text('Idle readout', C.places, 'caption_idle', {hint:'shown until a place is picked'}),
+    text('Lead line', C.places, 'caption_idle', {hint:'above the list of places'}),
     area('Globe description', C.places, 'globe_alt', {hint:'described for screen readers'}),
     area('Flat-map description', C.places, 'map_alt', {hint:'the WebGL fallback'}),
     text('Flat-map footnote', C.places, 'footnote'),
     cards(C.places.nodes, 'Place', (n) => [
       text('Label', n, 'label'),
-      area('Blurb', n, 'blurb', {hint:'shown when the place is picked'}),
+      area('Blurb', n, 'blurb', {hint:'the first sentence names the place and is not shown; the rest appears under its name'}),
       el('div', {style:'display:grid;grid-template-columns:1fr 1fr;gap:10px'},
         text('Latitude', n, 'lat', {hint:'-90 to 90'}),
         text('Longitude', n, 'lng', {hint:'-180 to 180'})),

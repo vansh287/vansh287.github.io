@@ -150,25 +150,159 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   ask();
 })();
 
-/* ---------- portrait: the detector pass, once on load and again on hover ---------- */
+/* ---------- portrait: the photo the way a machine starts to see it.
+   Real edge detection on the real picture, in the browser: blur, Sobel
+   gradients, keep the ridge of every edge, colour it by direction. It runs in
+   short slices after the page has loaded, so nothing waits for it. ---------- */
 (function(){
-  var p = document.getElementById('portrait');
-  if(!p || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var busy = false;
-  function run(){
+  var fig = document.getElementById('portrait');
+  if(!fig) return;
+  var frame = fig.querySelector('.frame'), img = frame.querySelector('img'), cv = fig.querySelector('.edges'),
+      line = fig.querySelector('.scanline'), ring = fig.querySelector('.lens'),
+      btn = document.getElementById('seebtn'), cap = document.getElementById('seecap'),
+      calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
+      machine = false, busy = true;
+
+  function edges(done){
+    var W = Math.round(Math.min(720, Math.max(480, frame.clientWidth * Math.min(1.6, devicePixelRatio || 1)))),
+        H = Math.round(W * 1105 / 880), n = W * H,
+        c = document.createElement('canvas'), x = c.getContext('2d', {willReadFrequently:true});
+    c.width = W; c.height = H;
+    x.drawImage(img, 0, 0, W, H);
+    var d = x.getImageData(0, 0, W, H), px = d.data,
+        g = new Float32Array(n), t = new Float32Array(n), gx = new Float32Array(n), gy = new Float32Array(n),
+        m = new Float32Array(n), r = new Float32Array(n), A = .0614, B = .2448, C = .3877;
+    var passes = [
+      function(y){ for(var i = y * W, e = i + W; i < e; i++) g[i] = .299 * px[i * 4] + .587 * px[i * 4 + 1] + .114 * px[i * 4 + 2]; },
+      function(y){ for(var o = y * W, u = 0; u < W; u++){
+        var l2 = u > 1 ? u - 2 : 0, l1 = u > 0 ? u - 1 : 0, r1 = u < W - 1 ? u + 1 : u, r2 = u < W - 2 ? u + 2 : W - 1;
+        t[o + u] = A * (g[o + l2] + g[o + r2]) + B * (g[o + l1] + g[o + r1]) + C * g[o + u]; } },
+      function(y){ var u2 = Math.max(0, y - 2) * W, u1 = Math.max(0, y - 1) * W, o = y * W, d1 = Math.min(H - 1, y + 1) * W, d2 = Math.min(H - 1, y + 2) * W;
+        for(var u = 0; u < W; u++) g[o + u] = A * (t[u2 + u] + t[d2 + u]) + B * (t[u1 + u] + t[d1 + u]) + C * t[o + u]; },
+      function(y){ if(y < 1 || y > H - 2) return;
+        for(var i = y * W + 1, e = i + W - 2; i < e; i++){
+          var a = g[i - W - 1], b = g[i - W], q = g[i - W + 1], f = g[i - 1], h = g[i + 1], j = g[i + W - 1], k = g[i + W], l = g[i + W + 1];
+          gx[i] = q + 2 * h + l - a - 2 * f - j; gy[i] = j + 2 * k + l - a - 2 * b - q; m[i] = Math.sqrt(gx[i] * gx[i] + gy[i] * gy[i]);
+        } },
+      function(y){ if(y < 1 || y > H - 2) return;
+        for(var i = y * W + 1, e = i + W - 2; i < e; i++){
+          if(m[i] < 20) continue;
+          var ax = Math.abs(gx[i]), ay = Math.abs(gy[i]), s;
+          s = ay < ax * .414 ? 1 : ax < ay * .414 ? W : gx[i] * gy[i] > 0 ? W + 1 : W - 1;
+          if(m[i] >= m[i - s] && m[i] >= m[i + s]) r[i] = Math.pow(Math.min(1, (m[i] - 20) / 130), .6);
+        } },
+      function(y){ for(var o = y * W, u = 0; u < W; u++){
+        var i = o + u, v = r[i];
+        if(u > 0 && u < W - 1 && y > 0 && y < H - 1) v += .3 * (r[i - 1] + r[i + 1] + r[i - W] + r[i + W]);
+        v += .3 * Math.max(0, Math.min(1, (m[i] - 30) / 330));
+        v = Math.min(1, v);
+        var w = gx[i] * gx[i] / (gx[i] * gx[i] + gy[i] * gy[i] + 1e-6);
+        w = Math.max(0, Math.min(1, .5 + (w - .5) * 1.5));             /* upright edges orange, level ones blue */
+        px[i * 4]     = 14 + (169 + 71 * w - 14) * v;
+        px[i * 4 + 1] = 17 + (209 - 55 * w - 17) * v;
+        px[i * 4 + 2] = 26 + (255 - 164 * w - 26) * v;
+      } }
+    ];
+    var pass = 0, y = 0;
+    (function slice(){
+      var t0 = performance.now();
+      while(pass < passes.length){
+        passes[pass](y);
+        if(++y === H){ y = 0; pass++; }
+        if((y & 7) === 0 && performance.now() - t0 > 5){ setTimeout(slice, 0); return; }
+      }
+      cv.width = W; cv.height = H;
+      cv.getContext('2d').putImageData(d, 0, 0);
+      done();
+    })();
+  }
+
+  function mask(v){ cv.style.webkitMask = cv.style.mask = v; cv.style.visibility = 'visible'; }
+  function ease(p){ return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+  function play(ms, step, end){
+    if(calm || !ms){ step(1); end(); return; }
+    var t0 = 0;
+    requestAnimationFrame(function f(now){
+      if(!t0) t0 = now;
+      var p = Math.min(1, (now - t0) / ms);
+      step(p);
+      if(p < 1) requestAnimationFrame(f); else end();
+    });
+  }
+
+  /* on load: a band of machine vision passes down the photo, then the detector locks on */
+  function scan(){
+    var locked = false;
+    function lock(){ if(!locked){ locked = true; fig.classList.remove('wait'); fig.classList.add('run'); } }
+    play(1500, function(p){
+      var h = frame.clientHeight, band = h * .36, y = -band + (h + band) * (.5 * p + .5 * ease(p));
+      mask('linear-gradient(to bottom,transparent,#000 70%) 0 ' + y + 'px / 100% ' + band + 'px no-repeat');
+      line.style.transform = 'translateY(' + (y + band) + 'px)';
+      line.style.opacity = p < 1 && y + band < h ? 1 : 0;
+      if(p > .62) lock();
+    }, function(){ lock(); busy = false; rest(); });
+  }
+
+  /* the lens follows a mouse; the button turns the whole photo, for touch and keyboard */
+  var L = {x:0, y:0, r:0, tx:0, ty:0, tr:0}, raf = 0;
+  function rest(){ if(machine) mask('none'); else { cv.style.visibility = 'hidden'; } }
+  function lens(){
+    raf = 0;
+    var k = calm ? 1 : .24;
+    L.x += (L.tx - L.x) * k; L.y += (L.ty - L.y) * k; L.r += (L.tr - L.r) * (calm ? 1 : .16);
+    var on = L.r > .8;
+    ring.style.opacity = on ? 1 : 0;
+    ring.style.width = ring.style.height = 2 * L.r + 'px';
+    ring.style.transform = 'translate(' + (L.x - L.r) + 'px,' + (L.y - L.r) + 'px)';
+    if(on) mask('radial-gradient(circle ' + L.r + 'px at ' + L.x + 'px ' + L.y + 'px,' +
+                (machine ? 'transparent calc(100% - 1px),#000' : '#000 calc(100% - 1px),transparent') + ')');
+    else rest();
+    if(Math.abs(L.tr - L.r) + Math.abs(L.tx - L.x) + Math.abs(L.ty - L.y) > .4) raf = requestAnimationFrame(lens);
+    else if(!L.tr) L.r = 0;
+  }
+  function aim(e, enter){
+    if(busy || e.pointerType === 'touch') return;
+    var b = frame.getBoundingClientRect();
+    L.tx = e.clientX - b.left; L.ty = e.clientY - b.top;
+    if(enter || !L.tr){ if(L.r < 1){ L.x = L.tx; L.y = L.ty; } L.tr = Math.min(104, b.width * .23); say(true); }
+    if(!raf) raf = requestAnimationFrame(lens);
+  }
+  function say(active){ cap.textContent = cap.getAttribute(active || machine ? 'data-machine' : 'data-photo'); }
+
+  function flip(){
     if(busy) return;
     busy = true;
-    if(p.classList.contains('run')){
-      /* restart the keyframes a frame later rather than forcing a layout now */
-      p.classList.remove('run');
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ p.classList.add('run'); }); });
-    } else {
-      p.classList.add('run');
-    }
-    setTimeout(function(){ busy = false; }, 2600);
+    var to = !machine;
+    L.tr = L.r = 0; ring.style.opacity = 0;
+    btn.setAttribute('aria-pressed', to);
+    btn.lastChild.textContent = btn.getAttribute(to ? 'data-on' : 'data-off');
+    play(760, function(p){
+      var h = to ? ease(p) : 1 - ease(p);
+      mask('linear-gradient(#000,#000) 0 0 / 100% ' + h * 100 + '% no-repeat');
+      line.style.transform = 'translateY(' + h * frame.clientHeight + 'px)';
+      line.style.opacity = p < 1 ? 1 : 0;
+    }, function(){ machine = to; busy = false; rest(); say(false); });
   }
-  run();
-  p.addEventListener('mouseenter', run);
+
+  if(!calm) fig.classList.add('wait');
+  var idle = window.requestIdleCallback || function(f){ setTimeout(f, 200); };
+  function begin(){
+    idle(function(){
+      try{
+        edges(function(){
+          fig.classList.add('see');
+          btn.hidden = false;
+          btn.addEventListener('click', flip);
+          frame.addEventListener('pointerenter', function(e){ aim(e, true); });
+          frame.addEventListener('pointermove', function(e){ aim(e, false); });
+          frame.addEventListener('pointerleave', function(){ L.tr = 0; say(false); if(!raf) raf = requestAnimationFrame(lens); });
+          scan();
+        });
+      }catch(err){ fig.classList.remove('wait'); fig.classList.add('run'); }
+    }, {timeout:1200});
+  }
+  if(img.complete && img.naturalWidth) begin();
+  else { img.addEventListener('load', begin, {once:true}); img.addEventListener('error', function(){ fig.classList.remove('wait'); }, {once:true}); }
 })();
 
 /* ---------- publication: fold the long summary, copy the BibTeX ---------- */

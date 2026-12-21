@@ -1,0 +1,24 @@
+{%- set P = f.pipeline %}
+    <figure class="fig" id="fig-pipeline">
+      <div class="plate pipe" data-pipe>
+        <svg class="wires" aria-hidden="true" focusable="false"></svg>
+        <div class="flow" role="group" aria-label="Diagram of the pipeline. Use the arrow keys to move between its steps.">
+{%- for key, text in P.lanes.items() %}
+          <p class="lane l-{{ key }}" style="grid-area:l{{ key }}">{{ text|e }}</p>
+{%- endfor %}
+{%- for n in P.nodes %}
+          <button type="button" class="node {{ n.kind }}" data-id="{{ n.id }}" style="grid-area:{{ n.id }}" data-say="{{ n.say|e }}" tabindex="{{ 0 if loop.first else -1 }}">
+{%- if n.id == 'scan' or n.id == 'masks' %}
+            <svg class="slice" viewBox="0 0 96 78" aria-hidden="true"><path class="body" d="M48 4C68 4 84 13 89 31c4 17-2 32-16 39-8 4-17 5-25 5s-17-1-25-5C9 63 3 48 7 31 12 13 28 4 48 4Z"/><path class="bone" d="M25 32c0-16 10-23 23-23s23 7 23 23"/><ellipse class="air" cx="47" cy="37" rx="6.5" ry="3.8"/><ellipse class="bone f" cx="48" cy="54" rx="9.5" ry="6.8"/>{% if n.id == 'scan' %}<circle class="hot" cx="58" cy="34" r="8"/><circle class="hot s" cx="73" cy="44" r="4.6"/><circle class="hot s" cx="22" cy="47" r="3.6"/>{% else %}<path class="mt" d="M52 28c5-3 12-1 14 4s-1 10-7 11-10-2-10-7c0-3 0-6 3-8Z"/><path class="mn" d="M69 41c3-2 8 0 8 4s-4 6-7 5-4-6-1-9Z"/><path class="mn" d="M20 44c3-1 6 1 5 4s-4 4-6 2-2-5 1-6Z"/>{% endif %}</svg>
+{%- endif %}
+            <b>{{ n.title|e }}</b>{% if n.sub %}<span>{{ n.sub|e }}</span>{% endif %}
+          </button>
+{%- endfor %}
+        </div>
+      </div>
+      <p class="say" id="pipe-say" aria-live="polite" data-hint="{{ P.hint|e }}">{{ P.hint|e }}</p>
+      <figcaption>
+        <p><b>{{ f.caption_lead|e }}</b> {{ f.caption_html }} <a class="inline" href="{{ f.original|e }}" target="_blank" rel="noopener">Original figure</a></p>
+        <ul class="key">{% for k in ('learned', 'rule', 'out') %}<li><i class="node {{ k }}"></i>{{ P.legend[k]|e }}</li>{% endfor %}</ul>
+      </figcaption>
+    </figure>

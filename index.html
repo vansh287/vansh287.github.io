@@ -22,14 +22,14 @@ if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)
 <meta property="og:title" content="Vansh Pandit · Computer vision · IISER Thiruvananthapuram" />
 <meta property="og:description" content="Computer vision: segmentation, representation learning, and whether a model still works on data it has never seen. Mostly medical imaging so far; open to the rest." />
 <meta property="og:url" content="https://vansh287.github.io/" />
-<meta property="og:image" content="https://vansh287.github.io/og-image.png?v=2" />
+<meta property="og:image" content="https://vansh287.github.io/og-image.png?v=3" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Vansh Pandit, computer vision" />
+<meta property="og:image:alt" content="Vansh Pandit: half photograph, half the edges a vision network sees" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Vansh Pandit · Computer vision · IISER Thiruvananthapuram" />
 <meta name="twitter:description" content="Computer vision: segmentation, representation learning, and whether a model still works on data it has never seen. Mostly medical imaging so far; open to the rest." />
-<meta name="twitter:image" content="https://vansh287.github.io/og-image.png?v=2" />
+<meta name="twitter:image" content="https://vansh287.github.io/og-image.png?v=3" />
 
 <link rel="preload" href="fonts/gambetta-700.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin />
@@ -185,6 +185,8 @@ if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)
   --on-accent:#ffffff;
   --warn:#b5541c;          /* the "unknown object" in the road teaser */
   --lock:#a9d1ff;          /* the detector box on the portrait, same in both themes */
+  --s-avg:#1d4f91;         /* chart series, stepped per theme and checked for colour-blind separation */
+  --s-worst:#b5541c;
 
   --band:#15161a;          /* contact + footer band */
   --band-ink:#ffffff;
@@ -222,6 +224,8 @@ if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)
   --accent-tint:#1a2432;
   --on-accent:#10131a;
   --warn:#e39a5b;
+  --s-avg:#6296e2;
+  --s-worst:#d9823a;
 
   --band:#1d2027;
   --band-ink:#f3f1eb;
@@ -248,6 +252,8 @@ if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)
     --accent-tint:#1a2432;
     --on-accent:#10131a;
     --warn:#e39a5b;
+    --s-avg:#6296e2;
+    --s-worst:#d9823a;
 
     --band:#1d2027;
     --band-ink:#f3f1eb;
@@ -467,28 +473,31 @@ p + p{margin-top:13px}
 }
 
 /* ===========================================================
-   INTRO
+   INTRO: the name at full size, and a photo you can look at the
+   way a machine does (app.js finds the edges in the real picture)
    =========================================================== */
-#intro{padding-top:clamp(62px,11vh,104px);padding-bottom:clamp(30px,4.5vw,48px)}
+#intro{padding-top:clamp(74px,11vh,104px);padding-bottom:clamp(34px,4.5vw,56px)}
 .introgrid{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,380px);
-  gap:clamp(28px,6vw,96px);align-items:center;
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,31vw,440px);
+  gap:clamp(32px,5vw,72px);align-items:start;
 }
+.introtext{display:flex;flex-direction:column}
 h1{
   font-family:var(--serif);font-weight:700;
-  font-size:clamp(2.2rem,4.7vw,4.3rem);line-height:1.02;letter-spacing:-.03em;
-  margin:0 0 12px;text-wrap:balance;
+  font-size:clamp(2.95rem,6.9vw,6rem);line-height:.98;letter-spacing:-.036em;
+  margin:-.07em 0 0 -.035em;
 }
 .role{
   font-family:var(--serif);font-style:italic;font-weight:400;
-  font-size:clamp(1.12rem,1.9vw,1.5rem);color:var(--ink2);margin-bottom:26px;
+  font-size:clamp(1.36rem,2.55vw,2.15rem);line-height:1.2;letter-spacing:-.01em;
+  color:var(--ink2);margin:clamp(10px,1.2vw,18px) 0 clamp(22px,2.5vw,34px);
 }
-.introtext .prose{max-width:58ch}
+.introtext .prose{max-width:57ch;font-size:clamp(1rem,1.16vw,1.0625rem)}
 .nowline{
   display:flex;align-items:baseline;gap:10px;
-  margin-top:22px;max-width:62ch;padding:12px 16px;
-  background:var(--paper2);border:1px solid var(--rule);
-  font-size:.94rem;color:var(--ink2);line-height:1.6;
+  margin-top:clamp(20px,2vw,28px);max-width:60ch;padding:14px 0;
+  border-block:1px solid var(--rule);
+  font-size:.96rem;color:var(--ink2);line-height:1.6;
 }
 .nowline b{color:var(--ink);font-weight:600}
 .nowline > span:last-child{flex:1 1 0;min-width:0}
@@ -496,8 +505,8 @@ h1{
   width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;
   align-self:flex-start;margin-top:.55em;
 }
-.introlinks{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:28px}
-.iconlinks{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px}
+.introlinks{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin-top:clamp(22px,2.2vw,30px)}
+.iconlinks{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px}
 .iconlinks a{
   display:inline-flex;align-items:center;gap:7px;padding:4px 0;
   font-size:.9rem;font-weight:500;color:var(--ink2);
@@ -508,13 +517,35 @@ h1{
 @media (hover:hover){.iconlinks a:hover{color:var(--accent);background-size:100% 1px}}
 .iconlinks svg{width:15px;height:15px;fill:currentColor;flex:none}
 
-.portrait{justify-self:end;width:100%;max-width:380px}
-.frame{position:relative;overflow:hidden;background:#101116 center/cover no-repeat;box-shadow:var(--shadow)}
-.frame img{width:100%;height:auto}
-.portrait figcaption{
-  margin-top:10px;font-size:.76rem;color:var(--faint);
-  display:flex;justify-content:space-between;gap:12px;
+.portrait{width:100%}
+.frame{position:relative;overflow:hidden;aspect-ratio:880/1105;background:#101116 center/cover no-repeat;box-shadow:var(--shadow)}
+.frame img,.edges{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+.edges{visibility:hidden}
+.scanline{
+  position:absolute;left:0;right:0;top:0;height:2px;margin-top:-1px;opacity:0;pointer-events:none;
+  background:var(--lock);box-shadow:0 -6px 22px 2px color-mix(in srgb,var(--lock) 55%,transparent);
 }
+/* the lens: a ring round the part of the photo shown as edges */
+.lens{
+  position:absolute;left:0;top:0;border-radius:50%;opacity:0;pointer-events:none;
+  border:1.5px solid var(--lock);box-shadow:0 10px 34px -8px rgba(5,8,16,.7);
+}
+@media (hover:hover){.see .frame{cursor:crosshair}}
+.portrait figcaption{
+  margin-top:12px;min-height:2.9em;font-size:.8rem;line-height:1.45;color:var(--faint);
+  display:flex;justify-content:space-between;align-items:flex-start;gap:8px 20px;
+}
+#seecap{max-width:42ch;text-wrap:pretty}
+#seebtn{
+  position:relative;flex:none;display:inline-flex;align-items:center;gap:7px;padding:1px 0 5px;margin-top:-1px;
+  font:600 .8rem/1.45 var(--sans);color:var(--accent);background:none;border:0;cursor:pointer;
+  background-image:linear-gradient(currentColor,currentColor);
+  background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;
+  transition:background-size .35s var(--ease);
+}
+#seebtn[hidden]{display:none}
+@media (hover:hover){#seebtn:hover{background-size:100% 1px}}
+#seebtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 
 /* the detector: thin box, heavier corners, a label that slides out */
 .detect{position:absolute;left:34%;top:44%;width:27%;height:28%;pointer-events:none}
@@ -526,64 +557,64 @@ h1{
 .detect i:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
 .detect .tag{
   position:absolute;left:0;bottom:calc(100% + 4px);
-  font:600 .66rem/1 var(--sans);letter-spacing:.03em;white-space:nowrap;
+  font:600 .68rem/1 var(--sans);letter-spacing:.03em;white-space:nowrap;
   background:var(--lock);color:#0b1a2e;padding:4px 6px;
 }
 .detect .tag b{font-weight:600;color:#33507a;font-variant-numeric:tabular-nums;margin-left:2px}
-.scan{
-  position:absolute;left:0;right:0;top:0;height:34%;pointer-events:none;opacity:0;
-  transform:translateY(-100%);
-  background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--lock) 20%,transparent) 78%,color-mix(in srgb,var(--lock) 80%,transparent));
-}
 @media (prefers-reduced-motion:no-preference){
   .pulse{animation:pulse 2.6s ease-out infinite}
   @keyframes pulse{
     0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 50%,transparent)}
     70%,100%{box-shadow:0 0 0 8px transparent}
   }
-  .portrait.run .scan{animation:scan 1.1s cubic-bezier(.45,0,.2,1) .4s both}
-  .portrait.run .detect{animation:lock 1.15s var(--ease) 1.05s both}
-  .portrait.run .detect .tag{animation:tagin .5s var(--ease) 1.95s both}
-  @keyframes scan{
-    0%{transform:translateY(-100%);opacity:1}
-    82%{opacity:1}
-    100%{transform:translateY(300%);opacity:0}
-  }
+  /* until the scan has passed, the detector has nothing to show */
+  .portrait.wait .detect{opacity:0}
+  .portrait.run .detect{animation:lock 1.1s var(--ease) both}
+  .portrait.run .detect .tag{animation:tagin .5s var(--ease) .85s both}
   @keyframes lock{
-    0%{left:5%;top:5%;width:90%;height:90%;opacity:0}
+    0%{left:6%;top:6%;width:88%;height:88%;opacity:0}
     18%{opacity:1}
-    100%{left:34%;top:44%;width:27%;height:28%;opacity:1}
+    100%{opacity:1}
   }
   @keyframes tagin{
     from{clip-path:inset(0 100% 0 0)}
     to{clip-path:inset(0 0 0 0)}
   }
 }
-
+@media (min-width:821px){
+  /* the links sit on the same line as the bottom of the photo */
+  .introgrid{align-items:stretch}
+  .introtext{padding-bottom:calc(2.9em * .8 + 12px)}
+  .introlinks{margin-top:auto;padding-top:clamp(22px,2.2vw,30px)}
+}
 @media(max-width:820px){
-  .introgrid{grid-template-columns:1fr;gap:26px}
-  .portrait{order:-1;max-width:230px;justify-self:start}
-  .portrait figcaption{display:none}
+  .introgrid{grid-template-columns:1fr;gap:18px}
+  .portrait{order:-1;max-width:460px}
+  .frame{aspect-ratio:1}
+  .detect{top:35.4%;height:35.2%}
 }
 @media (min-width:1000px){
-  #intro{padding-top:calc(var(--bar) + clamp(36px,7vh,84px));padding-bottom:clamp(36px,5vw,64px)}
+  #intro{padding-top:calc(var(--bar) + clamp(34px,6.4vh,64px));padding-bottom:clamp(40px,5vw,72px)}
 }
 
 /* ===========================================================
-   SECTIONS: a heading rail on the left from 1000px up
+   SECTIONS
+   Quiet ones keep a heading rail on the left from 1000px up. The three
+   that carry pictures (.wide) take the full measure under a large heading.
    =========================================================== */
-section.s{padding-top:clamp(56px,8vh,92px)}
+section.s{padding-top:clamp(60px,9vh,104px)}
 section.s::before,.news::before{
   content:'';display:block;height:1px;background:var(--ink);margin-bottom:14px;grid-column:1/-1;
 }
 .rail h2{
   font-family:var(--serif);font-weight:600;
-  font-size:clamp(1.5rem,2.8vw,2.05rem);line-height:1.14;letter-spacing:-.015em;
+  font-size:clamp(1.6rem,2.8vw,2.05rem);line-height:1.14;letter-spacing:-.015em;
   margin-bottom:clamp(22px,3.4vw,34px);text-wrap:balance;
 }
+.wide .rail h2{font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.04;letter-spacing:-.028em;margin-bottom:clamp(24px,3.4vw,46px)}
 @media (min-width:1000px){
-  section.s,.news{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:var(--gut)}
-  .rail h2{position:sticky;top:calc(var(--bar) + 24px);font-size:1.72rem;margin-bottom:0}
+  section.s:not(.wide),.news{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:var(--gut)}
+  section.s:not(.wide) .rail h2{position:sticky;top:calc(var(--bar) + 24px);font-size:1.72rem;margin-bottom:0}
   section.s::before{margin-bottom:22px}
 }
 
@@ -616,28 +647,24 @@ section.s::before,.news::before{
 }
 
 /* ---------- publication ---------- */
-.paper{
-  border:1px solid var(--rule);background:var(--card);box-shadow:var(--shadow);
-  padding:clamp(22px,3.4vw,38px);
-}
 .paper .venue{
-  display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:12px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:14px;
   font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);
 }
 .paper h3{
-  font-family:var(--serif);font-weight:600;font-size:clamp(1.22rem,2.3vw,1.75rem);
-  line-height:1.2;letter-spacing:-.014em;margin-bottom:9px;text-wrap:balance;
+  font-family:var(--serif);font-weight:600;font-size:clamp(1.42rem,2.9vw,2.5rem);
+  line-height:1.13;letter-spacing:-.02em;margin-bottom:14px;max-width:27em;text-wrap:balance;
 }
-.paper .authors{font-size:.92rem;color:var(--ink2);margin-bottom:20px}
+.paper .authors{font-size:1rem;color:var(--ink2)}
 .paper .authors .eq{color:var(--faint);font-size:.86em;margin-left:6px;white-space:nowrap}
 .paper .authors em{font-style:normal;font-weight:600;color:var(--ink)}
 .badge{
   display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:none;
   background:var(--accent-tint);color:var(--accent);padding:4px 10px;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);
 }
-.paperlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.paperbody{display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,19vw,236px);gap:clamp(20px,3.4vw,46px)}
-@media(max-width:820px){.paperbody{grid-template-columns:1fr}}
+.paperlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.paperbody{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:clamp(24px,3vw,38px)}
+@media (min-width:900px){.paperbody{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
 
 /* the long write-up folds away; without JavaScript it simply stays open */
 .more{display:grid;grid-template-rows:1fr}
@@ -654,74 +681,181 @@ section.s::before,.news::before{
 .morebtn[aria-expanded="true"] svg{transform:rotate(180deg)}
 @media (hover:hover){.morebtn:hover span{text-decoration:underline;text-underline-offset:3px}}
 
-.glance{border-top:1px solid var(--ink);padding-top:13px;align-self:start}
+.glance{align-self:start}
 .glance h4{
-  font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--faint);margin-bottom:13px;
+  font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:10px;
 }
-.glance dl{font-size:.84rem;line-height:1.5}
-.glance dt{
-  font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--faint);margin-top:11px;
-}
-.glance dt:first-of-type{margin-top:0}
-.glance dd{color:var(--ink2)}
+.glance dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;font-size:.9rem;line-height:1.45}
+.glance dl > div{border-top:1px solid var(--rule);padding:10px 0 12px}
+.glance dt{font-size:.76rem;font-weight:500;color:var(--faint);margin-bottom:1px}
+.glance dd{color:var(--ink2);text-wrap:pretty}
 .glance dd b{color:var(--ink);font-weight:600}
 
-figure.plate{margin-top:30px}
-figure.plate img{width:100%;height:auto;border:1px solid var(--rule);background:#fff}
-.zoom{display:block;position:relative;overflow:hidden}
-.zoom img{transition:transform .6s var(--ease),border-color .2s,filter .3s}
-:root[data-theme="dark"] figure.plate img{filter:brightness(.88)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) figure.plate img{filter:brightness(.88)}}
-@media (hover:hover){.zoom:hover img{transform:scale(1.015);border-color:var(--accent);filter:none}}
-.zoom .zoomtag{
-  position:absolute;right:10px;bottom:10px;
-  font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
-  background:var(--ink);color:var(--paper);padding:5px 10px;
-  opacity:0;transform:translateY(4px);transition:opacity .2s,transform .3s var(--ease);pointer-events:none;
+/* ---------- figures, drawn in the page so they follow the theme and stay readable ---------- */
+.fig{margin-top:clamp(34px,4.6vw,64px)}
+.plate{position:relative;background:var(--paper2);padding:clamp(18px,3.2vw,38px);container-type:inline-size}
+.fig figcaption{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 48px;margin-top:14px;
+  font-size:.9rem;line-height:1.6;color:var(--ink2);
 }
-.zoom:hover .zoomtag,.zoom:focus-visible .zoomtag{opacity:.92;transform:none}
-figure.plate figcaption{
-  margin-top:10px;font-size:.85rem;line-height:1.55;color:var(--ink2);max-width:76ch;
-}
-figure.plate figcaption b{color:var(--ink);font-weight:600}
+.fig figcaption p{max-width:68ch;text-wrap:pretty}
+.fig figcaption b{color:var(--ink);font-weight:600}
+.key{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.84rem;color:var(--ink2)}
+.key li{display:flex;align-items:center;gap:8px}
+.fig.plain img{width:100%;height:auto;background:#fff}
 
-/* ---------- work list: a drawn animation beside each project ---------- */
-.item{
-  display:grid;grid-template-columns:minmax(0,1fr);gap:14px;
-  border-bottom:1px solid var(--rule);padding:28px 0;position:relative;
+/* the pipeline: blue is learned, a ruler edge is a fixed rule, solid ink is a prediction */
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wires path{fill:none;stroke:var(--wire);stroke-width:1.5;transition:opacity .25s,stroke .25s}
+.wires path.tip{fill:color-mix(in srgb,var(--ink) 58%,var(--paper2));stroke:none;transition:opacity .25s,fill .25s}
+.flow{
+  position:relative;display:grid;gap:22px 26px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-areas:"lseg lseg" "scan crop" "unet masks" "ln ln" "geom ord" "gate nst" "lt lt" "cnn gb" "blend tst" "ls ls" "clin cox" "rfs rfs";
 }
-.sbody > .item:first-child{border-top:1px solid var(--rule)}
-.item::before{
-  content:'';position:absolute;top:0;bottom:0;left:calc(var(--pad) * -0.4);right:calc(var(--pad) * -0.4);
-  background:var(--paper2);opacity:0;transition:opacity .3s;z-index:-1;
+.lane{font-family:var(--serif);font-style:italic;font-size:1.06rem;line-height:1.3;color:var(--ink2);align-self:end;margin:0}
+.lane:not(:first-child){margin-top:26px}
+.wires path{--wire:color-mix(in srgb,var(--ink) 40%,var(--paper2))}
+.node{
+  position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;
+  min-height:70px;padding:11px 13px;text-align:left;font:inherit;color:var(--ink);
+  background:var(--paper);border:1px solid transparent;cursor:pointer;
+  transition:opacity .25s,border-color .2s,box-shadow .2s;
 }
-@media (hover:hover){.item:hover::before{opacity:.6}}
-.teaser{
-  position:relative;aspect-ratio:16/9;overflow:hidden;
-  background:var(--paper2);border:1px solid var(--rule);
-  transition:border-color .3s,transform .45s var(--ease),box-shadow .45s var(--ease);
+.node b{font-size:.94rem;font-weight:600;line-height:1.25}
+.node span{font-size:.8rem;line-height:1.35;color:var(--ink2)}
+.node.learned{background:color-mix(in srgb,var(--accent) 15%,var(--paper));border-color:color-mix(in srgb,var(--accent) 48%,transparent)}
+.node.rule{
+  border-color:color-mix(in srgb,var(--ink) 40%,transparent);padding-bottom:17px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 46%,transparent) 1px,transparent 1px) 7px 100%/8px 7px repeat-x var(--paper);
 }
+.node.out{background:var(--ink);color:var(--paper)}
+.node.out b{font-family:var(--serif);font-size:1.12rem;letter-spacing:-.005em}
+.node.data{border-color:var(--rule)}
+.slice{width:100%;max-width:92px;height:auto;margin:0 0 4px}
+.slice .body{fill:color-mix(in srgb,var(--ink) 14%,var(--paper))}
+.slice .bone{fill:none;stroke:color-mix(in srgb,var(--ink) 78%,var(--paper));stroke-width:3.4;stroke-linecap:round}
+.slice .bone.f{fill:color-mix(in srgb,var(--ink) 62%,var(--paper));stroke-width:1.6}
+.slice .air{fill:var(--paper)}
+.slice .hot{fill:var(--s-worst);filter:blur(2.2px)}
+.slice .hot.s{filter:blur(1.4px)}
+.slice .mt{fill:var(--s-worst)}
+.slice .mn{fill:var(--s-avg)}
+.pipe.sel .node:not(.on){opacity:.34}
+.pipe.sel .wires path:not(.on){opacity:.22}
+.wires path.on:not(.tip){stroke:var(--accent);stroke-width:2;stroke-dasharray:7 5;animation:flow .7s linear infinite}
+.wires path.tip.on{fill:var(--accent)}
+@keyframes flow{to{stroke-dashoffset:-12}}
+@media (hover:hover){.flow .node:hover{border-color:var(--accent)}}
+.flow .node.at{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent)}
+.say{
+  margin-top:0;padding:14px clamp(18px,3.2vw,38px) 16px;min-height:5.6em;
+  background:var(--paper2);border-top:1px solid var(--rule);
+  font-size:.95rem;line-height:1.55;color:var(--ink2);
+}
+/* on a phone the diagram is taller than the screen: the explanation stays in reach */
+@media (max-width:999px){.say{position:sticky;bottom:0;z-index:3;box-shadow:0 -14px 24px -18px rgba(0,0,0,.45)}}
+.say b{color:var(--ink);font-weight:600}
+.key i.node{min-height:0;width:26px;height:17px;padding:0;cursor:default}
+@container (min-width:840px){
+  .flow{
+    gap:16px 42px;grid-template-columns:repeat(6,minmax(0,1fr));
+    grid-template-areas:
+      "lseg lseg lseg lseg . ."
+      "scan crop unet masks . ."
+      "ln ln ln ln ls ls"
+      "geom ord gate nst clin ."
+      "lt lt lt lt cox rfs"
+      "cnn cnn blend tst cox rfs"
+      "gb gb blend tst cox rfs";
+  }
+  .flow .l-n,.flow .l-s{margin-top:52px}
+  .flow .l-t{margin-top:18px}
+  .node{min-height:78px;padding:12px 14px}
+  .node.rule{padding-bottom:18px}
+  .slice{max-width:96px}
+  .flow [data-id="blend"],.flow [data-id="tst"],.flow [data-id="rfs"]{align-self:center;min-height:92px}
+  .flow [data-id="cox"]{align-self:stretch}
+}
+@media (min-width:1000px){
+  /* wide enough for the explanation to sit in the open corner of the diagram */
+  #fig-pipeline{position:relative}
+  .say{
+    position:absolute;z-index:2;right:clamp(18px,3.2vw,38px);top:clamp(18px,3.2vw,38px);
+    width:calc((100% - 2*clamp(18px,3.2vw,38px) - 210px)/3 + 42px);
+    padding:0;background:none;border:0;min-height:0;font-size:1rem;
+  }
+}
+
+/* the results: how far each model falls from its average hospital to its weakest one */
+.resbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 28px;margin-bottom:clamp(20px,2.4vw,30px)}
+.rank{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:.86rem;color:var(--ink2)}
+.rank[hidden]{display:none}
+.rank button{
+  font:inherit;font-weight:500;color:var(--ink2);background:none;border:0;padding:5px 0 3px;cursor:pointer;
+  border-bottom:2px solid transparent;transition:color .2s,border-color .2s;
+}
+.rank button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+@media (hover:hover){.rank button:hover{color:var(--ink)}}
+.panels{display:grid;gap:34px 44px}
+@container (min-width:840px){.panels{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dots{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.3}
+.dots caption{text-align:left;font-family:var(--serif);font-weight:600;font-size:1.22rem;color:var(--ink);padding-bottom:8px}
+.dots caption span{font:400 .82rem/1 var(--sans);color:var(--faint);margin-left:5px}
+.dots thead th{font-weight:500;font-size:.76rem;color:var(--faint);text-align:right;padding-bottom:3px}
+.dots tbody th{font-weight:400;text-align:left;white-space:nowrap;width:1%;padding-right:14px;color:var(--ink2)}
+.dots .pick th,.dots .pick .n{color:var(--ink);font-weight:600}
+.dots .n{width:1%;text-align:right;padding-left:12px;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.dots .plot{position:relative;height:36px}
+.dots i{position:absolute;display:block}
+.dots .tick{top:0;bottom:0;width:1px;background:color-mix(in srgb,var(--ink) 11%,transparent)}
+.dots .tick.chance{width:0;background:none;border-left:1.5px dashed var(--faint)}
+.dots .span{top:50%;height:2px;margin-top:-1px;background:color-mix(in srgb,var(--ink) 30%,transparent);transition:background .2s}
+i.dot{display:block;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px var(--paper2);transition:transform .3s var(--ease)}
+.dots i.dot{top:50%;margin:-6px 0 0 -6px}
+i.dot.avg{background:var(--s-avg)}
+i.dot.worst{background:var(--paper2);border:3px solid var(--s-worst)}
+.dots tbody tr{position:relative}
+@media (hover:hover){
+  .dots tbody tr:hover th,.dots tbody tr:hover .n{color:var(--ink)}
+  .dots tbody tr:hover .span{background:var(--ink)}
+  .dots tbody tr:hover i.dot{transform:scale(1.25)}
+}
+.dots .axis{position:relative;height:24px;font-size:.74rem;color:var(--faint);font-variant-numeric:tabular-nums}
+.dots .axis span,.dots .axis em{position:absolute;top:5px;transform:translateX(-50%);font-style:normal}
+.dots .axis em{top:19px}
+.dots.one .axis{height:38px}
+
+/* ---------- work: the picture leads, the words explain it ---------- */
+.item{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
+.teaser{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--paper2)}
 .teaser canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-@media (hover:hover){.item:hover .teaser{border-color:color-mix(in srgb,var(--accent) 55%,var(--rule))}}
+html:not(.js) .teaser{display:none}
 .item h3{
-  font-family:var(--serif);font-weight:600;font-size:1.26rem;line-height:1.28;margin-bottom:8px;
-  transition:color .22s;text-wrap:balance;
+  font-family:var(--serif);font-weight:600;font-size:clamp(1.34rem,1.9vw,1.62rem);line-height:1.2;letter-spacing:-.012em;
+  margin-bottom:10px;text-wrap:balance;
 }
 .item .meta{
-  display:flex;flex-wrap:wrap;gap:3px 14px;margin-bottom:6px;
-  font-size:.76rem;font-weight:500;color:var(--faint);
+  display:flex;flex-wrap:wrap;gap:3px 14px;margin-bottom:7px;
+  font-size:.8rem;font-weight:500;color:var(--faint);
 }
-.itemlinks{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:.88rem;font-weight:600}
+.item .meta .now{color:var(--accent);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.item .meta .now::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.itemlinks{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px;font-size:.9rem;font-weight:600}
 .itemlinks a{color:var(--accent);border-bottom:1px solid transparent;transition:border-color .16s}
 @media (hover:hover){.itemlinks a:hover{border-bottom-color:currentColor}}
 @media (hover:hover){.itemlinks a:hover .arr{transform:translate(2px,-2px)}}
-.item .meta .now{color:var(--accent);font-weight:600;display:inline-flex;align-items:center;gap:6px}
-.item .meta .now::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
-@media (min-width:721px){
-  .item.has-teaser{grid-template-columns:clamp(210px,23vw,290px) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
-  .item.has-teaser .teaser{aspect-ratio:16/10;margin-top:4px}
+.work{display:grid;gap:clamp(46px,5.4vw,78px) clamp(28px,3.6vw,52px)}
+@media (min-width:760px){
+  .work{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feature{grid-column:1/-1;gap:24px}
+  .feature .teaser{aspect-ratio:2.5}
+  .feature .itembody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,3.6vw,52px)}
+  .feature h3{font-size:clamp(1.6rem,2.9vw,2.4rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:0}
+}
+@media (min-width:760px){
+  .sbody:not(.work) > .has-teaser{grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(24px,3.4vw,44px);align-items:start}
 }
 
 /* the flat map, kept as the fallback when WebGL is unavailable */
@@ -734,52 +868,38 @@ figure.plate figcaption b{color:var(--ink);font-weight:600}
 .map .home circle.c{fill:var(--accent);stroke:var(--accent)}
 .map .foot{fill:var(--faint);font-family:var(--sans);font-size:9px;font-style:italic}
 
-/* ---------- globe ---------- */
-.globewrap{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);
-  gap:clamp(20px,4vw,52px);align-items:center;
-  border:1px solid var(--rule);background:var(--paper2);
-  padding:clamp(16px,3vw,30px);
-}
-.globestage{position:relative;aspect-ratio:1;width:100%;max-width:440px;margin:0 auto}
-#globe{
-  width:100%;height:100%;display:block;
-  contain:layout paint size;opacity:0;transition:opacity .6s ease;cursor:grab;touch-action:pan-y;
-}
+/* ---------- places: a list on the left, the globe it steers on the right ---------- */
+.globewrap{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.globestage{position:relative;aspect-ratio:1;width:100%;max-width:640px;margin:0 auto}
+#globe,#routes{position:absolute;inset:0;width:100%;height:100%;display:block}
+#globe{contain:layout paint size;opacity:0;transition:opacity .6s ease;cursor:grab;touch-action:pan-y}
+#routes{pointer-events:none}
 #globe.on{opacity:1}
 #globe.dragging{cursor:grabbing}
 .globefallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .globefallback svg{width:100%;height:auto}
 .globewrap.live .globefallback{display:none}
-
-.placeslead{font-size:.95rem;color:var(--ink2);margin-bottom:16px;max-width:34ch}
-ul.placelist{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.placeslead{color:var(--ink2);margin-bottom:14px;max-width:44ch}
+.placelist{list-style:none;border-top:1px solid var(--rule)}
+.placelist li{border-bottom:1px solid var(--rule)}
 .placebtn{
-  display:inline-flex;align-items:center;gap:9px;
-  font:inherit;font-size:.85rem;font-weight:500;color:var(--ink2);
-  background:var(--paper);border:1px solid var(--rule);border-radius:999px;
-  padding:7px 15px 7px 12px;cursor:pointer;
-  transition:border-color .18s,color .18s,background .18s;
+  position:relative;display:grid;gap:1px;width:100%;padding:13px 0 14px;text-align:left;
+  font:inherit;color:var(--ink2);background:none;border:0;cursor:pointer;
 }
-@media (hover:hover){.placebtn:hover{border-color:var(--accent);color:var(--accent)}}
-.placebtn .dot{
-  width:7px;height:7px;border-radius:50%;background:var(--faint);
-  transition:background .18s,box-shadow .18s;flex:none;
+.placebtn .nm{font-family:var(--serif);font-weight:600;font-size:1.26rem;line-height:1.25;color:var(--ink);transition:color .2s,transform .4s var(--ease)}
+.placebtn .what{font-size:.92rem;line-height:1.5;text-wrap:pretty}
+.placebtn::before{
+  content:'';position:absolute;left:0;top:22px;width:8px;height:8px;border-radius:50%;background:var(--accent);
+  transform:scale(0);transition:transform .35s var(--ease);
 }
-.placebtn.home .dot{background:var(--accent)}
-.placebtn[aria-pressed="true"]{
-  border-color:var(--accent);background:var(--accent-tint);color:var(--accent);font-weight:600;
+.placebtn[aria-pressed="true"] .nm{color:var(--accent);transform:translateX(18px)}
+.placebtn[aria-pressed="true"]::before{transform:none}
+@media (hover:hover){.placebtn:hover .nm{color:var(--accent)}}
+@media (min-width:900px){
+  .globewrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,60px);align-items:center}
+  .globestage{margin:0 -20px 0 auto}
 }
-.placebtn[aria-pressed="true"] .dot{background:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
-.placebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-
-.mapcap{font-size:.88rem;color:var(--ink2);line-height:1.55;min-height:3.1em}
-#mapread{color:var(--accent)}
-
-@media(max-width:820px){
-  .globewrap{grid-template-columns:1fr;gap:22px}
-  .globestage{max-width:320px}
-}
+@media (max-width:899px){.globestage{order:-1;max-width:460px}}
 
 /* ---------- education / two-up ---------- */
 .twoup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(20px,3vw,44px)}
@@ -845,8 +965,8 @@ footer .altlink{color:var(--band-ink2);border-bottom:1px solid transparent;trans
 .arr{display:inline-block;width:.7em;height:.7em;margin-left:.18em;vertical-align:-.02em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
 /* small text links get a finger-sized hit area on touch screens, without moving anything */
 @media (pointer:coarse){
-  .itemlinks a,.cxlinks a,footer .altlink,.morebtn{position:relative}
-  .itemlinks a::after,.cxlinks a::after,footer .altlink::after,.morebtn::after{content:"";position:absolute;inset:-9px -6px}
+  .itemlinks a,.cxlinks a,footer .altlink,.morebtn,.rank button{position:relative}
+  .itemlinks a::after,.cxlinks a::after,footer .altlink::after,.morebtn::after,.rank button::after,#seebtn::after{content:"";position:absolute;inset:-9px -6px}
 }
 footer .visits:not([hidden]){display:inline-flex;align-items:center;gap:6px}
 footer .visits svg{width:15px;height:15px;fill:var(--band-link)}
@@ -857,14 +977,14 @@ footer .visits b{color:var(--band-ink);font-weight:600;font-variant-numeric:tabu
   html{scroll-behavior:auto}
 }
 @media print{
-  .top,#menu,#scrim,.teaser,.scan,.detect,.morebtn{display:none}
+  .top,#menu,#scrim,.teaser,.scanline,.lens,.edges,.detect,.morebtn,#seebtn,.globestage,.rank{display:none}
   .more{grid-template-rows:1fr!important}
   body::after{display:none}
-  .paper,.frame{box-shadow:none}
+  .frame{box-shadow:none}
   #contact,footer{background:#fff;color:#000}
   #contact h2,.mailbig{color:#000}
   #contact p,.cxlinks a{color:#333}
-  figure.plate,.item{break-inside:avoid}
+  .fig,.item{break-inside:avoid}
 }
 
 </style>
@@ -950,19 +1070,24 @@ footer .visits b{color:var(--band-ink);font-weight:600;font-variant-numeric:tabu
     <figure class="portrait" id="portrait">
       <div class="frame" style="background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAPAAwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDsWvo7Zo0nkSNpW2oHYAufQVK1ywPKgH61wN/KZLxrezsEaO2AJJfO4nnByen09Kmjl0y4t4ZpNMUtIgJHmNx7daq5Li0rn//Z)">
         <picture>
-          <source type="image/webp" sizes="(max-width:820px) 230px, (max-width:1180px) 32vw, 380px"
-                  srcset="img/vansh-340.webp 340w, img/vansh-460.webp 460w, img/vansh-560.webp 560w, img/vansh-880.webp 880w" />
+          <source type="image/webp" sizes="(max-width:500px) 92vw, (max-width:820px) 460px, (max-width:1420px) 31vw, 440px"
+                  srcset="img/vansh-340.webp 340w, img/vansh-460.webp 460w, img/vansh-560.webp 560w, img/vansh-700.webp 700w, img/vansh-880.webp 880w" />
           <img src="img/vansh-560.jpg"
-               srcset="img/vansh-340.jpg 340w, img/vansh-460.jpg 460w, img/vansh-560.jpg 560w, img/vansh-880.jpg 880w"
-               sizes="(max-width:820px) 230px, (max-width:1180px) 32vw, 380px"
+               srcset="img/vansh-340.jpg 340w, img/vansh-460.jpg 460w, img/vansh-560.jpg 560w, img/vansh-700.jpg 700w, img/vansh-880.jpg 880w"
+               sizes="(max-width:500px) 92vw, (max-width:820px) 460px, (max-width:1420px) 31vw, 440px"
                width="880" height="1105" alt="Portrait of Vansh Pandit"
                fetchpriority="high" decoding="async" />
         </picture>
         <!-- a detector pass that locks onto the face: the page's one signature moment -->
-        <span class="scan" aria-hidden="true"></span>
+        <canvas class="edges" aria-hidden="true"></canvas>
+        <span class="scanline" aria-hidden="true"></span>
+        <span class="lens" aria-hidden="true"></span>
         <span class="detect" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="tag">face <b>0.98</b></span></span>
       </div>
-      <figcaption><span>Vansh Pandit</span><span>Thiruvananthapuram, 2026</span></figcaption>
+      <figcaption>
+        <span id="seecap" data-photo="Thiruvananthapuram, 2026" data-machine="Edges, coloured by direction. Vision networks learn these first.">Thiruvananthapuram, 2026</span>
+        <button id="seebtn" type="button" aria-pressed="false" data-on="Back to the photo" data-off="See it as a machine" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5V2.5a1 1 0 0 1 1-1H5M11 1.5h2.5a1 1 0 0 1 1 1V5M14.5 11v2.5a1 1 0 0 1-1 1H11M5 14.5H2.5a1 1 0 0 1-1-1V11"/><circle cx="8" cy="8" r="2.4"/></svg><span>See it as a machine</span></button>
+      </figcaption>
     </figure>
   </div>
 </section>
@@ -999,15 +1124,17 @@ footer .visits b{color:var(--band-ink);font-weight:600;font-variant-numeric:tabu
 </section>
 
 <!-- ==================== PUBLICATION ==================== -->
-<section class="s wrap" id="publication">
+<section class="s wide wrap" id="publication">
   <div class="rail reveal"><h2>Publication</h2></div>
   <div class="sbody">
-  <article class="paper reveal">
-    <p class="venue"><span>MICCAI 2026 · HECKTOR Challenge</span><span class="badge">Ranked in the top 10 of the challenge</span></p>
-    <h3>Geometry Meets Metabolism: Interpretable Segmentation, Staging, and Prognosis in Head and Neck PET/CT</h3>
-    <p class="authors"><em>Vansh Pandit</em>*, Ovais Iqbal Shah*, Vinit Jakhetiya, Badri N. Subudhi <span class="eq">* equal contribution</span></p>
+  <article class="paper">
+    <header class="reveal">
+      <p class="venue"><span>MICCAI 2026 · HECKTOR Challenge</span><span class="badge">Ranked in the top 10 of the challenge</span></p>
+      <h3>Geometry Meets Metabolism: Interpretable Segmentation, Staging, and Prognosis in Head and Neck PET/CT</h3>
+      <p class="authors"><em>Vansh Pandit</em>*, Ovais Iqbal Shah*, Vinit Jakhetiya, Badri N. Subudhi <span class="eq">* equal contribution</span></p>
+    </header>
 
-    <div class="paperbody">
+    <div class="paperbody reveal">
     <div>
     <div class="prose">
       <p>The challenge pools head-and-neck PET/CT scans from several hospitals and asks three clinical questions at once: outline the primary tumour and the involved lymph nodes, assign the tumour and nodal stage, and predict recurrence-free survival. We built one pipeline for all three, and designed every component for <b>stability across centres</b> rather than for the leaderboard.</p>
@@ -1039,63 +1166,147 @@ footer .visits b{color:var(--band-ink);font-weight:600;font-variant-numeric:tabu
     <aside class="glance">
       <h4>At a glance</h4>
       <dl>
-        <dt>Venue</dt>
-        <dd>MICCAI 2026 · HECKTOR Challenge</dd>
-        <dt>Proceedings</dt>
-        <dd>Springer LNCS 17271 (to appear)</dd>
-        <dt>Date</dt>
-        <dd>August 2026</dd>
-        <dt>Team</dt>
-        <dd>Vision-II</dd>
-        <dt>Tasks</dt>
-        <dd>Segmentation · TN staging · Recurrence-free survival</dd>
-        <dt>Result</dt>
-        <dd><b>Top 10</b> of the challenge</dd>
-        <dt>Modality</dt>
-        <dd>FDG-PET/CT, multi-centre</dd>
-        <dt>Availability</dt>
-        <dd>Code MIT · paper CC BY 4.0</dd>
+        <div><dt>Venue</dt><dd>MICCAI 2026 · HECKTOR Challenge</dd></div>
+        <div><dt>Proceedings</dt><dd>Springer LNCS 17271 (to appear)</dd></div>
+        <div><dt>Date</dt><dd>August 2026</dd></div>
+        <div><dt>Team</dt><dd>Vision-II</dd></div>
+        <div><dt>Tasks</dt><dd>Segmentation · TN staging · Recurrence-free survival</dd></div>
+        <div><dt>Result</dt><dd><b>Top 10</b> of the challenge</dd></div>
+        <div><dt>Modality</dt><dd>FDG-PET/CT, multi-centre</dd></div>
+        <div><dt>Availability</dt><dd>Code MIT · paper CC BY 4.0</dd></div>
       </dl>
     </aside>
     </div>
 
-    <figure class="plate">
-      <a class="zoom" href="figures/pipeline-full.webp" target="_blank" rel="noopener"
-         aria-label="Open the pipeline diagram at full size">
-        <picture>
-          <source type="image/webp" sizes="(max-width:760px) 92vw, (max-width:1240px) 66vw, 800px"
-                  srcset="figures/pipeline-640.webp 640w, figures/pipeline-900.webp 900w, figures/pipeline-1400.webp 1400w, figures/pipeline-2000.webp 2000w" />
-          <img src="figures/pipeline.png" width="2839" height="1520" loading="lazy" decoding="async"
-               alt="Three-stage pipeline diagram. Stage one crops a co-registered PET/CT pair to 3.27 mm and segments the primary tumour and nodes with a five-fold nnU-Net, scored by Dice. Stage two derives nodal stage from six geometric features of the segmented nodes, including greatest diameter, count and laterality, through an ordinal gradient booster and a fixed PET activity gate at tau 2.5; tumour stage fuses an ImageNet-initialised ConvNeXt on a 140 mm crop with a gradient-boosted tabular model over seventeen shape and PET features, weighted 60 image to 40 tabular. Stage three predicts recurrence-free survival with a Cox proportional-hazards model over clinical variables and predicted stage only, with imaging deliberately excluded as scanner-dependent." />
-        </picture>
-        <span class="zoomtag">View full size</span>
-      </a>
-      <figcaption><b>Figure 1.</b> The pipeline. Segmentation feeds both staging heads; the survival model deliberately does not use the masks. The flame marks a learned component, the blue tag marks a fixed rule with no training at all.</figcaption>
+    <figure class="fig" id="fig-pipeline">
+      <div class="plate pipe" data-pipe>
+        <svg class="wires" aria-hidden="true" focusable="false"></svg>
+        <div class="flow" role="group" aria-label="Diagram of the pipeline. Use the arrow keys to move between its steps.">
+          <p class="lane l-seg" style="grid-area:lseg">Find it</p>
+          <p class="lane l-n" style="grid-area:ln">Stage the nodes: measure, then a metabolic gate</p>
+          <p class="lane l-t" style="grid-area:lt">Stage the tumour: an image model, blended with a tabular one</p>
+          <p class="lane l-s" style="grid-area:ls">Predict recurrence</p>
+          <button type="button" class="node data" data-id="scan" style="grid-area:scan" data-say="One head and neck scan: CT for the anatomy, PET for the metabolism, resampled onto the same grid." tabindex="0">
+            <svg class="slice" viewBox="0 0 96 78" aria-hidden="true"><path class="body" d="M48 4C68 4 84 13 89 31c4 17-2 32-16 39-8 4-17 5-25 5s-17-1-25-5C9 63 3 48 7 31 12 13 28 4 48 4Z"/><path class="bone" d="M25 32c0-16 10-23 23-23s23 7 23 23"/><ellipse class="air" cx="47" cy="37" rx="6.5" ry="3.8"/><ellipse class="bone f" cx="48" cy="54" rx="9.5" ry="6.8"/><circle class="hot" cx="58" cy="34" r="8"/><circle class="hot s" cx="73" cy="44" r="4.6"/><circle class="hot s" cx="22" cy="47" r="3.6"/></svg>
+            <b>PET/CT scan</b>
+          </button>
+          <button type="button" class="node rule" data-id="crop" style="grid-area:crop" data-say="The scan is cropped to the head and neck around the active region, then resampled to 3.27 × 0.98 × 0.98 mm." tabindex="-1">
+            <b>Crop</b><span>head and neck, 3.27 mm</span>
+          </button>
+          <button type="button" class="node learned" data-id="unet" style="grid-area:unet" data-say="Five networks, one per training fold. Their voxel probabilities are averaged instead of making one network larger." tabindex="-1">
+            <b>nnU-Net</b><span>five folds, averaged</span>
+          </button>
+          <button type="button" class="node data" data-id="masks" style="grid-area:masks" data-say="Two outlines, the primary tumour and the involved lymph nodes. Both staging heads start here." tabindex="-1">
+            <svg class="slice" viewBox="0 0 96 78" aria-hidden="true"><path class="body" d="M48 4C68 4 84 13 89 31c4 17-2 32-16 39-8 4-17 5-25 5s-17-1-25-5C9 63 3 48 7 31 12 13 28 4 48 4Z"/><path class="bone" d="M25 32c0-16 10-23 23-23s23 7 23 23"/><ellipse class="air" cx="47" cy="37" rx="6.5" ry="3.8"/><ellipse class="bone f" cx="48" cy="54" rx="9.5" ry="6.8"/><path class="mt" d="M52 28c5-3 12-1 14 4s-1 10-7 11-10-2-10-7c0-3 0-6 3-8Z"/><path class="mn" d="M69 41c3-2 8 0 8 4s-4 6-7 5-4-6-1-9Z"/><path class="mn" d="M20 44c3-1 6 1 5 4s-4 4-6 2-2-5 1-6Z"/></svg>
+            <b>Tumour and nodes</b>
+          </button>
+          <button type="button" class="node rule" data-id="geom" style="grid-area:geom" data-say="Six numbers read off the segmented nodes: presence, greatest diameter, volume, count, and two that describe which side they sit on." tabindex="-1">
+            <b>Six measurements</b><span>size, count, side</span>
+          </button>
+          <button type="button" class="node learned" data-id="ord" style="grid-area:ord" data-say="A small gradient-boosted model turns the six numbers into a preliminary stage from N0 to N3." tabindex="-1">
+            <b>Ordinal model</b><span>gradient boosting</span>
+          </button>
+          <button type="button" class="node rule" data-id="gate" style="grid-area:gate" data-say="A fixed clinical threshold. If the nodes never reach an SUV of 2.5 on PET, the stage goes back to N0." tabindex="-1">
+            <b>PET gate</b><span>SUV 2.5</span>
+          </button>
+          <button type="button" class="node out" data-id="nst" style="grid-area:nst" data-say="Nodal stage. This plain geometric head beat every image model we tried, on the average hospital and on the weakest one." tabindex="-1">
+            <b>N stage</b>
+          </button>
+          <button type="button" class="node learned" data-id="cnn" style="grid-area:cnn" data-say="An image network that starts from ImageNet weights and is fine-tuned on CT, PET and the tumour outline." tabindex="-1">
+            <b>ConvNeXt</b><span>a 140 mm crop around the tumour</span>
+          </button>
+          <button type="button" class="node learned" data-id="gb" style="grid-area:gb" data-say="A tabular model. Less accurate than the image network on its own, but steadier from one hospital to the next." tabindex="-1">
+            <b>Boosted trees</b><span>17 shape and PET features, plus clinical data</span>
+          </button>
+          <button type="button" class="node rule" data-id="blend" style="grid-area:blend" data-say="A fixed blend, so the prediction never rests on the image network alone. The weight was set before we tested alternatives." tabindex="-1">
+            <b>60 : 40</b><span>image : tabular</span>
+          </button>
+          <button type="button" class="node out" data-id="tst" style="grid-area:tst" data-say="Tumour stage, from T0 to T4." tabindex="-1">
+            <b>T stage</b>
+          </button>
+          <button type="button" class="node data" data-id="clin" style="grid-area:clin" data-say="Clinical variables, with a flag on every value that had to be filled in." tabindex="-1">
+            <b>Clinical data</b>
+          </button>
+          <button type="button" class="node learned" data-id="cox" style="grid-area:cox" data-say="A linear survival model on the clinical data and the two predicted stages. Image features stay out because they depend on the scanner." tabindex="-1">
+            <b>Cox model</b><span>linear, no image features</span>
+          </button>
+          <button type="button" class="node out" data-id="rfs" style="grid-area:rfs" data-say="A score that ranks patients by how long they are expected to stay free of recurrence." tabindex="-1">
+            <b>Recurrence-free survival</b>
+          </button>
+        </div>
+      </div>
+      <p class="say" id="pipe-say" aria-live="polite" data-hint="Choose a step to see what it does and what it feeds.">Choose a step to see what it does and what it feeds.</p>
+      <figcaption>
+        <p><b>Figure 1.</b> The pipeline, redrawn from the paper. Segmentation feeds both staging heads; the survival model never sees an image. <a class="inline" href="figures/pipeline-full.webp" target="_blank" rel="noopener">Original figure</a></p>
+        <ul class="key"><li><i class="node learned"></i>Learned from data</li><li><i class="node rule"></i>Fixed rule, no training</li><li><i class="node out"></i>Prediction</li></ul>
+      </figcaption>
     </figure>
 
-    <figure class="plate">
-      <picture>
-        <source type="image/webp" sizes="(max-width:760px) 92vw, (max-width:1240px) 66vw, 800px"
-                srcset="figures/models-640.webp 640w, figures/models-800.webp 800w, figures/models-1181.webp 1181w" />
-        <img src="figures/model_comparison.png" width="1181" height="382" loading="lazy" decoding="async"
-             alt="Three bar charts comparing candidate models for nodal staging, tumour staging and survival. Each candidate shows a blue bar for the mean over held-out centres and an orange bar for the worst held-out centre. The geometric nodal head, the ConvNeXt tumour model and the Cox survival model are outlined as the chosen components." />
-      </picture>
-      <figcaption><b>Figure 2.</b> Why these components. Blue is the mean over held-out centres, orange is the worst one. Selecting on the worst centre instead of the mean is what put the geometric head and the linear survival model into the final pipeline.</figcaption>
+
+    <figure class="fig" id="fig-results">
+      <div class="plate results">
+        <div class="resbar">
+          <ul class="key"><li><i class="dot avg"></i>Average hospital</li><li><i class="dot worst"></i>Weakest hospital</li></ul>
+          <div class="rank" role="group" aria-label="Rank by" hidden><span aria-hidden="true">Rank by</span><button type="button" data-by="worst" aria-pressed="true">weakest hospital</button><button type="button" data-by="avg" aria-pressed="false">average hospital</button></div>
+        </div>
+        <div class="panels">
+          <table class="dots">
+            <caption>Nodal staging <span>balanced accuracy</span></caption>
+            <thead><tr><th scope="col"><span class="sr">Model</span></th><td></td><th scope="col">Avg</th><th scope="col">Weak<span class="sr">est</span></th></tr></thead>
+            <tbody>
+              <tr class="pick" data-avg="0.713" data-worst="0.615"><th scope="row">Geometric head<span class="sr">, chosen</span></th><td class="plot" aria-hidden="true"><i class="tick" style="left:0.00%"></i><i class="tick" style="left:22.22%"></i><i class="tick" style="left:44.44%"></i><i class="tick" style="left:66.67%"></i><i class="tick" style="left:88.89%"></i><i class="span" style="left:70.00%;right:calc(100% - 91.78%)"></i><i class="dot worst" style="left:70.00%"></i><i class="dot avg" style="left:91.78%"></i></td><td class="n">0.71</td><td class="n">0.61</td></tr>
+              <tr data-avg="0.58" data-worst="0.541"><th scope="row">ConvNeXt</th><td class="plot" aria-hidden="true"><i class="tick" style="left:0.00%"></i><i class="tick" style="left:22.22%"></i><i class="tick" style="left:44.44%"></i><i class="tick" style="left:66.67%"></i><i class="tick" style="left:88.89%"></i><i class="span" style="left:53.56%;right:calc(100% - 62.22%)"></i><i class="dot worst" style="left:53.56%"></i><i class="dot avg" style="left:62.22%"></i></td><td class="n">0.58</td><td class="n">0.54</td></tr>
+              <tr data-avg="0.591" data-worst="0.492"><th scope="row">DeiT</th><td class="plot" aria-hidden="true"><i class="tick" style="left:0.00%"></i><i class="tick" style="left:22.22%"></i><i class="tick" style="left:44.44%"></i><i class="tick" style="left:66.67%"></i><i class="tick" style="left:88.89%"></i><i class="span" style="left:42.67%;right:calc(100% - 64.67%)"></i><i class="dot worst" style="left:42.67%"></i><i class="dot avg" style="left:64.67%"></i></td><td class="n">0.59</td><td class="n">0.49</td></tr>
+              <tr data-avg="0.587" data-worst="0.49"><th scope="row">MedViT</th><td class="plot" aria-hidden="true"><i class="tick" style="left:0.00%"></i><i class="tick" style="left:22.22%"></i><i class="tick" style="left:44.44%"></i><i class="tick" style="left:66.67%"></i><i class="tick" style="left:88.89%"></i><i class="span" style="left:42.22%;right:calc(100% - 63.78%)"></i><i class="dot worst" style="left:42.22%"></i><i class="dot avg" style="left:63.78%"></i></td><td class="n">0.59</td><td class="n">0.49</td></tr>
+              <tr data-avg="0.584" data-worst="0.484"><th scope="row">MobileViT</th><td class="plot" aria-hidden="true"><i class="tick" style="left:0.00%"></i><i class="tick" style="left:22.22%"></i><i class="tick" style="left:44.44%"></i><i class="tick" style="left:66.67%"></i><i class="tick" style="left:88.89%"></i><i class="span" style="left:40.89%;right:calc(100% - 63.11%)"></i><i class="dot worst" style="left:40.89%"></i><i class="dot avg" style="left:63.11%"></i></td><td class="n">0.58</td><td class="n">0.48</td></tr>
+            </tbody>
+            <tfoot aria-hidden="true"><tr><td></td><td class="axis"><span style="left:0.00%">.3</span><span style="left:22.22%">.4</span><span style="left:44.44%">.5</span><span style="left:66.67%">.6</span><span style="left:88.89%">.7</span></td><td></td><td></td></tr></tfoot>
+          </table>
+          <table class="dots">
+            <caption>Tumour staging <span>balanced accuracy</span></caption>
+            <thead><tr><th scope="col"><span class="sr">Model</span></th><td></td><th scope="col">Avg</th><th scope="col">Weak<span class="sr">est</span></th></tr></thead>
+            <tbody>
+              <tr class="pick" data-avg="0.549" data-worst="0.408"><th scope="row">ConvNeXt<span class="sr">, chosen</span></th><td class="plot" aria-hidden="true"><i class="tick" style="left:0.00%"></i><i class="tick" style="left:22.22%"></i><i class="tick" style="left:44.44%"></i><i class="tick" style="left:66.67%"></i><i class="tick" style="left:88.89%"></i><i class="span" style="left:24.00%;right:calc(100% - 55.33%)"></i><i class="dot worst" style="left:24.00%"></i><i class="dot avg" style="left:55.33%"></i></td><td class="n">0.55</td><td class="n">0.41</td></tr>
+              <tr class="pick" data-avg="0.455" data-worst="0.373"><th scope="row">Boosted trees<span class="sr">, chosen</span></th><td class="plot" aria-hidden="true"><i class="tick" style="left:0.00%"></i><i class="tick" style="left:22.22%"></i><i class="tick" style="left:44.44%"></i><i class="tick" style="left:66.67%"></i><i class="tick" style="left:88.89%"></i><i class="span" style="left:16.22%;right:calc(100% - 34.44%)"></i><i class="dot worst" style="left:16.22%"></i><i class="dot avg" style="left:34.44%"></i></td><td class="n">0.46</td><td class="n">0.37</td></tr>
+              <tr data-avg="0.468" data-worst="0.361"><th scope="row">DeiT</th><td class="plot" aria-hidden="true"><i class="tick" style="left:0.00%"></i><i class="tick" style="left:22.22%"></i><i class="tick" style="left:44.44%"></i><i class="tick" style="left:66.67%"></i><i class="tick" style="left:88.89%"></i><i class="span" style="left:13.56%;right:calc(100% - 37.33%)"></i><i class="dot worst" style="left:13.56%"></i><i class="dot avg" style="left:37.33%"></i></td><td class="n">0.47</td><td class="n">0.36</td></tr>
+              <tr data-avg="0.439" data-worst="0.34"><th scope="row">MobileViT</th><td class="plot" aria-hidden="true"><i class="tick" style="left:0.00%"></i><i class="tick" style="left:22.22%"></i><i class="tick" style="left:44.44%"></i><i class="tick" style="left:66.67%"></i><i class="tick" style="left:88.89%"></i><i class="span" style="left:8.89%;right:calc(100% - 30.89%)"></i><i class="dot worst" style="left:8.89%"></i><i class="dot avg" style="left:30.89%"></i></td><td class="n">0.44</td><td class="n">0.34</td></tr>
+              <tr data-avg="0.444" data-worst="0.326"><th scope="row">MedViT</th><td class="plot" aria-hidden="true"><i class="tick" style="left:0.00%"></i><i class="tick" style="left:22.22%"></i><i class="tick" style="left:44.44%"></i><i class="tick" style="left:66.67%"></i><i class="tick" style="left:88.89%"></i><i class="span" style="left:5.78%;right:calc(100% - 32.00%)"></i><i class="dot worst" style="left:5.78%"></i><i class="dot avg" style="left:32.00%"></i></td><td class="n">0.44</td><td class="n">0.33</td></tr>
+            </tbody>
+            <tfoot aria-hidden="true"><tr><td></td><td class="axis"><span style="left:0.00%">.3</span><span style="left:22.22%">.4</span><span style="left:44.44%">.5</span><span style="left:66.67%">.6</span><span style="left:88.89%">.7</span></td><td></td><td></td></tr></tfoot>
+          </table>
+          <table class="dots one">
+            <caption>Survival <span>concordance index</span></caption>
+            <thead><tr><th scope="col"><span class="sr">Model</span></th><td></td><th scope="col">Index</th></tr></thead>
+            <tbody>
+              <tr class="pick" data-avg="0.622"><th scope="row">Cox<span class="sr">, chosen</span></th><td class="plot" aria-hidden="true"><i class="tick chance" style="left:12.50%"></i><i class="tick" style="left:43.75%"></i><i class="tick" style="left:75.00%"></i><i class="dot avg" style="left:88.75%"></i></td><td class="n">0.622</td></tr>
+              <tr data-avg="0.602"><th scope="row">Survival forest</th><td class="plot" aria-hidden="true"><i class="tick chance" style="left:12.50%"></i><i class="tick" style="left:43.75%"></i><i class="tick" style="left:75.00%"></i><i class="dot avg" style="left:76.25%"></i></td><td class="n">0.602</td></tr>
+              <tr data-avg="0.602"><th scope="row">Extra-trees</th><td class="plot" aria-hidden="true"><i class="tick chance" style="left:12.50%"></i><i class="tick" style="left:43.75%"></i><i class="tick" style="left:75.00%"></i><i class="dot avg" style="left:76.25%"></i></td><td class="n">0.602</td></tr>
+              <tr data-avg="0.588"><th scope="row">Boosted survival</th><td class="plot" aria-hidden="true"><i class="tick chance" style="left:12.50%"></i><i class="tick" style="left:43.75%"></i><i class="tick" style="left:75.00%"></i><i class="dot avg" style="left:67.50%"></i></td><td class="n">0.588</td></tr>
+              <tr data-avg="0.517"><th scope="row">DeepSurv</th><td class="plot" aria-hidden="true"><i class="tick chance" style="left:12.50%"></i><i class="tick" style="left:43.75%"></i><i class="tick" style="left:75.00%"></i><i class="dot avg" style="left:23.13%"></i></td><td class="n">0.517</td></tr>
+            </tbody>
+            <tfoot aria-hidden="true"><tr><td></td><td class="axis"><span style="left:12.50%">.50</span><span style="left:43.75%">.55</span><span style="left:75.00%">.60</span><em style="left:12.50%">chance</em></td><td></td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      <figcaption><p><b>Figure 2.</b> Why these components, from the paper's tests on hospitals held out of training. The plain geometric head and the linear Cox model beat every higher-capacity model we tried. Rank by the average instead and the order below them changes: on the nodes, ConvNeXt falls from second to last. <a class="inline" href="figures/models-1181.webp" target="_blank" rel="noopener">Original figure</a></p></figcaption>
     </figure>
+
   </article>
   </div>
 </section>
 
 <!-- ==================== RESEARCH ==================== -->
-<section class="s wrap" id="research">
+<section class="s wide wrap" id="research">
   <div class="rail reveal"><h2>Research</h2></div>
-  <div class="sbody">
+  <div class="sbody work">
 
-    <article class="item reveal has-teaser">
+    <article class="item reveal has-teaser feature">
       <div class="teaser" aria-hidden="true"><canvas data-teaser="tomo"></canvas></div>
       <div class="itembody">
+        <header>
         <p class="meta"><span class="now">Ongoing</span><span>Master&#39;s thesis, phase 1</span><span>CREATIS, Lyon (remote)</span><span>Dec 2026 →</span></p>
         <h3>Many partial views, one volume</h3>
+        </header>
         <div class="prose">
           <p>Phase 1 of my master's thesis. An ultrasound probe only sees a narrow piece of tissue at a time. Move it around and you get many partial views, in 2D and 3D, that overlap in some places and miss others. The goal is to bring them together into <b>one 3D volume</b>.</p>
           <p>It has only just started, so the details will come once there is something worth showing.</p>
@@ -1106,34 +1317,40 @@ footer .visits b{color:var(--band-ink);font-weight:600;font-variant-numeric:tabu
     <article class="item reveal has-teaser">
       <div class="teaser" aria-hidden="true"><canvas data-teaser="quantus"></canvas></div>
       <div class="itembody">
+        <header>
         <p class="meta"><span class="now">Ongoing</span><span>QuantUS · TU Dresden</span><span>Mar 2026 →</span></p>
         <h3>Reading ultrasound before it becomes a picture</h3>
+        </header>
         <div class="prose">
           <p>I develop the core B-mode radiomics pipeline of QuantUS, an open-source quantitative ultrasound platform. It computes first-order and GLCM texture features directly from <b>raw RF signals</b>, before the beamformed grey image most people picture as an ultrasound exists.</p>
           <p>The features are the easy half. The hard half is making a number mean the same thing on two different machines, so I implemented phantom-based normalisation for device-independent, reproducible results. The question now is whether the raw signal says something about <b>liver lesions</b> that the finished image does not, which depends as much on clean, well-annotated data from several centres as on the model.</p>
+          <p class="itemlinks"><a href="https://github.com/QuantUS-OpenSource/QuantUS" target="_blank" rel="noopener">QuantUS on GitHub <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></a></p>
         </div>
-        <p class="itemlinks"><a href="https://github.com/QuantUS-OpenSource/QuantUS" target="_blank" rel="noopener">QuantUS on GitHub <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></a></p>
       </div>
     </article>
 
     <article class="item reveal has-teaser">
       <div class="teaser" aria-hidden="true"><canvas data-teaser="petct"></canvas></div>
       <div class="itembody">
+        <header>
         <p class="meta"><span>IIT Jammu</span><span>MICCAI 2026 HECKTOR</span><span>Jun – Aug 2026</span></p>
         <h3>One pipeline, three clinical questions</h3>
+        </header>
         <div class="prose">
           <p>A unified multimodal pipeline for head-and-neck cancer on FDG-PET/CT, answering three clinically linked questions at once: segmenting the primary tumour and the involved lymph nodes, predicting radiological TN stage, and estimating recurrence-free survival.</p>
           <p>Radiomics-inspired texture features and robust normalisation keep the numbers comparable between centres, and the whole thing is packaged with Docker so it reproduces. Written up as <a class="inline" href="#publication">Geometry Meets Metabolism</a>, which placed in the top 10 of the challenge.</p>
+          <p class="itemlinks"><a href="https://papers.miccai.org/miccai-2026-sat/paper/HECKTOR_016.pdf" target="_blank" rel="noopener">Paper <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></a><a href="https://github.com/vansh287/HECKTOR2026-VisionII" target="_blank" rel="noopener">Code <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></a></p>
         </div>
-        <p class="itemlinks"><a href="https://papers.miccai.org/miccai-2026-sat/paper/HECKTOR_016.pdf" target="_blank" rel="noopener">Paper <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></a><a href="https://github.com/vansh287/HECKTOR2026-VisionII" target="_blank" rel="noopener">Code <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></a></p>
       </div>
     </article>
 
     <article class="item reveal has-teaser">
       <div class="teaser" aria-hidden="true"><canvas data-teaser="road"></canvas></div>
       <div class="itembody">
+        <header>
         <p class="meta"><span>IISER Thiruvananthapuram</span><span>Aug – Dec 2025</span></p>
         <h3>Segmenting things no dataset warned you about</h3>
+        </header>
         <div class="prose">
           <p>A vision system that only recognises what it was shown is a liability on a real road. I built a pipeline for semantic segmentation of both known and <b>novel</b> objects, extending AIDE with lightweight captioning models (GLAMM, CODA-LM) so the system can describe what it cannot yet classify. Prototyped on Cityscapes, benchmarked on IDD, IDD-Anomaly and Carla-Anomaly.</p>
           <p>This is the project that decided the rest. Segmentation was the first time I could watch the mathematics do something visible.</p>
@@ -1144,8 +1361,10 @@ footer .visits b{color:var(--band-ink);font-weight:600;font-variant-numeric:tabu
     <article class="item reveal has-teaser">
       <div class="teaser" aria-hidden="true"><canvas data-teaser="fit"></canvas></div>
       <div class="itembody">
+        <header>
         <p class="meta"><span>IIT Madras</span><span>May – Jul 2025</span></p>
         <h3>Rebuilding machine learning before trusting it</h3>
+        </header>
         <div class="prose">
           <p>A summer implementing classical and Bayesian machine-learning models from scratch in NumPy, then comparing them honestly against their scikit-learn equivalents on real data. The library call is one line; knowing why it converges is the education.</p>
         </div>
@@ -1155,12 +1374,60 @@ footer .visits b{color:var(--band-ink);font-weight:600;font-variant-numeric:tabu
 </section>
 
 <!-- ==================== PLACES / GLOBE ==================== -->
-<section class="s wrap" id="places">
+<section class="s wide wrap" id="places">
   <div class="rail reveal"><h2>Where I&#39;ve worked</h2></div>
   <div class="sbody">
-  <div class="globewrap reveal" id="globewrap">
+  <div class="globewrap" id="globewrap">
+    <div class="places">
+      <p class="placeslead">Pick a place and the globe turns to it, or drag to spin it yourself.</p>
+      <ul class="placelist">
+        <li>
+          <button type="button" class="placebtn"
+                  data-lat="45.764" data-lng="4.8357" data-label="Lyon" data-side="lb" aria-pressed="false">
+            <span class="nm">Lyon</span>
+            <span class="what">Master&#39;s thesis phase 1 on ultrasound tomography with CREATIS, remote, since December 2026.</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="placebtn"
+                  data-lat="51.0504" data-lng="13.7373" data-label="Dresden" data-side="rt" aria-pressed="false">
+            <span class="nm">Dresden</span>
+            <span class="what">Quantitative ultrasound in QuantUS with TU Dresden, since March 2026.</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="placebtn"
+                  data-lat="32.7266" data-lng="74.857" data-label="Jammu" data-side="lb" aria-pressed="false">
+            <span class="nm">Jammu</span>
+            <span class="what">PET/CT oncology pipelines at IIT Jammu for the MICCAI 2026 HECKTOR challenge.</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="placebtn origin"
+                  data-lat="34.0837" data-lng="74.7973" data-label="Kashmir" data-side="rt" aria-pressed="false">
+            <span class="nm">Kashmir</span>
+            <span class="what">The mountains everything else gets measured against.</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="placebtn"
+                  data-lat="13.0827" data-lng="80.2707" data-label="Chennai" data-side="r" aria-pressed="false">
+            <span class="nm">Chennai</span>
+            <span class="what">Statistical learning from scratch at IIT Madras, summer 2025.</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="placebtn home"
+                  data-lat="8.5241" data-lng="76.9366" data-label="Thiruvananthapuram" data-side="lb" aria-pressed="false">
+            <span class="nm">Thiruvananthapuram</span>
+            <span class="what">BS-MS applied mathematics at IISER TVM, by the Arabian Sea.</span>
+          </button>
+        </li>
+      </ul>
+    </div>
     <div class="globestage">
       <canvas id="globe" width="640" height="640" aria-hidden="true"></canvas>
+      <canvas id="routes" aria-hidden="true"></canvas>
 
       <!-- shown until the globe starts, and kept for browsers without WebGL -->
       <div class="globefallback" id="globefallback">
@@ -1206,61 +1473,6 @@ footer .visits b{color:var(--band-ink);font-weight:600;font-variant-numeric:tabu
         </svg>
       </div>
     </div>
-
-    <div class="places">
-      <p class="placeslead">Six places, one globe.</p>
-      <ul class="placelist">
-        <li>
-          <button type="button" class="placebtn"
-                  data-lat="45.764" data-lng="4.8357"
-                  data-blurb="Lyon, France. Master&#39;s thesis phase 1 on ultrasound tomography with CREATIS, remote, since December 2026." aria-pressed="false">
-            <span class="dot" aria-hidden="true"></span>
-            <span class="nm">Lyon</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="placebtn"
-                  data-lat="51.0504" data-lng="13.7373"
-                  data-blurb="Dresden, Germany. Quantitative ultrasound in QuantUS with TU Dresden, since March 2026." aria-pressed="false">
-            <span class="dot" aria-hidden="true"></span>
-            <span class="nm">Dresden</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="placebtn"
-                  data-lat="32.7266" data-lng="74.857"
-                  data-blurb="Jammu. PET/CT oncology pipelines at IIT Jammu for the MICCAI 2026 HECKTOR challenge." aria-pressed="false">
-            <span class="dot" aria-hidden="true"></span>
-            <span class="nm">Jammu</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="placebtn"
-                  data-lat="34.0837" data-lng="74.7973"
-                  data-blurb="Kashmir, home. The mountains everything else gets measured against." aria-pressed="false">
-            <span class="dot" aria-hidden="true"></span>
-            <span class="nm">Kashmir</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="placebtn"
-                  data-lat="13.0827" data-lng="80.2707"
-                  data-blurb="Chennai. Statistical learning from scratch at IIT Madras, summer 2025." aria-pressed="false">
-            <span class="dot" aria-hidden="true"></span>
-            <span class="nm">Chennai</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="placebtn home"
-                  data-lat="8.5241" data-lng="76.9366"
-                  data-blurb="Thiruvananthapuram, home base. BS-MS applied mathematics at IISER TVM, by the Arabian Sea." aria-pressed="false">
-            <span class="dot" aria-hidden="true"></span>
-            <span class="nm">Thiruvananthapuram</span>
-          </button>
-        </li>
-      </ul>
-      <p class="mapcap"><span id="mapread">Pick a place and the globe turns to it. Drag to spin it yourself.</span></p>
-    </div>
   </div>
   </div>
 </section>
@@ -1273,8 +1485,10 @@ footer .visits b{color:var(--band-ink);font-weight:600;font-variant-numeric:tabu
     <article class="item reveal has-teaser">
       <div class="teaser" aria-hidden="true"><canvas data-teaser="drone"></canvas></div>
       <div class="itembody">
+        <header>
         <p class="meta"><span>Side project</span><span>Deep reinforcement learning</span></p>
         <h3>Teaching a drone to stay out of sight</h3>
+        </header>
         <div class="prose">
           <p>A custom 3D Gymnasium environment with simplified flight physics, 12-ray LiDAR sensing, procedurally generated terrain and moving observers with limited fields of view. I shaped a multi-objective reward and trained a <b>PPO</b> agent with Stable-Baselines3 and curriculum learning until it could reach its waypoints while staying out of the observers' cones.</p>
           <p>I also built interactive visualisers in Pygame and Ursina, because watching a policy fly is a much faster way to learn what it has understood than reading a reward curve.</p>
@@ -1530,25 +1744,159 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   ask();
 })();
 
-/* ---------- portrait: the detector pass, once on load and again on hover ---------- */
+/* ---------- portrait: the photo the way a machine starts to see it.
+   Real edge detection on the real picture, in the browser: blur, Sobel
+   gradients, keep the ridge of every edge, colour it by direction. It runs in
+   short slices after the page has loaded, so nothing waits for it. ---------- */
 (function(){
-  var p = document.getElementById('portrait');
-  if(!p || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var busy = false;
-  function run(){
+  var fig = document.getElementById('portrait');
+  if(!fig) return;
+  var frame = fig.querySelector('.frame'), img = frame.querySelector('img'), cv = fig.querySelector('.edges'),
+      line = fig.querySelector('.scanline'), ring = fig.querySelector('.lens'),
+      btn = document.getElementById('seebtn'), cap = document.getElementById('seecap'),
+      calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
+      machine = false, busy = true;
+
+  function edges(done){
+    var W = Math.round(Math.min(720, Math.max(480, frame.clientWidth * Math.min(1.6, devicePixelRatio || 1)))),
+        H = Math.round(W * 1105 / 880), n = W * H,
+        c = document.createElement('canvas'), x = c.getContext('2d', {willReadFrequently:true});
+    c.width = W; c.height = H;
+    x.drawImage(img, 0, 0, W, H);
+    var d = x.getImageData(0, 0, W, H), px = d.data,
+        g = new Float32Array(n), t = new Float32Array(n), gx = new Float32Array(n), gy = new Float32Array(n),
+        m = new Float32Array(n), r = new Float32Array(n), A = .0614, B = .2448, C = .3877;
+    var passes = [
+      function(y){ for(var i = y * W, e = i + W; i < e; i++) g[i] = .299 * px[i * 4] + .587 * px[i * 4 + 1] + .114 * px[i * 4 + 2]; },
+      function(y){ for(var o = y * W, u = 0; u < W; u++){
+        var l2 = u > 1 ? u - 2 : 0, l1 = u > 0 ? u - 1 : 0, r1 = u < W - 1 ? u + 1 : u, r2 = u < W - 2 ? u + 2 : W - 1;
+        t[o + u] = A * (g[o + l2] + g[o + r2]) + B * (g[o + l1] + g[o + r1]) + C * g[o + u]; } },
+      function(y){ var u2 = Math.max(0, y - 2) * W, u1 = Math.max(0, y - 1) * W, o = y * W, d1 = Math.min(H - 1, y + 1) * W, d2 = Math.min(H - 1, y + 2) * W;
+        for(var u = 0; u < W; u++) g[o + u] = A * (t[u2 + u] + t[d2 + u]) + B * (t[u1 + u] + t[d1 + u]) + C * t[o + u]; },
+      function(y){ if(y < 1 || y > H - 2) return;
+        for(var i = y * W + 1, e = i + W - 2; i < e; i++){
+          var a = g[i - W - 1], b = g[i - W], q = g[i - W + 1], f = g[i - 1], h = g[i + 1], j = g[i + W - 1], k = g[i + W], l = g[i + W + 1];
+          gx[i] = q + 2 * h + l - a - 2 * f - j; gy[i] = j + 2 * k + l - a - 2 * b - q; m[i] = Math.sqrt(gx[i] * gx[i] + gy[i] * gy[i]);
+        } },
+      function(y){ if(y < 1 || y > H - 2) return;
+        for(var i = y * W + 1, e = i + W - 2; i < e; i++){
+          if(m[i] < 20) continue;
+          var ax = Math.abs(gx[i]), ay = Math.abs(gy[i]), s;
+          s = ay < ax * .414 ? 1 : ax < ay * .414 ? W : gx[i] * gy[i] > 0 ? W + 1 : W - 1;
+          if(m[i] >= m[i - s] && m[i] >= m[i + s]) r[i] = Math.pow(Math.min(1, (m[i] - 20) / 130), .6);
+        } },
+      function(y){ for(var o = y * W, u = 0; u < W; u++){
+        var i = o + u, v = r[i];
+        if(u > 0 && u < W - 1 && y > 0 && y < H - 1) v += .3 * (r[i - 1] + r[i + 1] + r[i - W] + r[i + W]);
+        v += .3 * Math.max(0, Math.min(1, (m[i] - 30) / 330));
+        v = Math.min(1, v);
+        var w = gx[i] * gx[i] / (gx[i] * gx[i] + gy[i] * gy[i] + 1e-6);
+        w = Math.max(0, Math.min(1, .5 + (w - .5) * 1.5));             /* upright edges orange, level ones blue */
+        px[i * 4]     = 14 + (169 + 71 * w - 14) * v;
+        px[i * 4 + 1] = 17 + (209 - 55 * w - 17) * v;
+        px[i * 4 + 2] = 26 + (255 - 164 * w - 26) * v;
+      } }
+    ];
+    var pass = 0, y = 0;
+    (function slice(){
+      var t0 = performance.now();
+      while(pass < passes.length){
+        passes[pass](y);
+        if(++y === H){ y = 0; pass++; }
+        if((y & 7) === 0 && performance.now() - t0 > 5){ setTimeout(slice, 0); return; }
+      }
+      cv.width = W; cv.height = H;
+      cv.getContext('2d').putImageData(d, 0, 0);
+      done();
+    })();
+  }
+
+  function mask(v){ cv.style.webkitMask = cv.style.mask = v; cv.style.visibility = 'visible'; }
+  function ease(p){ return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+  function play(ms, step, end){
+    if(calm || !ms){ step(1); end(); return; }
+    var t0 = 0;
+    requestAnimationFrame(function f(now){
+      if(!t0) t0 = now;
+      var p = Math.min(1, (now - t0) / ms);
+      step(p);
+      if(p < 1) requestAnimationFrame(f); else end();
+    });
+  }
+
+  /* on load: a band of machine vision passes down the photo, then the detector locks on */
+  function scan(){
+    var locked = false;
+    function lock(){ if(!locked){ locked = true; fig.classList.remove('wait'); fig.classList.add('run'); } }
+    play(1500, function(p){
+      var h = frame.clientHeight, band = h * .36, y = -band + (h + band) * (.5 * p + .5 * ease(p));
+      mask('linear-gradient(to bottom,transparent,#000 70%) 0 ' + y + 'px / 100% ' + band + 'px no-repeat');
+      line.style.transform = 'translateY(' + (y + band) + 'px)';
+      line.style.opacity = p < 1 && y + band < h ? 1 : 0;
+      if(p > .62) lock();
+    }, function(){ lock(); busy = false; rest(); });
+  }
+
+  /* the lens follows a mouse; the button turns the whole photo, for touch and keyboard */
+  var L = {x:0, y:0, r:0, tx:0, ty:0, tr:0}, raf = 0;
+  function rest(){ if(machine) mask('none'); else { cv.style.visibility = 'hidden'; } }
+  function lens(){
+    raf = 0;
+    var k = calm ? 1 : .24;
+    L.x += (L.tx - L.x) * k; L.y += (L.ty - L.y) * k; L.r += (L.tr - L.r) * (calm ? 1 : .16);
+    var on = L.r > .8;
+    ring.style.opacity = on ? 1 : 0;
+    ring.style.width = ring.style.height = 2 * L.r + 'px';
+    ring.style.transform = 'translate(' + (L.x - L.r) + 'px,' + (L.y - L.r) + 'px)';
+    if(on) mask('radial-gradient(circle ' + L.r + 'px at ' + L.x + 'px ' + L.y + 'px,' +
+                (machine ? 'transparent calc(100% - 1px),#000' : '#000 calc(100% - 1px),transparent') + ')');
+    else rest();
+    if(Math.abs(L.tr - L.r) + Math.abs(L.tx - L.x) + Math.abs(L.ty - L.y) > .4) raf = requestAnimationFrame(lens);
+    else if(!L.tr) L.r = 0;
+  }
+  function aim(e, enter){
+    if(busy || e.pointerType === 'touch') return;
+    var b = frame.getBoundingClientRect();
+    L.tx = e.clientX - b.left; L.ty = e.clientY - b.top;
+    if(enter || !L.tr){ if(L.r < 1){ L.x = L.tx; L.y = L.ty; } L.tr = Math.min(104, b.width * .23); say(true); }
+    if(!raf) raf = requestAnimationFrame(lens);
+  }
+  function say(active){ cap.textContent = cap.getAttribute(active || machine ? 'data-machine' : 'data-photo'); }
+
+  function flip(){
     if(busy) return;
     busy = true;
-    if(p.classList.contains('run')){
-      /* restart the keyframes a frame later rather than forcing a layout now */
-      p.classList.remove('run');
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ p.classList.add('run'); }); });
-    } else {
-      p.classList.add('run');
-    }
-    setTimeout(function(){ busy = false; }, 2600);
+    var to = !machine;
+    L.tr = L.r = 0; ring.style.opacity = 0;
+    btn.setAttribute('aria-pressed', to);
+    btn.lastChild.textContent = btn.getAttribute(to ? 'data-on' : 'data-off');
+    play(760, function(p){
+      var h = to ? ease(p) : 1 - ease(p);
+      mask('linear-gradient(#000,#000) 0 0 / 100% ' + h * 100 + '% no-repeat');
+      line.style.transform = 'translateY(' + h * frame.clientHeight + 'px)';
+      line.style.opacity = p < 1 ? 1 : 0;
+    }, function(){ machine = to; busy = false; rest(); say(false); });
   }
-  run();
-  p.addEventListener('mouseenter', run);
+
+  if(!calm) fig.classList.add('wait');
+  var idle = window.requestIdleCallback || function(f){ setTimeout(f, 200); };
+  function begin(){
+    idle(function(){
+      try{
+        edges(function(){
+          fig.classList.add('see');
+          btn.hidden = false;
+          btn.addEventListener('click', flip);
+          frame.addEventListener('pointerenter', function(e){ aim(e, true); });
+          frame.addEventListener('pointermove', function(e){ aim(e, false); });
+          frame.addEventListener('pointerleave', function(){ L.tr = 0; say(false); if(!raf) raf = requestAnimationFrame(lens); });
+          scan();
+        });
+      }catch(err){ fig.classList.remove('wait'); fig.classList.add('run'); }
+    }, {timeout:1200});
+  }
+  if(img.complete && img.naturalWidth) begin();
+  else { img.addEventListener('load', begin, {once:true}); img.addEventListener('error', function(){ fig.classList.remove('wait'); }, {once:true}); }
 })();
 
 /* ---------- publication: fold the long summary, copy the BibTeX ---------- */
@@ -1678,688 +2026,155 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 
 <script>
-/* Small drawn animations beside each project, one per research topic.
-   Every scene is drawn from scratch on a canvas in the page's own colours
-   (no patient data, no dataset images). A scene runs only while it is on
-   screen; a visitor who asks for reduced motion gets one still frame. */
+/* the drawings load when they come near, so the first screen never waits for them */
 (function(){
-  var cvs = Array.prototype.slice.call(document.querySelectorAll('canvas[data-teaser]'));
-  if(!cvs.length) return;
-
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var DPR = Math.min(2, window.devicePixelRatio || 1);
-  var P = {};
-  var FONT = '600 10px Switzer, "Helvetica Neue", Arial, sans-serif';
-
-  /* ---------- helpers ---------- */
-  function readPalette(){
-    var s = getComputedStyle(document.documentElement);
-    ['ink','ink2','faint','rule','accent','paper','paper2','warn'].forEach(function(k){
-      P[k] = s.getPropertyValue('--' + k).trim() || '#888888';
-    });
+  function near(sel, src, margin){
+    var els = document.querySelectorAll(sel), done = false;
+    function go(){ if(done) return; done = true; var s = document.createElement('script'); s.src = src; document.body.appendChild(s); }
+    if(!els.length) return;
+    if(!('IntersectionObserver' in window)){ go(); return; }
+    var io = new IntersectionObserver(function(es){ if(es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); go(); } }, {rootMargin:margin});
+    Array.prototype.forEach.call(els, function(e){ io.observe(e); });
   }
-  function rgb(hex){
-    var h = hex.replace('#','');
-    if(h.length === 3) h = h.replace(/./g, '$&$&');
-    var n = parseInt(h, 16);
-    return [n >> 16 & 255, n >> 8 & 255, n & 255];
-  }
-  function rgba(hex, a){ var c = rgb(hex); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
-  function rng(seed){
-    return function(){
-      seed = seed + 0x6D2B79F5 | 0;
-      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
-  function clamp(x, a, b){ return x < a ? a : x > b ? b : x; }
-  function seg(t, a, b){ return clamp((t - a) / (b - a), 0, 1); }        /* progress of t through [a, b] */
-  function out3(x){ x = clamp(x, 0, 1); return 1 - Math.pow(1 - x, 3); }
-  function inout(x){ x = clamp(x, 0, 1); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-
-  /* a small filled label, used for "B-mode", "T", "unknown" and the like */
-  function tag(ctx, text, x, y, bg, fg, align){
-    ctx.font = FONT;
-    var tw = ctx.measureText(text).width, pw = tw + 10, ph = 15;
-    var left = align === 'right' ? x - pw : align === 'center' ? x - pw / 2 : x;
-    ctx.fillStyle = bg; ctx.fillRect(left, y - ph, pw, ph);
-    ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    ctx.fillText(text, left + 5, y - 4);
-    return pw;
-  }
-  function text(ctx, s, x, y, col, align){
-    ctx.font = FONT; ctx.fillStyle = col; ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
-    ctx.fillText(s, x, y);
-  }
-  /* a closed, slightly irregular outline: what a segmentation contour looks like */
-  function blob(cx, cy, rx, ry, k){
-    var pts = [];
-    for(var i = 0; i < 72; i++){
-      var a = i / 72 * Math.PI * 2;
-      var f = 1 + .09 * Math.sin(2 * a + k) + .06 * Math.sin(3 * a + k * 1.7) + .035 * Math.cos(5 * a + k * .6);
-      pts.push([cx + rx * f * Math.cos(a), cy + ry * f * Math.sin(a)]);
-    }
-    return pts;
-  }
-  function poly(ctx, pts, frac){
-    var n = pts.length, m = frac === undefined ? n : Math.floor(n * frac);
-    ctx.beginPath();
-    ctx.moveTo(pts[0][0], pts[0][1]);
-    for(var i = 1; i <= m; i++){ var p = pts[i % n]; ctx.lineTo(p[0], p[1]); }
-  }
-  function shape(ctx, pts){
-    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
-    for(var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
-    ctx.closePath();
-  }
-
-  var SCENES = {};
-
-  /* ---------- tomography: a probe circles a heart slice, each view paints a strip,
-     the strips settle into one clean image, and the slices stack into a volume ---------- */
-  SCENES.tomo = {
-    period: 10.5, still: 8.6,
-    init: function(w, h){
-      var R = rng(31), rad = Math.min(.4 * h, .3 * w), n = Math.ceil(rad * 2), i, x, y;
-      var raw = document.createElement('canvas'), clean = document.createElement('canvas');
-      raw.width = raw.height = clean.width = clean.height = n;
-      var a = raw.getContext('2d'), b = clean.getContext('2d');
-      var ia = a.createImageData(n, n), ib = b.createImageData(n, n), lo = [13, 14, 17], hi = [236, 235, 230];
-      for(y = 0; y < n; y++) for(x = 0; x < n; x++){
-        i = (y * n + x) * 4;
-        var u = (x + .5) / n * 2 - 1, v = (y + .5) / n * 2 - 1, r = Math.hypot(u, v), th = Math.atan2(v, u);
-        if(r > 1) continue;
-        /* the muscle wall: a thick ring, a little uneven, darker outside and in the cavity */
-        var mid = .6 + .035 * Math.sin(2 * th + .6) + .02 * Math.sin(3 * th), half = .19 + .035 * Math.cos(th + .5);
-        var d = Math.abs(r - mid) / half, wall = 1 / (1 + Math.exp((d - 1) * 14));
-        /* fibres wind round the wall, their angle turning with depth */
-        var fib = .5 + .5 * Math.sin(th * 26 + (r - mid) * 34 * ((r - mid) / half));
-        var sp = Math.sqrt(-2 * Math.log(R() || 1e-6));
-        var va = clamp(sp * (.08 + .5 * wall), 0, 1), vb = .05 + wall * (.5 + .34 * fib);
-        for(var k = 0; k < 3; k++){
-          ia.data[i + k] = lo[k] + (hi[k] - lo[k]) * va;
-          ib.data[i + k] = lo[k] + (hi[k] - lo[k]) * vb;
-        }
-        ia.data[i + 3] = ib.data[i + 3] = 255 * clamp((1 - r) * rad, 0, 1);
-      }
-      a.putImageData(ia, 0, 0); b.putImageData(ib, 0, 0);
-      return {raw:raw, clean:clean, rad:rad, cx:.5 * w, cy:.52 * h, views:18};
-    },
-    draw: function(ctx, w, h, t, S){
-      var N = S.views, rad = S.rad, cx = S.cx, cy = S.cy, i;
-      var go = seg(t, .4, 5), pos = go * N, done = Math.min(N, Math.floor(pos + .35));
-      var a0 = -Math.PI / 2, step = Math.PI * 2 / N;
-      var merge = inout(seg(t, 5.1, 6.3)), lift = inout(seg(t, 6.6, 8)), fade = 1 - seg(t, 9.8, 10.4);
-      var half = rad * .2;
-
-      ctx.globalAlpha = fade;
-      if(lift === 0){
-        /* the circle the probe travels on */
-        ctx.setLineDash([2, 5]); ctx.strokeStyle = rgba(P.ink, .3 * (1 - merge)); ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.arc(cx, cy, rad * 1.13, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-
-        /* only what some view has seen is painted */
-        if(done > 0 && merge < 1){
-          ctx.save(); ctx.beginPath();
-          for(i = 0; i < done; i++){
-            var a = a0 + i * step, ca = Math.cos(a), sa = Math.sin(a);
-            ctx.moveTo(cx + ca * rad - sa * half, cy + sa * rad + ca * half);
-            ctx.lineTo(cx + ca * rad + sa * half, cy + sa * rad - ca * half);
-            ctx.lineTo(cx + ca * rad * .12 + sa * half, cy + sa * rad * .12 - ca * half);
-            ctx.lineTo(cx + ca * rad * .12 - sa * half, cy + sa * rad * .12 + ca * half);
-            ctx.closePath();
-          }
-          ctx.clip(); ctx.drawImage(S.raw, cx - rad, cy - rad, rad * 2, rad * 2); ctx.restore();
-        }
-        if(merge > 0){
-          ctx.globalAlpha = fade * merge;
-          ctx.drawImage(S.clean, cx - rad, cy - rad, rad * 2, rad * 2);
-          ctx.globalAlpha = fade;
-        }
-
-        /* the probe and its beam */
-        if(t > .15 && merge < 1){
-          var pa = a0 + Math.min(pos, N - 1) * step, on = (1 - merge) * seg(t, .15, .4);
-          ctx.save(); ctx.translate(cx, cy); ctx.rotate(pa); ctx.globalAlpha = fade * on;
-          if(go < 1){
-            var gr = ctx.createLinearGradient(rad * 1.05, 0, rad * .12, 0);
-            gr.addColorStop(0, rgba(P.accent, .5)); gr.addColorStop(1, rgba(P.accent, .04));
-            ctx.fillStyle = gr; ctx.fillRect(rad * .12, -half, rad * .94, half * 2);
-            ctx.strokeStyle = rgba(P.accent, .75); ctx.lineWidth = 1.2;
-            for(i = 0; i < 3; i++){                          /* pulses travelling in */
-              var px = rad * (1.05 - .93 * ((t * 1.1 + i / 3) % 1));
-              ctx.beginPath(); ctx.moveTo(px, -half); ctx.lineTo(px, half); ctx.stroke();
-            }
-          }
-          ctx.fillStyle = P.accent;
-          ctx.fillRect(rad * 1.07, -half * 1.15, rad * .11, half * 2.3);
-          ctx.fillRect(rad * 1.18, -half * .5, rad * .1, half);
-          ctx.restore();
-        }
-      } else {
-        /* the slice tips over and its neighbours stack up under it */
-        var L = 9, sq = 1 - .56 * lift, gap = rad * .125 * lift, turn = (t - 6.6) * .28 * lift;
-        for(i = 0; i < L; i++){
-          var yy = cy + (L - 1) / 2 * gap - i * gap;
-          var top = i === L - 1;
-          ctx.save(); ctx.translate(cx, yy); ctx.scale(1, sq); ctx.rotate(turn);
-          ctx.globalAlpha = fade * (top ? 1 : lift);
-          ctx.drawImage(S.clean, -rad, -rad, rad * 2, rad * 2);
-          ctx.strokeStyle = rgba(P.accent, top ? .9 * lift : .5); ctx.lineWidth = top ? 1.4 : 1;
-          ctx.beginPath(); ctx.arc(0, 0, rad - .5, 0, 7); ctx.stroke();
-          ctx.restore();
-        }
-      }
-      ctx.globalAlpha = fade;
-      if(done > 0 && merge < .5) tag(ctx, done + (done === 1 ? ' view' : ' views'), 8, 22, rgba(P.paper, .9), P.accent);
-      if(merge >= .5) tag(ctx, lift > .5 ? 'one volume' : 'one image', 8, 22, P.accent, P.paper);
-      ctx.globalAlpha = 1;
-    }
-  };
-
-  /* ---------- QuantUS: raw RF lines become a B-mode image behind a sweep ---------- */
-  SCENES.quantus = {
-    period: 6.6, still: 3.1,
-    init: function(w, h){
-      var R = rng(7), fw = Math.ceil(w / 2), fh = Math.ceil(h / 2);
-      var f = new Float32Array(fw * fh), g = new Float32Array(fw * fh);
-      var lx = .64 * fw, ly = .6 * fh, lr = .2 * Math.min(fw, fh);
-      var x, y, i;
-      for(y = 0; y < fh; y++) for(x = 0; x < fw; x++){
-        var sp = Math.sqrt(-2 * Math.log(R() || 1e-6));                      /* Rayleigh speckle */
-        var depth = y / fh;
-        var tissue = .5 + .16 * Math.sin(depth * 6 + x / fw * 1.4)
-                   + .9 * Math.exp(-Math.pow((depth - .22) / .03, 2));         /* a bright fascia line */
-        var d = Math.hypot((x - lx) / lr, (y - ly) / (lr * .78));
-        var lesion = d < 1 ? .14 + .86 * d * d * d : 1;                       /* a dark (hypoechoic) lesion */
-        var rim = .55 * Math.exp(-Math.pow((d - 1.02) / .1, 2));
-        f[y * fw + x] = sp * (tissue * lesion + rim) * (1 - .4 * depth);      /* attenuation with depth */
-      }
-      for(y = 0; y < fh; y++) for(x = 0; x < fw; x++){                         /* speckle is elongated sideways */
-        i = y * fw + x;
-        g[i] = (2 * f[i] + f[x > 0 ? i - 1 : i] + f[x < fw - 1 ? i + 1 : i]) / 4;
-      }
-      var oc = document.createElement('canvas'); oc.width = fw; oc.height = fh;
-      /* drawn the way a scanner shows it, light speckle on black, in either theme */
-      var octx = oc.getContext('2d'), img = octx.createImageData(fw, fh), lo = [13, 14, 17], hi = [236, 235, 230];
-      for(i = 0; i < fw * fh; i++){
-        var v = clamp(g[i] / 1.7, 0, 1);
-        img.data[i * 4] = lo[0] + (hi[0] - lo[0]) * v;
-        img.data[i * 4 + 1] = lo[1] + (hi[1] - lo[1]) * v;
-        img.data[i * 4 + 2] = lo[2] + (hi[2] - lo[2]) * v;
-        img.data[i * 4 + 3] = 255;
-      }
-      octx.putImageData(img, 0, 0);
-      var cols = Math.max(12, Math.round(w / 10)), ph = [];
-      for(i = 0; i < cols; i++) ph.push(R() * 6.283);
-      return {oc:oc, g:g, fw:fw, fh:fh, cols:cols, dx:w / cols, ph:ph};
-    },
-    draw: function(ctx, w, h, t, S){
-      ctx.fillStyle = P.paper2; ctx.fillRect(0, 0, w, h);
-      var back = seg(t, 5.5, 6.4);                     /* the image dissolves back into RF before the loop */
-      var sx = -10 + (w + 20) * inout(seg(t, .5, 4.9));
-
-      ctx.save();
-      ctx.beginPath(); ctx.rect(0, 0, Math.max(0, sx), h); ctx.clip();
-      ctx.globalAlpha = 1 - back;
-      ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(S.oc, 0, 0, w, h);
-      ctx.restore();
-
-      ctx.strokeStyle = P.accent; ctx.lineWidth = 1;
-      for(var c = 0; c < S.cols; c++){
-        var x0 = (c + .5) * S.dx, a = x0 > sx ? .85 : back * .85;
-        if(a <= 0) continue;
-        ctx.globalAlpha = a;
-        var fx = Math.min(S.fw - 1, Math.floor(x0 / 2));
-        ctx.beginPath();
-        for(var y = 0; y <= h; y++){
-          var e = S.g[Math.min(S.fh - 1, y >> 1) * S.fw + fx];
-          var xx = x0 + Math.min(S.dx * .6, e * S.dx * .36) * Math.sin(y * 1.15 + S.ph[c] + t * 5);
-          if(y === 0) ctx.moveTo(xx, y); else ctx.lineTo(xx, y);
-        }
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-
-      if(sx > 0 && sx < w && back === 0){
-        var gr = ctx.createLinearGradient(sx - 26, 0, sx, 0);
-        gr.addColorStop(0, rgba(P.accent, 0)); gr.addColorStop(1, rgba(P.accent, .24));
-        ctx.fillStyle = gr; ctx.fillRect(sx - 26, 0, 26, h);
-        ctx.fillStyle = P.accent; ctx.fillRect(sx - 1, 0, 2, h);
-      }
-      if(sx > 70 && back < .5) tag(ctx, 'B-mode', 8, 22, 'rgba(236,235,230,.92)', '#14151a');
-      if(sx < w - 40 || back > .5) tag(ctx, 'raw RF', w - 8, 22, rgba(P.paper, .9), P.accent, 'right');
-    }
-  };
-
-  /* ---------- PET/CT: hot spots get outlined, staged, then a survival curve ---------- */
-  SCENES.petct = {
-    period: 7.6, still: 5.6,
-    init: function(w, h){
-      var cx = .38 * w, cy = .53 * h, rx = Math.min(.3 * w, .5 * h), ry = .4 * h, m = Math.min(w, h);
-      var spots = [
-        {x:cx + .2 * rx, y:cy - .2 * ry, r:.13 * m, k:1.3, label:'T'},
-        {x:cx - .56 * rx, y:cy + .02 * ry, r:.065 * m, k:4.1, label:'N'},
-        {x:cx + .64 * rx, y:cy + .14 * ry, r:.055 * m, k:2.6, label:'N'}
-      ];
-      spots.forEach(function(s){ s.c = blob(s.x, s.y, s.r * 1.18, s.r * 1.05, s.k); });
-      var body = blob(cx, cy, rx, ry, .4).map(function(p){ return [cx + (p[0] - cx) * .97, cy + (p[1] - cy) * .97]; });
-      return {cx:cx, cy:cy, rx:rx, ry:ry, spots:spots, body:body,
-              km:{x:.76 * w, y:.2 * h, w:.19 * w, h:.46 * h}};
-    },
-    draw: function(ctx, w, h, t, S){
-      var fade = 1 - seg(t, 6.7, 7.5);
-      /* the neck in cross-section: soft tissue, spine, airway */
-      shape(ctx, S.body); ctx.fillStyle = rgba(P.ink, .07); ctx.fill();
-      ctx.strokeStyle = rgba(P.ink, .28); ctx.lineWidth = 1; ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(S.cx, S.cy + .5 * S.ry, .2 * S.ry, .17 * S.ry, 0, 0, 7); ctx.fillStyle = rgba(P.ink, .16); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(S.cx - .05 * S.rx, S.cy - .3 * S.ry, .13 * S.ry, .1 * S.ry, 0, 0, 7); ctx.fillStyle = P.paper2; ctx.fill();
-
-      /* metabolic hot spots, the way a PET reads them */
-      S.spots.forEach(function(s, i){
-        var gr = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 1.3);
-        gr.addColorStop(0, rgba(P.ink, .92)); gr.addColorStop(.55, rgba(P.ink, .5)); gr.addColorStop(1, rgba(P.ink, 0));
-        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 1.3, 0, 7); ctx.fill();
-      });
-
-      /* contours trace on, one structure after another */
-      ctx.lineWidth = 1.6; ctx.strokeStyle = P.accent;
-      S.spots.forEach(function(s, i){
-        var p = out3(seg(t, .8 + i * .45, 2.1 + i * .45));
-        if(p <= 0) return;
-        ctx.globalAlpha = fade;
-        poly(ctx, s.c, p); ctx.stroke();
-        if(p >= 1){ shape(ctx, s.c); ctx.fillStyle = rgba(P.accent, .16 * seg(t, 2.4 + i * .3, 3)); ctx.fill(); }
-        var lp = seg(t, 3 + i * .15, 3.3 + i * .15);
-        if(lp > 0){
-          ctx.globalAlpha = fade * lp;
-          tag(ctx, s.label, s.x + s.r * 1.2 + 2, s.y - s.r * .6, P.accent, P.paper);
-        }
-      });
-      ctx.globalAlpha = 1;
-
-      /* recurrence-free survival: a Kaplan-Meier step curve draws in */
-      var K = S.km, kp = seg(t, 3.6, 5.6);
-      ctx.globalAlpha = fade * seg(t, 3.3, 3.7);
-      ctx.strokeStyle = rgba(P.ink, .35); ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(K.x, K.y); ctx.lineTo(K.x, K.y + K.h); ctx.lineTo(K.x + K.w, K.y + K.h); ctx.stroke();
-      text(ctx, 'RFS', K.x, K.y - 5, P.ink2);
-      var steps = [[0, 1], [.14, .93], [.27, .84], [.41, .78], [.56, .71], [.7, .67], [.86, .62], [1, .62]];
-      ctx.save(); ctx.beginPath(); ctx.rect(K.x, K.y - 2, K.w * kp + 1, K.h + 4); ctx.clip();
-      ctx.strokeStyle = P.accent; ctx.lineWidth = 1.6; ctx.beginPath();
-      steps.forEach(function(s, i){
-        var X = K.x + s[0] * K.w, Y = K.y + (1 - s[1]) * K.h * 1.9;
-        if(i === 0) ctx.moveTo(X, Y);
-        else { ctx.lineTo(X, K.y + (1 - steps[i - 1][1]) * K.h * 1.9); ctx.lineTo(X, Y); }
-      });
-      ctx.stroke(); ctx.restore();
-      ctx.globalAlpha = 1;
-    }
-  };
-
-  /* ---------- driving scene: classes fill in, one object has no class ---------- */
-  SCENES.road = {
-    period: 7.6, still: 5.2,
-    init: function(w, h){
-      var yh = .42 * h, vx = .52 * w;
-      var L = function(x, y){ return [x * w, y * h]; };
-      var V = function(dx, dy){ return [vx + dx * w, yh + dy * h]; };
-      var S = {
-        sky:   [L(0, 0), L(1, 0), L(1, .1), V(.05, -.08), V(-.05, -.06), L(0, .04)],
-        bldL:  [L(0, .04), V(-.05, -.06), V(-.05, 0), L(0, .8)],
-        bldR:  [L(1, .1), V(.05, -.08), V(.05, 0), L(1, .8)],
-        walkL: [L(0, .8), V(-.05, 0), V(-.022, 0), L(.07, 1), L(0, 1)],
-        walkR: [L(1, .8), V(.05, 0), V(.022, 0), L(.95, 1), L(1, 1)],
-        road:  [V(-.022, 0), V(.022, 0), L(.95, 1), L(.07, 1)],
-        car:   [L(.61, .83), L(.61, .73), L(.645, .715), L(.668, .635), L(.762, .635), L(.785, .715), L(.82, .73), L(.82, .83)],
-        cow:   {x:.37 * w, y:.64 * h, s:Math.min(w, h) / 175},
-        yh:yh, vx:vx
-      };
-      S.lines = [];                                       /* vertical breaks between buildings */
-      [.18, .4, .62].forEach(function(u){
-        var xL = u * (vx - .05 * w);
-        S.lines.push([[xL, .04 * h + u * (yh - .06 * h - .04 * h)], [xL, .8 * h - u * (.8 * h - yh)]]);
-        var xR = w - u * (w - vx - .05 * w);
-        S.lines.push([[xR, .1 * h + u * (yh - .08 * h - .1 * h)], [xR, .8 * h - u * (.8 * h - yh)]]);
-      });
-      return S;
-    },
-    cow: function(ctx, C, fill, stroke){
-      var s = C.s, x = C.x, y = C.y;
-      ctx.beginPath();
-      ctx.ellipse(x, y, 12 * s, 6 * s, 0, 0, 7);
-      ctx.moveTo(x + 15 * s + 3.6 * s, y - 5 * s); ctx.ellipse(x + 15 * s, y - 5 * s, 3.6 * s, 3 * s, 0, 0, 7);
-      ctx.fillStyle = fill; ctx.fill();
-      ctx.strokeStyle = stroke; ctx.lineWidth = 1.2; ctx.stroke();
-      ctx.beginPath();
-      [-8, -4, 5, 9].forEach(function(dx){ ctx.moveTo(x + dx * s, y + 4 * s); ctx.lineTo(x + dx * s, y + 11 * s); });
-      ctx.stroke();
-    },
-    draw: function(ctx, w, h, t, S){
-      var fade = 1 - seg(t, 6.8, 7.5);
-      var sx = w * inout(seg(t, .4, 2.9));
-      var classes = [['sky', rgba(P.accent, .1)], ['bldL', rgba(P.ink, .14)], ['bldR', rgba(P.ink, .14)],
-                     ['walkL', rgba(P.ink, .06)], ['walkR', rgba(P.ink, .06)], ['road', rgba(P.accent, .26)],
-                     ['car', rgba(P.accent, .62)]];
-
-      /* class colours, painted only behind the sweep */
-      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, sx, h); ctx.clip();
-      ctx.globalAlpha = fade;
-      classes.forEach(function(c){ shape(ctx, S[c[0]]); ctx.fillStyle = c[1]; ctx.fill(); });
-      ctx.restore();
-      ctx.globalAlpha = 1;
-
-      /* the line drawing on top */
-      ctx.strokeStyle = rgba(P.ink, .42); ctx.lineWidth = 1;
-      ['bldL', 'bldR', 'walkL', 'walkR', 'road', 'car'].forEach(function(k){ shape(ctx, S[k]); ctx.stroke(); });
-      ctx.beginPath();
-      S.lines.forEach(function(l){ ctx.moveTo(l[0][0], l[0][1]); ctx.lineTo(l[1][0], l[1][1]); });
-      ctx.stroke();
-      ctx.beginPath();                                      /* lane dashes in perspective */
-      for(var u = .12; u < 1; u += .17){
-        var a = u * u, b = Math.min(1, (u + .07) * (u + .07));
-        ctx.moveTo(S.vx + (.52 * w - S.vx) * a, S.yh + (h - S.yh) * a);
-        ctx.lineTo(S.vx + (.52 * w - S.vx) * b, S.yh + (h - S.yh) * b);
-      }
-      ctx.stroke();
-
-      /* the object no class covers stays a hole in the map */
-      this.cow(ctx, S.cow, P.paper2, rgba(P.ink, .7));
-
-      if(sx > 0 && sx < w){
-        ctx.fillStyle = P.accent; ctx.fillRect(sx - 1, 0, 2, h);
-      }
-
-      var bp = seg(t, 3.1, 3.5);
-      if(bp > 0){
-        var C = S.cow, bx = C.x - 16 * C.s, by = C.y - 12 * C.s, bw = 37 * C.s, bh = 26 * C.s;
-        ctx.globalAlpha = fade * bp;
-        ctx.setLineDash([3, 3]); ctx.lineDashOffset = -t * 14;
-        ctx.strokeStyle = P.warn; ctx.lineWidth = 1.5; ctx.strokeRect(bx, by, bw, bh);
-        ctx.setLineDash([]);
-        var cap = 'cow on the road', n = Math.floor(cap.length * seg(t, 4, 5));
-        var word = n > 0 ? '“' + cap.slice(0, n) + (n < cap.length ? '' : '”') : 'unknown';
-        tag(ctx, word, bx, by - 3, P.warn, P.paper);
-        ctx.globalAlpha = 1;
-      }
-    }
-  };
-
-  /* ---------- statistical learning: a line and its uncertainty settle onto the data ---------- */
-  SCENES.fit = {
-    period: 7, still: 5.5,
-    init: function(w, h){
-      var R = rng(23), pts = [], n = 26, i;
-      for(i = 0; i < n; i++){
-        var x = .06 + .88 * (i + R() * .8) / n;
-        var noise = (R() + R() + R() - 1.5) * .16;
-        pts.push([x, .22 + .52 * x + noise]);
-      }
-      var mx = 0, my = 0;
-      pts.forEach(function(p){ mx += p[0]; my += p[1]; }); mx /= n; my /= n;
-      var sxy = 0, sxx = 0, syy = 0;
-      pts.forEach(function(p){ sxy += (p[0] - mx) * (p[1] - my); sxx += (p[0] - mx) * (p[0] - mx); syy += (p[1] - my) * (p[1] - my); });
-      var slope = sxy / sxx, icpt = my - slope * mx;
-      var r2 = sxy * sxy / (sxx * syy);
-      return {pts:pts, slope:slope, icpt:icpt, r2:r2, m:{l:16, r:12, t:20, b:16}};
-    },
-    draw: function(ctx, w, h, t, S){
-      var m = S.m, W = w - m.l - m.r, H = h - m.t - m.b;
-      var X = function(x){ return m.l + x * W; }, Y = function(y){ return h - m.b - y * H; };
-      var tau = seg(t, .5, 4.6), fade = 1 - seg(t, 6.2, 6.9);
-      var k = Math.exp(-3.4 * tau) * Math.cos(6 * tau);
-      var s = S.slope + (-.4 - S.slope) * k, b = S.icpt + (.72 - S.icpt) * k;
-
-      ctx.strokeStyle = rgba(P.ink, .3); ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(m.l, m.t - 4); ctx.lineTo(m.l, h - m.b); ctx.lineTo(w - m.r + 4, h - m.b); ctx.stroke();
-
-      ctx.globalAlpha = fade;
-      /* the band narrows as the posterior tightens, wider at the ends as it should be */
-      var spread = .035 + .3 * Math.exp(-3 * tau);
-      ctx.beginPath();
-      var x, i;
-      for(i = 0; i <= 24; i++){ x = i / 24; ctx.lineTo(X(x), Y(s * x + b + spread * Math.sqrt(1 + 3 * (x - .5) * (x - .5)))); }
-      for(i = 24; i >= 0; i--){ x = i / 24; ctx.lineTo(X(x), Y(s * x + b - spread * Math.sqrt(1 + 3 * (x - .5) * (x - .5)))); }
-      ctx.closePath(); ctx.fillStyle = rgba(P.accent, .15); ctx.fill();
-
-      var rp = seg(t, 4.4, 5);
-      if(rp > 0){
-        ctx.strokeStyle = rgba(P.ink, .3 * rp); ctx.beginPath();
-        S.pts.forEach(function(p){ ctx.moveTo(X(p[0]), Y(p[1])); ctx.lineTo(X(p[0]), Y(s * p[0] + b)); });
-        ctx.stroke();
-      }
-      ctx.strokeStyle = P.accent; ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.moveTo(X(0), Y(b)); ctx.lineTo(X(1), Y(s + b)); ctx.stroke();
-      ctx.globalAlpha = 1;
-
-      ctx.fillStyle = P.ink2;
-      S.pts.forEach(function(p){ ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 2.3, 0, 7); ctx.fill(); });
-
-      ctx.globalAlpha = fade;
-      text(ctx, 'iter ' + Math.round(tau * 200), m.l + 6, 14, P.faint);
-      if(rp > 0){ ctx.globalAlpha = fade * rp; text(ctx, 'R² ' + S.r2.toFixed(2), w - m.r, 14, P.accent, 'right'); }
-      ctx.globalAlpha = 1;
-    }
-  };
-
-  /* ---------- the drone: reach the waypoint without entering a view cone ---------- */
-  SCENES.drone = {
-    period: 9, still: 4.4,
-    init: function(w, h){
-      var R = rng(11), hills = [[.22, .62, .3], [.62, .3, .34], [.86, .82, .22]], rings = [];
-      var m = Math.min(w, h);
-      hills.forEach(function(hl, j){
-        for(var i = 0; i < 4; i++){
-          var r = hl[2] * m * (.3 + .24 * i);
-          rings.push(blob(hl[0] * w, hl[1] * h, r * 1.25, r, j * 2.1 + i * .7 + R()));
-        }
-      });
-      return {
-        rings:rings,
-        obs:[{x:.3 * w, y:.18 * h, a:2.05, sw:.42, ph:0}, {x:.6 * w, y:.42 * h, a:-2.3, sw:.38, ph:2}],
-        reach:.42 * m,
-        path:[[.06 * w, .82 * h], [.45 * w, .99 * h], [1.02 * w, .8 * h], [.9 * w, .16 * h]],
-        rays:Array.apply(null, Array(12)).map(function(){ return R(); })
-      };
-    },
-    at: function(p, u){
-      var v = 1 - u;
-      return [v * v * v * p[0][0] + 3 * v * v * u * p[1][0] + 3 * v * u * u * p[2][0] + u * u * u * p[3][0],
-              v * v * v * p[0][1] + 3 * v * v * u * p[1][1] + 3 * v * u * u * p[2][1] + u * u * u * p[3][1]];
-    },
-    draw: function(ctx, w, h, t, S){
-      var self = this;
-      ctx.strokeStyle = rgba(P.ink, .14); ctx.lineWidth = 1;
-      S.rings.forEach(function(r){ shape(ctx, r); ctx.stroke(); });
-
-      /* observers sweep their cones back and forth */
-      S.obs.forEach(function(o){
-        var a = o.a + o.sw * Math.sin(t * 1.05 + o.ph), half = .36;
-        ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.arc(o.x, o.y, S.reach, a - half, a + half); ctx.closePath();
-        ctx.fillStyle = rgba(P.warn, .13); ctx.fill();
-        ctx.strokeStyle = rgba(P.warn, .4); ctx.stroke();
-        ctx.beginPath(); ctx.arc(o.x, o.y, 3, 0, 7); ctx.fillStyle = P.warn; ctx.fill();
-      });
-
-      var goal = S.path[3], u = inout(seg(t, .6, 7.2)), fade = 1 - seg(t, 8.4, 9);
-
-      /* waypoint, with a ring that pulses once the drone arrives */
-      ctx.strokeStyle = P.ink2; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.arc(goal[0], goal[1], 6, 0, 7); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(goal[0] - 9, goal[1]); ctx.lineTo(goal[0] + 9, goal[1]); ctx.moveTo(goal[0], goal[1] - 9); ctx.lineTo(goal[0], goal[1] + 9); ctx.stroke();
-      var pp = seg(t, 7.2, 8.3);
-      if(pp > 0 && pp < 1){
-        ctx.strokeStyle = rgba(P.accent, 1 - pp); ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(goal[0], goal[1], 6 + 14 * pp, 0, 7); ctx.stroke();
-      }
-
-      ctx.globalAlpha = fade;
-      /* the flown path */
-      ctx.setLineDash([2, 4]); ctx.strokeStyle = rgba(P.accent, .6); ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      for(var i = 0; i <= 40; i++){
-        var q = self.at(S.path, u * i / 40);
-        if(i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
-      }
-      ctx.stroke(); ctx.setLineDash([]);
-
-      /* twelve LiDAR rays and the drone itself */
-      var d = self.at(S.path, u);
-      ctx.strokeStyle = rgba(P.accent, .38); ctx.lineWidth = .8; ctx.fillStyle = rgba(P.accent, .7);
-      S.rays.forEach(function(r, k){
-        var a = k / 12 * Math.PI * 2 + t * .4, len = 12 + 10 * (.5 + .5 * Math.sin(t * 1.7 + r * 9));
-        var ex = d[0] + Math.cos(a) * len, ey = d[1] + Math.sin(a) * len;
-        ctx.beginPath(); ctx.moveTo(d[0], d[1]); ctx.lineTo(ex, ey); ctx.stroke();
-        ctx.fillRect(ex - .8, ey - .8, 1.6, 1.6);
-      });
-      ctx.fillStyle = P.accent;
-      [[-3.2, -3.2], [3.2, -3.2], [-3.2, 3.2], [3.2, 3.2]].forEach(function(o){
-        ctx.beginPath(); ctx.arc(d[0] + o[0], d[1] + o[1], 1.9, 0, 7); ctx.fill();
-      });
-      ctx.beginPath(); ctx.arc(d[0], d[1], 2.2, 0, 7); ctx.fill();
-      ctx.globalAlpha = 1;
-    }
-  };
-
-  /* ---------- run them ---------- */
-  var items = cvs.map(function(c){
-    return {c:c, ctx:c.getContext('2d'), sc:SCENES[c.getAttribute('data-teaser')], vis:false, w:0, h:0, S:null};
-  }).filter(function(it){ return it.sc && it.ctx; });
-  if(!items.length) return;
-
-  function fit(it){
-    var r = it.c.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
-    if(!w || !h) return false;
-    if(w !== it.w || h !== it.h){
-      it.w = w; it.h = h;
-      it.c.width = Math.round(w * DPR); it.c.height = Math.round(h * DPR);
-      it.S = it.sc.init(w, h);
-    }
-    return true;
-  }
-  function draw(it, t){
-    if(!fit(it)) return;
-    var ctx = it.ctx;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.clearRect(0, 0, it.w, it.h);
-    ctx.globalAlpha = 1; ctx.setLineDash([]); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    it.sc.draw(ctx, it.w, it.h, t, it.S);
-  }
-  function stills(){ items.forEach(function(it){ draw(it, it.sc.still); }); }
-
-  var t0 = performance.now(), raf = 0;
-  function frame(now){
-    raf = 0;
-    var any = false;
-    items.forEach(function(it){
-      if(!it.vis) return;
-      any = true;
-      draw(it, ((now - t0) / 1000) % it.sc.period);
-    });
-    if(any && !document.hidden) raf = requestAnimationFrame(frame);
-  }
-  function kick(){ if(!raf && !still) raf = requestAnimationFrame(frame); }
-
-  readPalette();
-  if(still || !('IntersectionObserver' in window)){
-    stills();
-    addEventListener('resize', stills);
-  } else {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        items.forEach(function(it){ if(it.c === e.target) it.vis = e.isIntersecting; });
-      });
-      kick();
-    }, {rootMargin:'80px 0px'});
-    items.forEach(function(it){ io.observe(it.c); });
-    document.addEventListener('visibilitychange', kick);
-  }
-
-  /* a theme change swaps the colours; cached images are rebuilt on the next draw */
-  function retheme(){
-    readPalette();
-    items.forEach(function(it){ it.w = 0; });
-    if(still || !('IntersectionObserver' in window)) stills();
-  }
-  new MutationObserver(retheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
+  near('#fig-pipeline,#fig-results', 'js/figures.js?v=3d189d53', '800px 0px');
+  near('canvas[data-teaser]', 'js/scenes.js?v=8dfcc924', '1200px 0px');
 })();
-
 </script>
 
 <script type="module">
 /* ============================================================
    The globe in "Where I've worked".
 
-   COBE (6 kB, self-hosted) draws a dotted earth on a canvas.
-   Picking a place eases the globe round to face it; left alone
-   it drifts west. The flat SVG map stays in the markup and is
-   used whenever WebGL is missing, so nothing is lost.
+   COBE (6 kB, self-hosted) draws the dotted earth. The routes,
+   markers and names are drawn over it on a second canvas, using
+   COBE's own projection. Point at a place in the list and the
+   globe turns to face it; click to keep it there. Left alone it
+   sways a little, never far enough to lose the places. The flat
+   SVG map stays in the markup for browsers without WebGL.
    ============================================================ */
 let createGlobe = null;      /* COBE is imported when the section comes near */
 
 (function () {
   const canvas = document.getElementById('globe');
+  const over = document.getElementById('routes');
   const wrap = document.getElementById('globewrap');
-  const readout = document.getElementById('mapread');
-  if (!canvas || !wrap) return;
+  if (!canvas || !over || !wrap) return;
 
   const buttons = [...document.querySelectorAll('.placebtn')];
-  const idle = readout ? readout.textContent : '';
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const { PI, sin, cos } = Math;
 
-  /* cobe's own convention for pointing a lat/long at the viewer */
-  const anglesFor = (lat, lng) => [
-    Math.PI - ((lng * Math.PI) / 180 - Math.PI / 2),
-    (lat * Math.PI) / 180,
-  ];
+  /* cobe's own conventions: which way to turn to face a place, and where a place sits on the unit sphere */
+  const anglesFor = (lat, lng) => [PI - ((lng * PI) / 180 - PI / 2), (lat * PI) / 180];
+  const unit = (lat, lng) => {
+    const a = (lat * PI) / 180, b = (lng * PI) / 180 - PI, c = cos(a);
+    return [-c * cos(b), sin(a), c * sin(b)];
+  };
 
   const places = buttons.map((b) => ({
-    el: b,
-    lat: parseFloat(b.dataset.lat),
-    lng: parseFloat(b.dataset.lng),
-    blurb: b.dataset.blurb,
-    home: b.classList.contains('home'),
+    lat: +b.dataset.lat, lng: +b.dataset.lng, name: b.dataset.label, side: b.dataset.side || 'r',
+    at: unit(+b.dataset.lat, +b.dataset.lng),
+    home: b.classList.contains('home'), origin: b.classList.contains('origin'),
   }));
+
+  /* great-circle routes: out from Thiruvananthapuram, and the one that led there */
+  const home = places.findIndex((p) => p.home);
+  const routes = places.map((p, i) => {
+    if (i === home || home < 0) return null;
+    const a = p.origin ? p.at : places[home].at, b = p.origin ? places[home].at : p.at;
+    const w = Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
+    const pts = [];
+    for (let k = 0; k <= 48; k++) {
+      const t = k / 48, s = sin(w), u = sin((1 - t) * w) / s, v = sin(t * w) / s;
+      pts.push([a.map((x, j) => x * u + b[j] * v), 1 + (0.02 + 0.2 * Math.min(1, w)) * sin(PI * t)]);
+    }
+    return { i, pts, origin: p.origin };
+  }).filter(Boolean);
 
   /* ---------- palette, read from the page so themes stay in step ---------- */
   const hexToRgb = (hex) => {
     const v = hex.trim().replace('#', '');
     const n = parseInt(v.length === 3 ? v.split('').map((c) => c + c).join('') : v, 16);
-    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   };
+  let C = {};
   function palette() {
     const cs = getComputedStyle(document.documentElement);
-    const pick = (name, fallback) => {
-      const raw = cs.getPropertyValue(name).trim();
-      return raw.startsWith('#') ? hexToRgb(raw) : hexToRgb(fallback);
-    };
-    const dark = document.documentElement.dataset.theme === 'dark'
-      || (!document.documentElement.dataset.theme
-          && matchMedia('(prefers-color-scheme: dark)').matches);
+    ['accent', 'ink', 'paper', 'warn'].forEach((k) => { C[k] = hexToRgb(cs.getPropertyValue('--' + k)); });
+    const dark = C.paper[0] < 128;
     return {
       dark: dark ? 1 : 0,
-      base: dark ? [0.32, 0.34, 0.38] : [0.86, 0.85, 0.81],
-      glow: dark ? [0.08, 0.09, 0.11] : [0.98, 0.98, 0.96],
-      marker: pick('--accent', dark ? '#7fa9e0' : '#1d4f91'),
+      base: dark ? [0.34, 0.37, 0.43] : [0.9, 0.89, 0.86],
+      glow: dark ? [0.1, 0.115, 0.145] : [0.98, 0.98, 0.96],
     };
   }
+  const ink = (k, a) => 'rgba(' + C[k].join(',') + ',' + a + ')';
 
   /* ---------- state ---------- */
-  let globe = null;
-  let phi = anglesFor(20, 60)[0];      // start looking at south Asia
-  let theta = 0.24;
-  let targetPhi = phi;
-  let targetTheta = theta;
-  let drifting = !calm;
-  let active = -1;
+  const [phi0, theta0] = anglesFor(27, 49);      /* Europe and India both in view */
+  let globe = null, phi = phi0, theta = theta0, base = phi0, tilt = theta0;
+  let active = -1, pinned = -1, touched = 0;
+  let pointerDown = false, lastX = 0, dragged = 0;
 
-  /* dragging */
-  let pointerDown = false;
-  let lastX = 0;
-  let dragged = 0;
+  /* ---------- routes, markers and names ---------- */
+  const ctx = over.getContext('2d');
+  function draw(size, dpr, now) {
+    const px = Math.round(size * dpr);
+    if (over.width !== px) { over.width = px; over.height = px; }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+    const c = cos(theta), d = cos(phi), e = sin(theta), f = sin(phi), R = size * 0.4;
+    const view = (v, k) => {
+      const x = d * v[0] + f * v[2], y = f * e * v[0] + c * v[1] - d * e * v[2], z = -f * c * v[0] + e * v[1] + d * c * v[2];
+      return [size / 2 + x * R * k, size / 2 - y * R * k, z, Math.hypot(x, y) * k];
+    };
+    const near = (z) => Math.max(0, Math.min(1, (z + 0.02) / 0.22));
+    ctx.lineCap = 'round';
+
+    routes.forEach((r, n) => {
+      const on = active === r.i || active === home, dim = active !== -1 && !on;
+      const P = r.pts.map((q) => view(q[0], q[1]));
+      for (let k = 1; k < P.length; k++) {
+        const a = P[k - 1], b = P[k];
+        const vis = b[2] > 0 ? near(b[2]) : b[3] > 1 ? 0.35 : 0;
+        if (!vis || (r.origin && k % 4 > 1)) continue;
+        ctx.strokeStyle = ink(r.origin ? 'warn' : 'accent', vis * (dim ? 0.22 : on ? 1 : 0.8));
+        ctx.lineWidth = on ? 2.4 : 1.7;
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      }
+      if (!calm && !dim) {                          /* a point travels along each route */
+        const t = ((now * 0.22 + n * 0.23) % 1.25) * 48;
+        if (t < 48) {
+          const a = P[Math.floor(t)], b = P[Math.min(48, Math.floor(t) + 1)], u = t % 1;
+          if (a[2] > 0) { ctx.fillStyle = ink(r.origin ? 'warn' : 'accent', near(a[2])); ctx.beginPath(); ctx.arc(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, 3.4, 0, 7); ctx.fill(); }
+        }
+      }
+    });
+
+    const fs = Math.max(11.5, Math.min(14, size / 42));
+    ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    places.forEach((p, i) => {
+      const q = view(p.at, 1), a = near(q[2]);
+      p.x = q[0]; p.y = q[1]; p.seen = a > 0.3;
+      if (!a) return;
+      const on = active === i, dim = active !== -1 && !on ? 0.45 : 1;
+      if (on || (p.home && active === -1)) {
+        const s = calm ? 0.5 : (now * 0.7) % 1;
+        ctx.strokeStyle = ink('accent', a * (1 - s) * 0.9); ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(q[0], q[1], 6 + 15 * s, 0, 7); ctx.stroke();
+      }
+      ctx.fillStyle = ink(p.origin ? 'warn' : 'accent', a); ctx.strokeStyle = ink('paper', a); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(q[0], q[1], on || p.home ? 6 : 4.6, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.font = (on || p.home ? 600 : 500) + ' ' + fs + 'px Switzer, Arial, sans-serif';
+      const tw = ctx.measureText(p.name).width + 14;
+      let left = p.side[0] === 'l';                 /* a name that would leave the canvas changes sides */
+      if (left && q[0] - tw < 0) left = false; else if (!left && q[0] + tw > size) left = true;
+      const tx = q[0] + (left ? -12 : 12), ty = q[1] + (p.side[1] === 't' ? -7 : p.side[1] === 'b' ? 8 : 0);
+      ctx.textAlign = left ? 'right' : 'left';
+      ctx.strokeStyle = ink('paper', a * 0.92 * dim); ctx.lineWidth = 4.5; ctx.strokeText(p.name, tx, ty);
+      ctx.fillStyle = ink('ink', a * dim); ctx.fillText(p.name, tx, ty);
+    });
+  }
 
   function build() {
     if (globe) { globe.destroy(); globe = null; }
@@ -2375,26 +2190,30 @@ let createGlobe = null;      /* COBE is imported when the section comes near */
       theta: 0,
       dark: p.dark,
       diffuse: 1.2,
-      mapSamples: 15000,
-      mapBrightness: p.dark ? 4.4 : 1.9,
-      mapBaseBrightness: p.dark ? 0.06 : 0.16,
+      mapSamples: size > 500 ? 22000 : 15000,
+      mapBrightness: p.dark ? 5.2 : 2.1,
+      mapBaseBrightness: p.dark ? 0.05 : 0.14,
       baseColor: p.base,
-      markerColor: p.marker,
+      markerColor: [1, 1, 1],
       glowColor: p.glow,
       opacity: 1,
-      markers: places.map((pl) => ({
-        location: [pl.lat, pl.lng],
-        size: pl.home ? 0.09 : 0.06,
-      })),
+      markers: [],
       onRender: (state) => {
-        if (drifting && !pointerDown) targetPhi -= 0.0035;
-        phi += (targetPhi - phi) * 0.075;
-        theta += (targetTheta - theta) * 0.075;
+        const now = performance.now() / 1000;
+        if (!pointerDown) {
+          if (active === -1 && touched && now - touched > 5) {     /* a while after a drag, come back to the places */
+            base += (phi0 - base) * 0.02; tilt += (theta0 - tilt) * 0.02;
+          }
+          const sway = calm || active !== -1 ? 0 : sin(now * 0.3) * 0.2;
+          phi += (base + sway - phi) * 0.075;
+        }
+        theta += (tilt - theta) * 0.075;
         state.phi = phi;
         state.theta = theta;
         const s = canvas.clientWidth || size;
         state.width = s * dpr;
         state.height = s * dpr;
+        draw(s, dpr, now);
       },
     });
 
@@ -2404,35 +2223,25 @@ let createGlobe = null;      /* COBE is imported when the section comes near */
 
   /* ---------- picking a place ---------- */
   function go(i) {
-    const pl = places[i];
-    if (!pl) return;
-    const [p1, t1] = anglesFor(pl.lat, pl.lng);
-
-    /* take the short way round rather than unwinding the long way */
-    const turns = Math.round((phi - p1) / (Math.PI * 2));
-    targetPhi = p1 + turns * Math.PI * 2;
-    targetTheta = t1;
-    drifting = false;
     active = i;
-
     buttons.forEach((b, n) => b.setAttribute('aria-pressed', n === i ? 'true' : 'false'));
-    if (readout) readout.textContent = pl.blurb;
+    if (i === -1) { touched = performance.now() / 1000 - 5; return; }
+    const a = places[i].at, b = places[home < 0 ? i : home].at, m = a.map((v, k) => v * 0.68 + b[k] * 0.32), len = Math.hypot(...m);
+    const [p1, t1] = anglesFor((Math.asin(m[1] / len) * 180) / PI, ((Math.atan2(m[2], -m[0]) + PI) * 180) / PI);
+    /* take the short way round rather than unwinding the long way */
+    base = p1 + Math.round((phi - p1) / (PI * 2)) * PI * 2;
+    tilt = t1 * 0.8;
   }
-
-  function release() {
-    drifting = !calm;
-    active = -1;
-    buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
-    if (readout) readout.textContent = idle;
-  }
-
   buttons.forEach((b, i) => {
-    b.addEventListener('click', () => (active === i ? release() : go(i)));
+    b.addEventListener('click', () => { pinned = pinned === i ? -1 : i; go(pinned); });
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') go(i); });
   });
+  const list = wrap.querySelector('.placelist');
+  if (list) list.addEventListener('pointerleave', () => go(pinned));
 
-  /* ---------- drag to spin ---------- */
+  /* ---------- drag to spin, or tap a marker ---------- */
   canvas.addEventListener('pointerdown', (e) => {
-    pointerDown = true; lastX = e.clientX; dragged = 0;
+    pointerDown = true; lastX = e.clientX; dragged = 0; base = phi;
     canvas.classList.add('dragging');
     canvas.setPointerCapture(e.pointerId);
   });
@@ -2441,18 +2250,20 @@ let createGlobe = null;      /* COBE is imported when the section comes near */
     const dx = e.clientX - lastX;
     lastX = e.clientX;
     dragged += Math.abs(dx);
-    targetPhi += dx * 0.006;
-    phi = targetPhi;                 /* follow the finger exactly */
+    base += dx * 0.006;
+    phi = base;                      /* follow the finger exactly */
   });
-  function endDrag() {
+  function endDrag(e) {
     if (!pointerDown) return;
     pointerDown = false;
     canvas.classList.remove('dragging');
     if (dragged > 4) {               /* a real drag, not a tap */
-      drifting = !calm;
-      active = -1;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
-      if (readout) readout.textContent = idle;
+      pinned = -1; go(-1); touched = performance.now() / 1000;
+    } else if (e && e.type === 'pointerup') {
+      const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      let best = -1, near = 30;
+      places.forEach((p, i) => { const q = Math.hypot(p.x - x, p.y - y); if (p.seen && q < near) { near = q; best = i; } });
+      pinned = best === pinned ? -1 : best; go(pinned);
     }
   }
   canvas.addEventListener('pointerup', endDrag);
@@ -2460,11 +2271,11 @@ let createGlobe = null;      /* COBE is imported when the section comes near */
   canvas.addEventListener('lostpointercapture', endDrag);
 
   /* ---------- rebuild on theme change and on resize ---------- */
-  let resizeTimer = null;
+  let resizeTimer = null, builtAt = 0;
   addEventListener('resize', () => {
-    if (!globe) return;
+    if (!globe || canvas.clientWidth === builtAt) return;       /* a phone hiding its address bar is not a resize */
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(build, 200);
+    resizeTimer = setTimeout(() => { builtAt = canvas.clientWidth; build(); }, 200);
   }, { passive: true });
 
   const rebuild = () => { if (globe) build(); };
@@ -2483,12 +2294,10 @@ let createGlobe = null;      /* COBE is imported when the section comes near */
     import('./js/cobe.js').then((m) => {
       createGlobe = m.default;
       build();
+      builtAt = canvas.clientWidth;
       new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (globe && globe.toggle) globe.toggle(en.isIntersecting);
-          drifting = en.isIntersecting && !calm && active === -1;
-        });
-      }, { threshold: 0.05 }).observe(wrap);
+        entries.forEach((en) => { if (globe && globe.toggle) globe.toggle(en.isIntersecting); });
+      }, { threshold: 0.02 }).observe(wrap);
     }).catch(() => {
       /* no WebGL: the flat map is already in the markup, so just leave it */
       wrap.classList.remove('live');

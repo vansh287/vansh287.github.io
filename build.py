@@ -7,6 +7,7 @@ through untouched from site/partials/.
 """
 
 import base64
+import hashlib
 import io
 import json
 import re
@@ -126,6 +127,16 @@ def portrait_lqip():
         return ""          # no Pillow: the frame simply stays dark until the photo loads
 
 
+def lazy_script(name):
+    """Copy a partial into js/ and return its address with a content hash, so a
+    changed file is never served from an old cache. The page loads these late."""
+    text = (PARTIALS / name).read_text(encoding="utf-8")
+    out = ROOT / "js" / name
+    if not out.exists() or out.read_text(encoding="utf-8") != text:
+        out.write_text(text, encoding="utf-8")
+    return "js/%s?v=%s" % (name, hashlib.md5(text.encode("utf-8")).hexdigest()[:8])
+
+
 def render(content=None):
     c = content if content is not None else load_content()
 
@@ -148,7 +159,8 @@ def render(content=None):
         css=(PARTIALS / "style.css").read_text(encoding="utf-8"),
         app_js=(PARTIALS / "app.js").read_text(encoding="utf-8"),
         globe_js=(PARTIALS / "globe.js").read_text(encoding="utf-8"),
-        teasers_js=(PARTIALS / "teasers.js").read_text(encoding="utf-8"),
+        scenes_src=lazy_script("scenes.js"),
+        figures_src=lazy_script("figures.js"),
         head_js=(PARTIALS / "head.js").read_text(encoding="utf-8"),
         jsonld=build_jsonld(c),
         lqip=portrait_lqip(),

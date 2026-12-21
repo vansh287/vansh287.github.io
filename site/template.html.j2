@@ -127,19 +127,24 @@
     <figure class="portrait" id="portrait">
       <div class="frame"{% if lqip %} style="background-image:url({{ lqip }})"{% endif %}>
         <picture>
-          <source type="image/webp" sizes="(max-width:820px) 230px, (max-width:1180px) 32vw, 380px"
-                  srcset="img/vansh-340.webp 340w, img/vansh-460.webp 460w, img/vansh-560.webp 560w, img/vansh-880.webp 880w" />
+          <source type="image/webp" sizes="(max-width:500px) 92vw, (max-width:820px) 460px, (max-width:1420px) 31vw, 440px"
+                  srcset="img/vansh-340.webp 340w, img/vansh-460.webp 460w, img/vansh-560.webp 560w, img/vansh-700.webp 700w, img/vansh-880.webp 880w" />
           <img src="img/vansh-560.jpg"
-               srcset="img/vansh-340.jpg 340w, img/vansh-460.jpg 460w, img/vansh-560.jpg 560w, img/vansh-880.jpg 880w"
-               sizes="(max-width:820px) 230px, (max-width:1180px) 32vw, 380px"
+               srcset="img/vansh-340.jpg 340w, img/vansh-460.jpg 460w, img/vansh-560.jpg 560w, img/vansh-700.jpg 700w, img/vansh-880.jpg 880w"
+               sizes="(max-width:500px) 92vw, (max-width:820px) 460px, (max-width:1420px) 31vw, 440px"
                width="880" height="1105" alt="{{ person.photo_alt|e }}"
                fetchpriority="high" decoding="async" />
         </picture>
         <!-- a detector pass that locks onto the face: the page's one signature moment -->
-        <span class="scan" aria-hidden="true"></span>
+        <canvas class="edges" aria-hidden="true"></canvas>
+        <span class="scanline" aria-hidden="true"></span>
+        <span class="lens" aria-hidden="true"></span>
         <span class="detect" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="tag">face <b>0.98</b></span></span>
       </div>
-      <figcaption><span>{{ person.photo_caption_left|e }}</span><span>{{ person.photo_caption_right|e }}</span></figcaption>
+      <figcaption>
+        <span id="seecap" data-photo="{{ person.photo_caption_right|e }}" data-machine="{{ person.machine_caption|e }}">{{ person.photo_caption_right|e }}</span>
+        <button id="seebtn" type="button" aria-pressed="false" data-on="{{ person.machine_off|e }}" data-off="{{ person.machine_on|e }}" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5V2.5a1 1 0 0 1 1-1H5M11 1.5h2.5a1 1 0 0 1 1 1V5M14.5 11v2.5a1 1 0 0 1-1 1H11M5 14.5H2.5a1 1 0 0 1-1-1V11"/><circle cx="8" cy="8" r="2.4"/></svg><span>{{ person.machine_on|e }}</span></button>
+      </figcaption>
     </figure>
   </div>
 </section>
@@ -176,15 +181,17 @@
 </section>
 
 <!-- ==================== PUBLICATION ==================== -->
-<section class="s wrap" id="publication">
+<section class="s wide wrap" id="publication">
   <div class="rail reveal"><h2>{{ publication.heading|e }}</h2></div>
   <div class="sbody">
-  <article class="paper reveal">
-    <p class="venue"><span>{{ publication.venue|e }}</span>{% if publication.badge %}<span class="badge">{{ publication.badge|e }}</span>{% endif %}</p>
-    <h3>{{ publication.title|e }}</h3>
-    <p class="authors">{{ publication.authors_html }}</p>
+  <article class="paper">
+    <header class="reveal">
+      <p class="venue"><span>{{ publication.venue|e }}</span>{% if publication.badge %}<span class="badge">{{ publication.badge|e }}</span>{% endif %}</p>
+      <h3>{{ publication.title|e }}</h3>
+      <p class="authors">{{ publication.authors_html }}</p>
+    </header>
 
-    <div class="paperbody">
+    <div class="paperbody reveal">
     <div>
     <div class="prose">
 {%- for p in publication.paragraphs_html[:1] %}
@@ -217,37 +224,28 @@
       <h4>{{ publication.glance_heading|e }}</h4>
       <dl>
 {%- for g in publication.glance %}
-        <dt>{{ g.label|e }}</dt>
-        <dd>{{ g.value_html }}</dd>
+        <div><dt>{{ g.label|e }}</dt><dd>{{ g.value_html }}</dd></div>
 {%- endfor %}
       </dl>
     </aside>
     </div>
 
 {%- for f in publication.figures %}
-
-    <figure class="plate">
-{%- if f.zoom %}
-      <a class="zoom" href="{{ f.zoom|e }}" target="_blank" rel="noopener"
-         aria-label="{{ f.zoom_label|e }}">
-        <picture>
-          <source type="image/webp" sizes="(max-width:760px) 92vw, (max-width:1240px) 66vw, 800px"
-                  srcset="{{ f.srcset|e }}" />
-          <img src="{{ f.fallback|e }}" width="{{ f.width|e }}" height="{{ f.height|e }}" loading="lazy" decoding="async"
-               alt="{{ f.alt|e }}" />
-        </picture>
-        <span class="zoomtag">View full size</span>
-      </a>
+{%- if f.native == 'pipeline' %}
+{% include 'partials/fig_pipeline.html.j2' %}
+{%- elif f.native == 'results' %}
+{% include 'partials/fig_results.html.j2' %}
 {%- else %}
-      <picture>
-        <source type="image/webp" sizes="(max-width:760px) 92vw, (max-width:1240px) 66vw, 800px"
-                srcset="{{ f.srcset|e }}" />
-        <img src="{{ f.fallback|e }}" width="{{ f.width|e }}" height="{{ f.height|e }}" loading="lazy" decoding="async"
-             alt="{{ f.alt|e }}" />
-      </picture>
-{%- endif %}
-      <figcaption><b>{{ f.caption_lead|e }}</b> {{ f.caption_html }}</figcaption>
+    <figure class="fig plain">
+      <a class="zoom" href="{{ (f.zoom or f.fallback)|e }}" target="_blank" rel="noopener"{% if f.zoom_label %} aria-label="{{ f.zoom_label|e }}"{% endif %}>
+        <picture>
+          <source type="image/webp" sizes="(max-width:1240px) 92vw, 1128px" srcset="{{ f.srcset|e }}" />
+          <img src="{{ f.fallback|e }}" width="{{ f.width|e }}" height="{{ f.height|e }}" loading="lazy" decoding="async" alt="{{ f.alt|e }}" />
+        </picture>
+      </a>
+      <figcaption><p><b>{{ f.caption_lead|e }}</b> {{ f.caption_html }}</p></figcaption>
     </figure>
+{%- endif %}
 {%- endfor %}
   </article>
   </div>
@@ -256,46 +254,63 @@
 {%- macro worklist(items) %}
 {%- for it in items %}
 
-    <article class="item reveal{% if it.teaser %} has-teaser{% endif %}">
+    <article class="item reveal{% if it.teaser %} has-teaser{% endif %}{% if it.feature %} feature{% endif %}">
 {%- if it.teaser %}
       <div class="teaser" aria-hidden="true"><canvas data-teaser="{{ it.teaser|e }}"></canvas></div>
 {%- endif %}
       <div class="itembody">
+        <header>
         <p class="meta">
 {%- if it.ongoing %}<span class="now">{{ it.ongoing_label or 'Ongoing'|e }}</span>{% endif %}
 {%- for m in it["meta"] %}<span>{{ m|e }}</span>{% endfor -%}
         </p>
         <h3>{{ it.title|e }}</h3>
+        </header>
         <div class="prose">
 {%- for p in it.paragraphs_html %}
           <p>{{ p }}</p>
 {%- endfor %}
-        </div>
 {%- if it.links %}
-        <p class="itemlinks">
+          <p class="itemlinks">
 {%- for l in it.links %}<a href="{{ l.href|e }}" target="_blank" rel="noopener">{{ l.label|e }} <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></a>{% endfor -%}
-        </p>
+          </p>
 {%- endif %}
+        </div>
       </div>
     </article>
 {%- endfor %}
 {%- endmacro %}
 
 <!-- ==================== RESEARCH ==================== -->
-<section class="s wrap" id="research">
+<section class="s wide wrap" id="research">
   <div class="rail reveal"><h2>{{ research.heading|e }}</h2></div>
-  <div class="sbody">
+  <div class="sbody work">
 {{- worklist(research["items"]) }}
   </div>
 </section>
 
 <!-- ==================== PLACES / GLOBE ==================== -->
-<section class="s wrap" id="places">
+<section class="s wide wrap" id="places">
   <div class="rail reveal"><h2>{{ places.heading|e }}</h2></div>
   <div class="sbody">
-  <div class="globewrap reveal" id="globewrap">
+  <div class="globewrap" id="globewrap">
+    <div class="places">
+      <p class="placeslead">{{ places.caption_idle|e }}</p>
+      <ul class="placelist">
+{%- for n in places.nodes %}
+        <li>
+          <button type="button" class="placebtn{% if n.home %} home{% endif %}{% if n.origin %} origin{% endif %}"
+                  data-lat="{{ n.lat|e }}" data-lng="{{ n.lng|e }}" data-label="{{ n.label|e }}" data-side="{{ n.side|default('r')|e }}" aria-pressed="false">
+            <span class="nm">{{ n.label|e }}</span>
+            <span class="what">{{ n.blurb.split('. ', 1)[1]|e }}</span>
+          </button>
+        </li>
+{%- endfor %}
+      </ul>
+    </div>
     <div class="globestage">
       <canvas id="globe" width="640" height="640" aria-hidden="true"></canvas>
+      <canvas id="routes" aria-hidden="true"></canvas>
 
       <!-- shown until the globe starts, and kept for browsers without WebGL -->
       <div class="globefallback" id="globefallback">
@@ -321,23 +336,6 @@
           <text class="foot" x="14" y="406">{{ places.footnote|e }}</text>
         </svg>
       </div>
-    </div>
-
-    <div class="places">
-      <p class="placeslead">{{ places.globe_caption|e }}</p>
-      <ul class="placelist">
-{%- for n in places.nodes %}
-        <li>
-          <button type="button" class="placebtn{% if n.home %} home{% endif %}"
-                  data-lat="{{ n.lat|e }}" data-lng="{{ n.lng|e }}"
-                  data-blurb="{{ n.blurb|e }}" aria-pressed="false">
-            <span class="dot" aria-hidden="true"></span>
-            <span class="nm">{{ n.label|e }}</span>
-          </button>
-        </li>
-{%- endfor %}
-      </ul>
-      <p class="mapcap"><span id="mapread">{{ places.caption_idle|e }}</span></p>
     </div>
   </div>
   </div>
@@ -437,7 +435,19 @@
 </script>
 
 <script>
-{{ teasers_js }}
+/* the drawings load when they come near, so the first screen never waits for them */
+(function(){
+  function near(sel, src, margin){
+    var els = document.querySelectorAll(sel), done = false;
+    function go(){ if(done) return; done = true; var s = document.createElement('script'); s.src = src; document.body.appendChild(s); }
+    if(!els.length) return;
+    if(!('IntersectionObserver' in window)){ go(); return; }
+    var io = new IntersectionObserver(function(es){ if(es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); go(); } }, {rootMargin:margin});
+    Array.prototype.forEach.call(els, function(e){ io.observe(e); });
+  }
+  near('#fig-pipeline,#fig-results', '{{ figures_src }}', '800px 0px');
+  near('canvas[data-teaser]', '{{ scenes_src }}', '1200px 0px');
+})();
 </script>
 
 <script type="module">
