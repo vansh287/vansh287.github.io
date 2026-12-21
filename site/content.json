@@ -109,7 +109,7 @@
     "links": [
       {
         "label": "Paper (PDF)",
-        "href": "https://github.com/vansh287/HECKTOR2026-VisionII/blob/main/paper/HECKTOR_16.pdf",
+        "href": "https://papers.miccai.org/miccai-2026-sat/paper/HECKTOR_016.pdf",
         "primary": true
       },
       {
@@ -188,7 +188,7 @@
         "zoom_label": ""
       }
     ],
-    "bibtex": "@inproceedings{pandit2026geometry,\n  title     = {Geometry Meets Metabolism: Interpretable Segmentation, Staging, and Prognosis in Head and Neck PET/CT},\n  author    = {Pandit, Vansh and Shah, Ovais Iqbal and Jakhetiya, Vinit and Subudhi, Badri Narayan},\n  booktitle = {Head and Neck Tumor Segmentation and Outcome Prediction (HECKTOR), MICCAI},\n  year      = {2026},\n  url       = {https://github.com/vansh287/HECKTOR2026-VisionII/blob/main/paper/HECKTOR_16.pdf}\n}"
+    "bibtex": "@inproceedings{pandit2026geometry,\n  title     = {Geometry Meets Metabolism: Interpretable Segmentation, Staging, and Prognosis in Head and Neck PET/CT},\n  author    = {Pandit, Vansh and Shah, Ovais Iqbal and Jakhetiya, Vinit and Subudhi, Badri N.},\n  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026 Workshops and Challenges},\n  series    = {LNCS 17271},\n  publisher = {Springer Nature Switzerland},\n  year      = {2026},\n  url       = {https://papers.miccai.org/miccai-2026-sat/paper/HECKTOR_016.pdf}\n}"
   },
   "research": {
     "heading": "Research",
