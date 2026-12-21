@@ -5,7 +5,7 @@
 
 Opens a small web app at http://127.0.0.1:8765 where you can edit every piece
 of text on the site, reorder or delete entries, and swap the portrait — then
-hit Save, which rewrites site/content.json and rebuilds index.html.
+hit Save, which rewrites site/content.json and rebuilds index.html and paper.html.
 
 Nothing leaves your machine: the server binds to localhost only.
 """
@@ -181,8 +181,7 @@ class Handler(SimpleHTTPRequestHandler):
                 CONTENT.write_text(
                     json.dumps(content, indent=2, ensure_ascii=False) + "\n",
                     encoding="utf-8")
-                html = builder.render(content)
-                (ROOT / "index.html").write_text(html, encoding="utf-8")
+                html, _ = builder.build(content)
                 return self.send_json({
                     "ok": True,
                     "kb": round(len(html.encode("utf-8")) / 1024),

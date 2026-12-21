@@ -271,6 +271,7 @@ const PAGES = {
     text('GitHub URL', C.person, 'github'),
     text('LinkedIn URL', C.person, 'linkedin'),
     text('Google Scholar URL', C.person, 'scholar'),
+    text('ORCID URL', C.person, 'orcid', {hint:'told to search engines; the visible link is under Contact'}),
     text('CV link label', C.person, 'cv_label', {hint:'e.g. CV on request, or CV (PDF)'}),
     text('CV link', C.person, 'cv_href', {hint:'a mailto: link, or a PDF path such as cv.pdf; blank hides it'})
   ),
@@ -392,11 +393,22 @@ const PAGES = {
     ], {date:'', html:''})
   ),
 
-  interests: () => page('Research interests', 'The short statement and the tag row beneath it.',
+  interests: () => page('Research interests', 'The short statement, the topics with links to the work behind them, and the small experiment.',
     text('Heading', C.interests, 'heading'),
     lines('Opening paragraphs', C.interests.paragraphs_html || (C.interests.paragraphs_html = []), C.interests, 'paragraphs_html', {multiline:true, hint:HTML_HINT}),
     area('Statement', C.interests, 'lead_html', {tall:true, hint:HTML_HINT}),
-    lines('Tags', C.interests.tags, C.interests, 'tags')
+    el('div', {class:'field'}, el('label', {}, 'Topics')),
+    cards(C.interests.topics, 'Topic', (t) => [
+      text('Name', t, 'name'),
+      el('div', {class:'field'}, el('label', {}, 'The work behind it')),
+      cards(t.links || (t.links = []), 'Link', (l) => [text('Label', l, 'label'), text('Goes to', l, 'href', {hint:'e.g. #quantus, the link name of a project'})], {label:'', href:'#'})
+    ], {name:'', links:[]}),
+    text('Line under the topics', C.interests, 'also', {hint:'leave empty to hide'}),
+    ...(C.interests.experiment ? [
+      text('Experiment, title', C.interests.experiment, 'title'),
+      lines('Experiment, text beside it', C.interests.experiment.text_html, C.interests.experiment, 'text_html', {multiline:true, hint:HTML_HINT}),
+      el('p', {class:'hint'}, 'Its labels and messages are in content.json, under interests.experiment. Delete that block to take the experiment off the page.')
+    ] : [])
   ),
 
   publication: () => page('Publication', 'The featured paper. The “At a glance” rows on the right are what most readers skim first.',
@@ -426,6 +438,7 @@ const PAGES = {
     text('Section heading', C.research, 'heading'),
     cards(C.research.items, 'Entry', (it) => [
       text('Title', it, 'title'),
+      text('Link name', it, 'id', {hint:'for a direct link: vansh287.github.io/#quantus'}),
       check('Large picture across the page', it, 'feature'),
       lines('Paragraphs', it.paragraphs_html, it, 'paragraphs_html', {multiline:true, hint:HTML_HINT}),
       check('Ongoing', it, 'ongoing'),
@@ -441,6 +454,7 @@ const PAGES = {
     text('Section heading', C.other, 'heading'),
     cards(C.other.items, 'Entry', (it) => [
       text('Title', it, 'title'),
+      text('Link name', it, 'id', {hint:'for a direct link: vansh287.github.io/#drone'}),
       lines('Paragraphs', it.paragraphs_html, it, 'paragraphs_html', {multiline:true, hint:HTML_HINT}),
       check('Ongoing', it, 'ongoing'),
       lines('Side notes', it.meta, it, 'meta'),
@@ -502,6 +516,13 @@ const PAGES = {
     ], {label:'', href:'', me:false})
   ),
 
+  paper: () => page('Paper page', 'paper.html, the two-page version laid out as a preprint. Projects, tools, education and contact are taken from the other sections, so only the story lives here.',
+    area('Line under the title', C.paper, 'subtitle'),
+    area('Search description', C.paper, 'description'),
+    area('Abstract', C.paper, 'abstract_html', {tall:true, hint:HTML_HINT}),
+    lines('Introduction', C.paper.story_html, C.paper, 'story_html', {multiline:true, hint:HTML_HINT + ', <span class="hl">highlighter</span>'})
+  ),
+
   menu: () => page('Menu', 'The list behind the three-line button on phones. The desktop bar uses its own shorter list (topnav in content.json).',
     cards(C.menu, 'Item', (m) => [
       text('Number', m, 'num'), text('Label', m, 'label'), text('Anchor', m, 'href', {hint:'e.g. #research'})
@@ -513,7 +534,7 @@ const NAV = [
   ['basics','Basics'], ['photo','Photo'], ['intro','Introduction'], ['updates','Recent'],
   ['interests','Research interests'], ['publication','Publication'], ['research','Research'],
   ['places','Map'], ['other','Other work'], ['education','Education'],
-  ['beyond','Beyond the lab'], ['contact','Contact'], ['menu','Menu']
+  ['beyond','Beyond the lab'], ['contact','Contact'], ['paper','Paper page'], ['menu','Menu']
 ];
 
 function buildNav(){

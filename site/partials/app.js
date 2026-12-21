@@ -19,6 +19,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   function apply(next){
     root.setAttribute('data-theme', next);
     try{ localStorage.setItem('theme', next); }catch(e){}
+    window.setBar(next);
     label();
   }
   btn.addEventListener('click', function(){

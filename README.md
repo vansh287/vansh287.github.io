@@ -1,14 +1,14 @@
 # Vansh Pandit — personal site
 
-A single static page. No build step, no framework, no external requests.
+Two static pages from one content file. No framework. The only outside request is the visit counter.
 
 | | |
 |---|---|
 | `index.html` | The built site. **Generated — edit the content, not this file.** |
 | `site/content.json` | Every word on the site. |
-| `site/template.html.j2` | The page structure. |
-| `site/partials/` | Styles, scripts and the two drawn figures. `scenes.js` (project drawings) and `figures.js` are copied to `js/` and load late. |
-| `build.py` | Renders `content.json` + template → `index.html`, and stamps the sitemap. |
+| `site/template.html.j2`, `site/paper.html.j2` | The structure of the main page and of the paper page. |
+| `site/partials/` | Styles, scripts and drawn figures. `tokens.css` holds the colours, type and themes both pages share. `scenes.js` (project drawings), `figures.js` and `shift.js` (the experiment) are copied to `js/` and load late. |
+| `build.py` | Renders `content.json` + templates → `index.html` and `paper.html`, and stamps the sitemap. |
 | `editor.py`, `site/editor.html` | The local editing app. |
 | `fonts/` | Gambetta (headings) and Switzer (text), Indian Type Foundry via Fontshare, free for commercial use. Self-hosted woff2. |
 | `img/vansh.jpg` | Portrait used in the introduction and the link-preview card. |
@@ -16,7 +16,7 @@ A single static page. No build step, no framework, no external requests.
 | `js/` | [COBE](https://github.com/shuding/cobe) and its WebGL layer `phenomenon`, self-hosted (12 KB together) for the globe. |
 | `og-image.html` → `og-image.png` | Source and output for the link-preview card. |
 | `robots.txt`, `sitemap.xml` | Crawl hints. |
-| `paper.html` | The paper edition — a second, standalone page linked from the footer. Hand-written, not generated. |
+| `paper.html` | The paper edition, linked from the footer. **Generated** like the main page. |
 
 ## Design notes
 
@@ -31,6 +31,17 @@ Where I've worked (`.wide`) take the full measure, because they carry pictures.
 **Figures are drawn in the page**, not pasted in, so they follow the theme and stay readable on a
 phone. The pipeline's wires are routed from where its boxes really are; the results can be ranked
 by the average or the weakest hospital. Chart colours are checked for colour-blind separation.
+
+**The experiment** under *Research interests* is real. `shift.js` trains two small models in a web
+worker when the visitor gets there: a logistic regression on 24 x 24 pixels, and one that measures the
+spot. Then it tests both on 500 new spots at 21 scanner settings. Seeds are fixed, so everyone sees
+the same numbers. Add `?lab=1` to the address to read them from the console (`__lab.get()`).
+
+**Every project has its own address** (`#tomography`, `#quantus`, `#petct`, `#driving`,
+`#from-scratch`, `#drone`), so an email can link straight to the relevant one.
+
+**Print.** The main page prints as three plain pages with the addresses written out. The paper page
+prints as a two-column paper on two.
 
 
 Warm white ground, near-black ink, and a **single** accent — the ink blue `#1d4f91` — used
@@ -95,10 +106,10 @@ honoured. JSON-LD describes both the person and the paper (`ScholarlyArticle`).
 Double-click **`Edit website.bat`** (or run `python editor.py`). A small app opens at
 `http://127.0.0.1:8765` with the site previewed live beside the form.
 
-Thirteen sections down the left: basics, photo, introduction, recent, interests, publication,
-research, map, other work, education, beyond, contact, menu. Lists can be reordered with ↑ ↓
+Fourteen sections down the left: basics, photo, introduction, recent, interests, publication,
+research, map, other work, education, beyond, contact, paper page, menu. Lists can be reordered with ↑ ↓
 and deleted, and **+ Add** appends a new entry. Press **Save & rebuild** (or Ctrl+S) and
-`index.html` is regenerated immediately.
+both pages are regenerated immediately.
 
 For the photo, drop in a new picture and drag the two sliders until your face sits well —
 every size the page needs is generated for you, and the original is kept so the crop can be
@@ -132,13 +143,9 @@ chrome --headless --screenshot=og-image.png --window-size=1200,630 \
 
 ## The paper edition
 
-`paper.html` is the original version of this site, typeset as a research preprint
-(*"Learning to See, Carefully"*). It is kept as an alternate reading of the same material and
-linked from the main footer; the main site stays canonical via `rel="canonical"`.
-
-It is **hand-written and not part of the build** — edit it directly, not through the editor.
-It is also the one page that still loads its fonts (Newsreader, IBM Plex Mono) from Google
-Fonts rather than self-hosting them.
+`paper.html` tells the same story laid out as a preprint (*"Learning to see, carefully"*). Its facts
+come from `content.json`, so it can't drift away from the main page; only the abstract and the
+introduction are its own (the `paper` block, or *Paper page* in the editor).
 
 ## Deploy
 

@@ -1,0 +1,109 @@
+/* ===========================================================
+   Gambetta (headings) + Switzer (text), Indian Type Foundry,
+   self-hosted. Warm white, ink, one blue accent.
+   =========================================================== */
+@font-face{font-family:Gambetta;src:url('fonts/gambetta-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Gambetta;src:url('fonts/gambetta-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Gambetta;src:url('fonts/gambetta-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Gambetta;src:url('fonts/gambetta-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Switzer;src:url('fonts/switzer-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Switzer;src:url('fonts/switzer-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Switzer;src:url('fonts/switzer-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+
+/* ---------- light (default) ---------- */
+:root{
+  color-scheme:light;
+  --paper:#fbfaf7;
+  --paper2:#f3f0e9;
+  --card:#ffffff;
+  --ink:#1c1b17;
+  --ink2:#56534a;
+  --faint:#6f6c63;
+  --rule:#e3dfd5;
+  --accent:#1d4f91;
+  --accent-2:#163d70;
+  --accent-tint:#eaf0f7;
+  --on-accent:#ffffff;
+  --warn:#b5541c;          /* the "unknown object" in the road teaser */
+  --lock:#a9d1ff;          /* the detector box on the portrait, same in both themes */
+  --s-avg:#1d4f91;         /* chart series, stepped per theme and checked for colour-blind separation */
+  --s-worst:#b5541c;
+
+  --band:#15161a;          /* contact + footer band */
+  --band-ink:#ffffff;
+  --band-ink2:#b3afa5;
+  --band-faint:#8d8a80;
+  --band-rule:#26272c;
+  --band-link:#9dc0ee;
+
+  --shadow:0 20px 44px -30px rgba(28,27,23,.42);
+  --grain:.032;
+
+  --serif:Gambetta,Georgia,'Times New Roman',serif;
+  --sans:Switzer,'Helvetica Neue',Arial,sans-serif;
+
+  --pad:clamp(20px,4.5vw,56px);
+  --maxw:1240px;
+  --rail:clamp(170px,17vw,230px);
+  --gut:clamp(32px,4.4vw,64px);
+  --bar:64px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+/* ---------- dark tokens, shared by the toggle and the system default ---------- */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#14151a;
+  --paper2:#1b1d24;
+  --card:#191b21;
+  --ink:#e9e7e1;
+  --ink2:#a8a59d;
+  --faint:#8a877f;
+  --rule:#2a2d35;
+  --accent:#85acdf;
+  --accent-2:#a6c6ef;
+  --accent-tint:#1a2432;
+  --on-accent:#10131a;
+  --warn:#e39a5b;
+  --s-avg:#6296e2;
+  --s-worst:#d9823a;
+
+  --band:#1d2027;
+  --band-ink:#f3f1eb;
+  --band-ink2:#a8a59d;
+  --band-faint:#8a877f;
+  --band-rule:#2d313a;
+  --band-link:#9dc0ee;
+
+  --shadow:0 20px 48px -26px rgba(0,0,0,.72);
+  --grain:.05;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#14151a;
+    --paper2:#1b1d24;
+    --card:#191b21;
+    --ink:#e9e7e1;
+    --ink2:#a8a59d;
+    --faint:#8a877f;
+    --rule:#2a2d35;
+    --accent:#85acdf;
+    --accent-2:#a6c6ef;
+    --accent-tint:#1a2432;
+    --on-accent:#10131a;
+    --warn:#e39a5b;
+    --s-avg:#6296e2;
+    --s-worst:#d9823a;
+
+    --band:#1d2027;
+    --band-ink:#f3f1eb;
+    --band-ink2:#a8a59d;
+    --band-faint:#8a877f;
+    --band-rule:#2d313a;
+    --band-link:#9dc0ee;
+
+    --shadow:0 20px 48px -26px rgba(0,0,0,.72);
+    --grain:.05;
+  }
+}

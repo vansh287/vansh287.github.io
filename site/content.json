@@ -12,7 +12,7 @@
     "url": "https://vansh287.github.io/",
     "og_image": "https://vansh287.github.io/og-image.png?v=3",
     "last_updated": "September 2026",
-    "footer_link_label": "Also written as a paper: Learning to See, Carefully",
+    "footer_link_label": "As a two-page paper: Learning to see, carefully",
     "footer_link_href": "paper.html",
     "og_image_alt": "Vansh Pandit: half photograph, half the edges a vision network sees",
     "visits": {
@@ -22,10 +22,10 @@
   },
   "person": {
     "name": "Vansh Pandit",
-    "kicker": "Computer vision · Applied mathematics",
+    "kicker": "Computer vision · Mathematics",
     "role": "I teach machines to see.",
     "job_title": "Student researcher, computer vision",
-    "schema_description": "BS-MS student in applied mathematics at IISER Thiruvananthapuram working in computer vision, with most of his work so far in medical image analysis.",
+    "schema_description": "BS-MS student in mathematics at IISER Thiruvananthapuram working in computer vision, so far mostly on medical images.",
     "affiliation": "IISER Thiruvananthapuram",
     "knows_about": [
       "Computer Vision",
@@ -34,10 +34,11 @@
       "Domain Generalisation",
       "Anomaly Detection",
       "Ultrasound Tomography",
+      "Quantitative Ultrasound",
       "Medical Image Analysis",
       "Radiomics",
       "Reinforcement Learning",
-      "Applied Mathematics"
+      "Mathematics"
     ],
     "email": "vansh23@iisertvm.ac.in",
     "github": "https://github.com/vansh287",
@@ -52,14 +53,15 @@
     "cv_href": "mailto:vansh23@iisertvm.ac.in?subject=CV%20request",
     "machine_on": "See it as a machine",
     "machine_off": "Back to the photo",
-    "machine_caption": "Edges, coloured by direction. Vision networks learn these first."
+    "machine_caption": "Edges, coloured by direction. Vision networks learn these first.",
+    "orcid": "https://orcid.org/0009-0002-5514-0716"
   },
   "intro": {
     "paragraphs_html": [
-      "I am a fourth-year BS-MS student in applied mathematics at <b>IISER Thiruvananthapuram</b>, and computer vision is the thing I keep coming back to. Most of my work so far has been on medical images: finding what matters in a scan, turning it into numbers that hold up, predicting something a clinician actually needs to know. But the questions that keep me there are not really about medicine."
+      "I am a fourth-year BS-MS student in mathematics at <b>IISER Thiruvananthapuram</b>, and computer vision is the thing I keep coming back to. Most of my work so far has been on medical images: finding what matters in a scan, turning it into numbers that hold up, predicting something a clinician actually needs to know. But the questions that keep me there are not really about medicine."
     ],
     "now_label": "Now",
-    "now_html": "phase 1 of my master's thesis, on 2D-3D ultrasound tomography with <b>CREATIS</b> in Lyon, France (remote). Alongside it, quantitative ultrasound with TU Dresden.",
+    "now_html": "phase 1 of my master's thesis, on 2D-3D ultrasound tomography with <b>CREATIS</b> in Lyon, France (remote). Alongside it, quantitative ultrasound with TU Dresden. <a class=\"inline\" href=\"#contact\">Open to research internships</a>.",
     "buttons": [
       {
         "label": "Read my paper",
@@ -71,11 +73,11 @@
   "updates": [
     {
       "date": "Dec 2026",
-      "html": "Started phase 1 of my master's thesis: <a class=\"inline\" href=\"#research\">2D-3D ultrasound tomography</a> with CREATIS, Lyon."
+      "html": "Started phase 1 of my master's thesis: <a class=\"inline\" href=\"#tomography\">2D-3D ultrasound tomography</a> with CREATIS, Lyon."
     },
     {
       "date": "Oct 2026",
-      "html": "Started the RF versus B-mode project with TU Dresden: does the <a class=\"inline\" href=\"#research\">raw ultrasound signal</a> tell us more about liver lesions than the image?"
+      "html": "Started the RF versus B-mode project with TU Dresden: does the <a class=\"inline\" href=\"#quantus\">raw ultrasound signal</a> tell us more about liver lesions than the image?"
     },
     {
       "date": "Aug 2026",
@@ -91,16 +93,112 @@
     "paragraphs_html": [
       "What I care about is <b>generalisation</b>. A model that scores well on the data it was trained on can fall apart on data it has never seen, and I would rather have a small model whose reasoning I can follow than a large one I have to take on trust. That problem turns up everywhere: different hospitals and scanners, streets in weather nobody photographed, terrain a simulator invented. It is how I have ended up chasing it through PET/CT, ultrasound, driving scenes and a drone."
     ],
-    "lead_html": "I want vision systems that earn trust: robust before they are clever, interpretable before they are state of the art. Whether a model points at the right thing matters to me more than where it lands on a leaderboard. Medicine is where that bar is hardest to clear, which is why most of my work lives there, but the same question follows me anywhere a model has to cope with data nobody showed it.",
-    "tags": [
-      "Segmentation",
-      "Generalisation & domain shift",
-      "Representation & self-supervised learning",
-      "Novelty & anomaly detection",
-      "3D / volumetric vision",
-      "Medical imaging & radiomics",
-      "Survival analysis"
-    ]
+    "lead_html": "I want vision systems that earn trust: robust before they are clever, interpretable before they are state of the art. Medicine is where that bar is hardest to clear, which is why most of my work lives there.",
+    "experiment": {
+      "title": "The same spots, a new scanner",
+      "text_html": [
+        "Two small models learn at one hospital to tell large spots from small ones. One weighs every pixel. The other measures the spot and compares it with a single number.",
+        "Slide to a different scanner. The spots stay exactly the same.",
+        "Both models are trained in your browser when you get here, on drawn spots, not on patients. On real scans, six measurements of the lymph nodes beat every image model we tried, at the weakest hospital too (<a class=\"inline\" href=\"#fig-results\">Figure 2</a>)."
+      ],
+      "pixels": "Reads every pixel",
+      "measure": "Measures the spot",
+      "right": "right",
+      "guess": "guessing",
+      "slider": "Scanner, from the one the models learned on to one they have never seen",
+      "to": "One they have never seen",
+      "weights": "What the pixel model looks for",
+      "votes_large": "bright here means large",
+      "votes_small": "bright here means small",
+      "weights_alt": "The pixel model’s 576 weights drawn as a picture: a ring that votes for large around a centre that votes for small.",
+      "help": "Help the pixel model",
+      "help_none": "no help",
+      "help_norm": "normalise each scan",
+      "help_five": "five hospitals",
+      "words": {
+        "large": "large",
+        "small": "small",
+        "training": "training in your browser…",
+        "done": "500 new spots. Trained in your browser just now, in {t} s.",
+        "from": "The scanner they learned on",
+        "from_five": "The five scanners it learned on",
+        "value": "Reads every pixel: {px} right. Measures the spot: {ms} right.",
+        "same": "On the scanner they learned on, both are right almost every time.",
+        "slip": "Slightly brighter, and the pixel model is already slipping. The spots have not changed.",
+        "fail": "It had learned that bright means large. On this scanner it calls {large}% of the spots large.",
+        "norm": "Each scan is put on its own scale first. That takes the brightness out, but the extra blur still gets through.",
+        "five": "With scans from five hospitals it compares the spot with what is around it. That holds until the scanner is unlike any of the five."
+      }
+    },
+    "topics": [
+      {
+        "name": "Segmentation",
+        "links": [
+          {
+            "label": "Tumours in PET/CT",
+            "href": "#petct"
+          },
+          {
+            "label": "driving scenes",
+            "href": "#driving"
+          }
+        ]
+      },
+      {
+        "name": "Generalisation & domain shift",
+        "links": [
+          {
+            "label": "Models chosen on unseen hospitals",
+            "href": "#fig-results"
+          }
+        ]
+      },
+      {
+        "name": "Novelty & anomaly detection",
+        "links": [
+          {
+            "label": "Unknown objects on the road",
+            "href": "#driving"
+          }
+        ]
+      },
+      {
+        "name": "3D / volumetric vision",
+        "links": [
+          {
+            "label": "Ultrasound tomography",
+            "href": "#tomography"
+          },
+          {
+            "label": "PET/CT",
+            "href": "#petct"
+          }
+        ]
+      },
+      {
+        "name": "Medical imaging & radiomics",
+        "links": [
+          {
+            "label": "Ultrasound texture",
+            "href": "#quantus"
+          },
+          {
+            "label": "PET/CT staging",
+            "href": "#petct"
+          }
+        ]
+      },
+      {
+        "name": "Survival analysis",
+        "links": [
+          {
+            "label": "Recurrence-free survival",
+            "href": "#petct"
+          }
+        ]
+      }
+    ],
+    "also": "Also curious about representation and self-supervised learning."
   },
   "publication": {
     "heading": "Publication",
@@ -128,10 +226,6 @@
     "glance_heading": "At a glance",
     "glance": [
       {
-        "label": "Venue",
-        "value_html": "MICCAI 2026 · HECKTOR Challenge"
-      },
-      {
         "label": "Proceedings",
         "value_html": "Springer LNCS 17271 (to appear)"
       },
@@ -148,12 +242,8 @@
         "value_html": "Segmentation · TN staging · Recurrence-free survival"
       },
       {
-        "label": "Result",
-        "value_html": "<b>Top 10</b> of the challenge"
-      },
-      {
-        "label": "Modality",
-        "value_html": "FDG-PET/CT, multi-centre"
+        "label": "Data",
+        "value_html": "FDG-PET/CT, 782 patients, eight hospitals"
       },
       {
         "label": "Availability",
@@ -476,13 +566,14 @@
           "Dec 2026 →"
         ],
         "teaser": "tomo",
-        "feature": true
+        "feature": true,
+        "id": "tomography"
       },
       {
         "title": "Reading ultrasound before it becomes a picture",
         "paragraphs_html": [
-          "I develop the core B-mode radiomics pipeline of QuantUS, an open-source quantitative ultrasound platform. It computes first-order and GLCM texture features directly from <b>raw RF signals</b>, before the beamformed grey image most people picture as an ultrasound exists.",
-          "The features are the easy half. The hard half is making a number mean the same thing on two different machines, so I implemented phantom-based normalisation for device-independent, reproducible results. The question now is whether the raw signal says something about <b>liver lesions</b> that the finished image does not, which depends as much on clean, well-annotated data from several centres as on the model."
+          "The ultrasound image is the last step. Before it there is a raw radio-frequency signal, and making the picture throws part of that signal away. With TU Dresden and UC San Diego I am comparing the two on <b>liver lesions</b>: does the <b>raw signal</b> say something that the finished image does not?",
+          "On the image side I added first-order and GLCM texture features to QuantUS, an open-source ultrasound platform. On the raw side I wrote a reader for data from a handheld scanner. Much of the rest is making sure the lesion outlines and the data line up, because a number is only as good as the outline it was measured in."
         ],
         "ongoing": true,
         "ongoing_label": "Ongoing",
@@ -496,13 +587,14 @@
             "label": "QuantUS on GitHub",
             "href": "https://github.com/QuantUS-OpenSource/QuantUS"
           }
-        ]
+        ],
+        "id": "quantus"
       },
       {
         "title": "One pipeline, three clinical questions",
         "paragraphs_html": [
-          "A unified multimodal pipeline for head-and-neck cancer on FDG-PET/CT, answering three clinically linked questions at once: segmenting the primary tumour and the involved lymph nodes, predicting radiological TN stage, and estimating recurrence-free survival.",
-          "Radiomics-inspired texture features and robust normalisation keep the numbers comparable between centres, and the whole thing is packaged with Docker so it reproduces. Written up as <a class=\"inline\" href=\"#publication\">Geometry Meets Metabolism</a>, which placed in the top 10 of the challenge."
+          "Where is the tumour, how advanced is it, and will it come back? This is the project behind <a class=\"inline\" href=\"#publication\">Geometry Meets Metabolism</a>: one pipeline for head-and-neck cancer on FDG-PET/CT that outlines the tumour and the involved lymph nodes, stages both, and estimates recurrence-free survival.",
+          "We trained on 782 patients from eight hospitals and chose every staging and survival model by how it did on a hospital it had not seen. The code is open and packaged with Docker."
         ],
         "ongoing": false,
         "ongoing_label": "",
@@ -521,12 +613,13 @@
             "label": "Code",
             "href": "https://github.com/vansh287/HECKTOR2026-VisionII"
           }
-        ]
+        ],
+        "id": "petct"
       },
       {
         "title": "Segmenting things no dataset warned you about",
         "paragraphs_html": [
-          "A vision system that only recognises what it was shown is a liability on a real road. I built a pipeline for semantic segmentation of both known and <b>novel</b> objects, extending AIDE with lightweight captioning models (GLAMM, CODA-LM) so the system can describe what it cannot yet classify. Prototyped on Cityscapes, benchmarked on IDD, IDD-Anomaly and Carla-Anomaly.",
+          "A vision system that only recognises what it was shown is a liability on a real road. I explored segmenting both known and <b>novel</b> objects in driving scenes, building on AIDE with vision-language models (GLaMM, CODA-LM), so that a system can describe what it cannot yet classify. Prototyped on Cityscapes, tested on IDD, IDD-Anomaly and CARLA-Anomaly.",
           "This is the project that decided the rest. Segmentation was the first time I could watch the mathematics do something visible."
         ],
         "ongoing": false,
@@ -535,12 +628,13 @@
           "IISER Thiruvananthapuram",
           "Aug – Dec 2025"
         ],
-        "teaser": "road"
+        "teaser": "road",
+        "id": "driving"
       },
       {
         "title": "Rebuilding machine learning before trusting it",
         "paragraphs_html": [
-          "A summer implementing classical and Bayesian machine-learning models from scratch in NumPy, then comparing them honestly against their scikit-learn equivalents on real data. The library call is one line; knowing why it converges is the education."
+          "A summer implementing classical and Bayesian machine-learning models from scratch in NumPy, then comparing them with their scikit-learn equivalents on real data. The library call is one line; knowing why it converges is the education."
         ],
         "ongoing": false,
         "ongoing_label": "",
@@ -548,7 +642,8 @@
           "IIT Madras",
           "May – Jul 2025"
         ],
-        "teaser": "fit"
+        "teaser": "fit",
+        "id": "from-scratch"
       }
     ]
   },
@@ -627,7 +722,7 @@
         "lx": 380,
         "ly": 382,
         "home": true,
-        "blurb": "Thiruvananthapuram, home base. BS-MS applied mathematics at IISER TVM, by the Arabian Sea.",
+        "blurb": "Thiruvananthapuram, home base. BS-MS in mathematics at IISER TVM, by the Arabian Sea.",
         "lat": 8.5241,
         "lng": 76.9366,
         "side": "lb"
@@ -658,7 +753,8 @@
           "Side project",
           "Deep reinforcement learning"
         ],
-        "teaser": "drone"
+        "teaser": "drone",
+        "id": "drone"
       }
     ]
   },
@@ -668,8 +764,8 @@
       {
         "years": "2023 – 2028 (expected)",
         "institution": "IISER Thiruvananthapuram",
-        "degree": "BS-MS Dual Degree, Applied Mathematics",
-        "text_html": "I grew up in Kashmir and moved most of the length of India to study by the Arabian Sea. The plan was biology, but my Class XII stream did not offer it, so I took applied mathematics and spent the early years deliberately sampling fields until one stuck. Medical imaging turned out to be the way back to the first plan."
+        "degree": "BS-MS Dual Degree in Mathematics",
+        "text_html": "I grew up in Kashmir and moved most of the length of India to study by the Arabian Sea. The plan was biology, but my Class XII stream did not offer it, so I took mathematics and spent the early years deliberately sampling fields until one stuck. Medical imaging turned out to be the way back to the first plan."
       },
       {
         "years": "2023",
@@ -681,7 +777,7 @@
     "kit": [
       {
         "heading": "Working in",
-        "text_html": "Python, LaTeX, PyTorch, NumPy, Pandas, scikit-learn, OpenCV, PyRadiomics, PyMC, Docker, Git."
+        "text_html": "Python, PyTorch, NumPy, Pandas, scikit-learn, OpenCV, PyRadiomics, PyMC, Docker, Git, LaTeX."
       },
       {
         "heading": "Still learning",
@@ -702,14 +798,9 @@
         "when": ""
       },
       {
-        "title": "LACAM-25",
-        "text_html": "International Conference on Latest Advances in Computational and Applied Mathematics, IISER Thiruvananthapuram.",
-        "when": "December 2025"
-      },
-      {
-        "title": "Data Science Symposium",
-        "text_html": "IISER Thiruvananthapuram.",
-        "when": "2025"
+        "title": "Conferences",
+        "text_html": "Attended LACAM-25, the International Conference on Latest Advances in Computational and Applied Mathematics (December 2025), and the Data Science Symposium (2025), both at IISER Thiruvananthapuram.",
+        "when": ""
       }
     ]
   },
@@ -717,7 +808,7 @@
     "heading": "Contact",
     "kicker": "09 · Contact",
     "title": "Let's talk.",
-    "text_html": "Collaboration ideas, a hard question, or a note telling me something on this page is wrong. Especially that last one. I read everything, and I answer.",
+    "text_html": "Research internships, collaboration ideas, a hard question, or a note telling me something on this page is wrong. Especially that last one. I read everything, and I answer.",
     "links": [
       {
         "label": "GitHub",
@@ -732,6 +823,11 @@
       {
         "label": "Google Scholar",
         "href": "https://scholar.google.com/citations?user=r351yLgAAAAJ",
+        "me": true
+      },
+      {
+        "label": "ORCID",
+        "href": "https://orcid.org/0009-0002-5514-0716",
         "me": true
       },
       {
@@ -813,5 +909,17 @@
       "label": "Contact",
       "href": "#contact"
     }
-  ]
+  ],
+  "paper": {
+    "title": "Learning to see, carefully",
+    "description": "Working notes of Vansh Pandit, laid out as a paper: how a mathematics student from Kashmir came to work on computer vision, and what the work has been so far.",
+    "subtitle": "Working notes of a mathematics student who builds vision systems, so far mostly for medicine.",
+    "abstract_html": "I am a fourth-year BS-MS student in mathematics who first wanted to study biology and found, after a long detour through theorems and code, that computer vision was the thing worth staying for. What holds my attention is generalisation: how to make a model behave when it meets data nobody showed it. I learned statistics by implementing it from scratch at IIT Madras, fell for vision while chasing unknown objects through street scenes, and spent a summer on PET/CT scans of head-and-neck cancer, which became my first paper. Now it is ultrasound twice over: raw signals with TU Dresden, and a master’s thesis on 2D-3D ultrasound tomography with CREATIS in Lyon. Most of this has happened in medicine, which is a good place to work, because the standard is high and the failures matter. It is not the boundary of what interests me. This document is under active revision, and so am I.",
+    "story_html": [
+      "I grew up in <b>Kashmir</b>, surrounded by mountains that take instructions from no one. Maybe that is where it started: I knew early that I did not want a life spent carrying out someone else’s ideas on someone else’s schedule. <span class=\"hl\">I wanted to develop my own.</span> Research was the only job description that matched. So I cleared the IISER Aptitude Test and moved nearly the entire length of India south, to study by the Arabian Sea.",
+      "The original plan was <b>biology</b>, but my Class XII stream had other opinions. So I took the next door over: a BS-MS in <b>mathematics</b> with a minor in data science. Rigorous enough to go anywhere, and flexible enough, I hoped, to find my way back to living things. It worked. Medical imaging <i>is</i> biology; you just enter through the mathematics wing.",
+      "I did not want to commit to a field I had not tested, so I treated the early years as a survey of machine learning. First came a summer at IIT Madras, implementing models from scratch and learning what real data does to clean theory. Then a semester of semantic segmentation back at IISER Thiruvananthapuram, and that project decided the rest. For the first time I could see what my mathematics was doing: masks, boundaries, objects assembling themselves out of pixels.",
+      "Then I discovered that computer vision and medicine overlap, and the two halves of the plan clicked together: ultrasound with TU Dresden, PET/CT with IIT Jammu."
+    ]
+  }
 }

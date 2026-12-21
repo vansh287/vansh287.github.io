@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render index.html from site/content.json.
+"""Render index.html and paper.html from site/content.json.
 
 Run directly (python build.py) or let the editor call it when you save.
 Everything editable lives in site/content.json; the CSS and JS are copied
@@ -22,6 +22,7 @@ SITE = ROOT / "site"
 PARTIALS = SITE / "partials"
 CONTENT = SITE / "content.json"
 OUTPUT = ROOT / "index.html"
+PAPER = ROOT / "paper.html"
 
 
 def load_content():
@@ -70,7 +71,7 @@ def build_jsonld(c):
             "description": person["schema_description"],
             "affiliation": {"@type": "CollegeOrUniversity", "name": person["affiliation"]},
             "knowsAbout": person["knows_about"],
-            "sameAs": [u for u in (person["github"], person["linkedin"], person.get("scholar")) if u],
+            "sameAs": [u for u in (person["github"], person["linkedin"], person.get("scholar"), person.get("orcid")) if u],
         },
     ]
 
@@ -102,13 +103,30 @@ def build_jsonld(c):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
 
 
+def paper_jsonld(c):
+    """The paper page as a WebPage about the same person, tied to the home page by @id."""
+    url = c["meta"]["url"]
+    return json.dumps({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": url + "paper.html",
+        "url": url + "paper.html",
+        "name": c["paper"]["title"],
+        "description": c["paper"]["description"],
+        "inLanguage": "en",
+        "dateModified": date.today().isoformat(),
+        "isPartOf": {"@type": "WebSite", "@id": url + "#website", "name": c["meta"].get("site_name", c["person"]["name"]), "url": url},
+        "author": {"@type": "Person", "@id": url + "#me", "name": c["person"]["name"], "url": url},
+    }, indent=2, ensure_ascii=False)
+
+
 def stamp_sitemap(url):
-    """Give the home page in sitemap.xml today's date, so it never goes stale."""
+    """Give both pages in sitemap.xml today's date, so it never goes stale."""
     sm = ROOT / "sitemap.xml"
     if not sm.exists():
         return
     text = sm.read_text(encoding="utf-8")
-    new = re.sub(r"(<loc>" + re.escape(url) + r"</loc>\s*<lastmod>)[^<]*(</lastmod>)",
+    new = re.sub(r"(<loc>" + re.escape(url) + r"(?:paper\.html)?</loc>\s*<lastmod>)[^<]*(</lastmod>)",
                  lambda m: m.group(1) + date.today().isoformat() + m.group(2), text)
     if new != text:
         sm.write_text(new, encoding="utf-8")
@@ -137,31 +155,42 @@ def lazy_script(name):
     return "js/%s?v=%s" % (name, hashlib.md5(text.encode("utf-8")).hexdigest()[:8])
 
 
-def render(content=None):
-    c = content if content is not None else load_content()
+def partial(name):
+    return (PARTIALS / name).read_text(encoding="utf-8")
 
-    env = Environment(
+
+def environment():
+    return Environment(
         loader=FileSystemLoader(str(SITE)),
         autoescape=False,          # content may contain intentional HTML
         keep_trailing_newline=True,
         trim_blocks=False,
         lstrip_blocks=False,
     )
-    tpl = env.get_template("template.html.j2")
+
+
+def dated(c):
+    """The footer date follows the build, so it can never go stale."""
+    return dict(c, meta=dict(c["meta"], last_updated=date.today().strftime("%B %Y")))
+
+
+def render(content=None):
+    c = content if content is not None else load_content()
+    tpl = environment().get_template("template.html.j2")
 
     # section numbers come from the menu, so they can never drift out of step
     by_href = {m["href"]: m.get("num", "") for m in c.get("menu", [])}
 
-    # the footer date follows the build, so it can never go stale
-    c = dict(c, meta=dict(c["meta"], last_updated=date.today().strftime("%B %Y")))
+    c = dated(c)
 
     html = tpl.render(
-        css=(PARTIALS / "style.css").read_text(encoding="utf-8"),
-        app_js=(PARTIALS / "app.js").read_text(encoding="utf-8"),
-        globe_js=(PARTIALS / "globe.js").read_text(encoding="utf-8"),
+        css=partial("tokens.css") + partial("style.css"),
+        app_js=partial("app.js"),
+        globe_js=partial("globe.js"),
         scenes_src=lazy_script("scenes.js"),
         figures_src=lazy_script("figures.js"),
-        head_js=(PARTIALS / "head.js").read_text(encoding="utf-8"),
+        shift_src=lazy_script("shift.js"),
+        head_js=partial("head.js"),
         jsonld=build_jsonld(c),
         lqip=portrait_lqip(),
         num=lambda href: by_href.get(href, ""),
@@ -170,12 +199,32 @@ def render(content=None):
     return html
 
 
-def main():
-    html = render()
+def render_paper(content=None):
+    """The paper page: the same facts as the main page, plus the story in content.json under "paper"."""
+    c = dated(content if content is not None else load_content())
+    return environment().get_template("paper.html.j2").render(
+        css=partial("tokens.css") + partial("paper.css"),
+        head_js=partial("head.js"),
+        jsonld=paper_jsonld(c),
+        year=date.today().year,
+        **c,
+    )
+
+
+def build(content=None):
+    """Write both pages and the sitemap date. Used here and by the editor."""
+    c = content if content is not None else load_content()
+    html, paper = render(c), render_paper(c)
     OUTPUT.write_text(html, encoding="utf-8")
-    stamp_sitemap(load_content()["meta"]["url"])
-    kb = len(html.encode("utf-8")) / 1024
-    print(f"built {OUTPUT.name}  {kb:.0f} KB  ({html.count(chr(10)) + 1} lines)")
+    PAPER.write_text(paper, encoding="utf-8")
+    stamp_sitemap(c["meta"]["url"])
+    return html, paper
+
+
+def main():
+    for path, html in zip((OUTPUT, PAPER), build()):
+        kb = len(html.encode("utf-8")) / 1024
+        print(f"built {path.name}  {kb:.0f} KB  ({html.count(chr(10)) + 1} lines)")
 
 
 if __name__ == "__main__":

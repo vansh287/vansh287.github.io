@@ -1,0 +1,43 @@
+{%- set X = interests.experiment %}
+  <!-- two small models and a scanner that changes: shift.js trains and tests them here, in the browser -->
+  <figure class="try" id="fig-shift" data-words="{{ X.words|tojson|forceescape }}">
+    <figcaption>
+      <h3>{{ X.title|e }}</h3>
+{%- for p in X.text_html %}
+      <p>{{ p }}</p>
+{%- endfor %}
+    </figcaption>
+    <div class="plate lab">
+      <div class="labtop">
+        <ul class="score">
+          <li><span><i class="dot worst"></i>{{ X.pixels|e }}</span><span class="num"><b data-acc="px">&nbsp;</b> {{ X.right|e }}</span></li>
+          <li><span><i class="dot avg"></i>{{ X.measure|e }}</span><span class="num"><b data-acc="ms">&nbsp;</b> {{ X.right|e }}</span></li>
+        </ul>
+        <p class="labnote">{{ X.words.training|e }}</p>
+      </div>
+      <div class="scans" aria-hidden="true">
+{%- for i in range(8) %}
+        <div class="scan"><div class="view"><canvas width="24" height="24"></canvas><svg viewBox="0 0 24 24"><circle r="0"/></svg></div><span class="ans px"><i class="dot worst"></i><b></b><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2 2 8"/></svg></span><span class="ans ms"><i class="dot avg"></i><b></b><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2 2 8"/></svg></span></div>
+{%- endfor %}
+      </div>
+      <div class="labrow">
+        <div class="chart">
+          <div class="labplot" aria-hidden="true">
+            <span class="g" style="top:0"><em>100%</em></span><span class="g" style="top:41.67%"><em>75%</em></span><span class="g half" style="top:83.33%"><em>50%</em><small>{{ X.guess|e }}</small></span>
+            <div class="reveal-by"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="l-was"/><path class="l-px"/><path class="l-ms"/></svg></div>
+            <i class="cursor"></i><i class="dot worst p-px"></i><i class="dot avg p-ms"></i>
+          </div>
+          <div class="slide"><div class="marks" aria-hidden="true"></div><input type="range" min="0" max="100" value="0" step="1" aria-label="{{ X.slider|e }}" disabled /></div>
+          <div class="ends" aria-hidden="true"><span>{{ X.words.from|e }}</span><span>{{ X.to|e }}</span></div>
+        </div>
+        <div class="weights">
+          <canvas width="24" height="24" role="img" aria-label="{{ X.weights_alt|e }}"></canvas>
+          <p><b>{{ X.weights|e }}</b><span><i class="up"></i>{{ X.votes_large|e }}</span><span><i class="down"></i>{{ X.votes_small|e }}</span></p>
+        </div>
+      </div>
+      <div class="labend">
+        <p class="labsay"></p>
+        <div class="rank help" role="group" aria-label="{{ X.help|e }}"><span class="ask" aria-hidden="true">{{ X.help|e }}</span><button type="button" data-help="none" aria-pressed="true" disabled>{{ X.help_none|e }}</button><button type="button" data-help="norm" aria-pressed="false" disabled>{{ X.help_norm|e }}</button><button type="button" data-help="five" aria-pressed="false" disabled>{{ X.help_five|e }}</button></div>
+      </div>
+    </div>
+  </figure>

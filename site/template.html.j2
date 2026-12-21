@@ -104,6 +104,8 @@
 {%- endfor %}
       </div>
 
+      <p class="printonly">{{ person.email|e }} &nbsp;·&nbsp; {{ meta.url|replace('https://','')|replace('/','')|e }} &nbsp;·&nbsp; {{ person.github|replace('https://','')|e }} &nbsp;·&nbsp; linkedin.com/in/{{ person.linkedin.rstrip('/').split('/')[-1]|e }}</p>
+
       <p class="nowline"><span class="pulse" aria-hidden="true"></span><b>{{ intro.now_label|e }}</b> <span>{{ intro.now_html }}</span></p>
 
       <div class="introlinks">
@@ -172,12 +174,18 @@
 {%- endfor %}
       <p>{{ interests.lead_html }}</p>
     </div>
-    <div class="tags reveal">
-{%- for t in interests.tags %}
-      <span>{{ t|e }}</span>
+    <ul class="topics">
+{%- for t in interests.topics %}
+      <li><b>{{ t.name|e }}</b><span>{% for l in t.links %}<a href="{{ l.href|e }}">{{ l.label|e }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span></li>
 {%- endfor %}
-    </div>
+    </ul>
+{%- if interests.also %}
+    <p class="also">{{ interests.also|e }}</p>
+{%- endif %}
   </div>
+{%- if interests.experiment %}
+{% include 'partials/fig_shift.html.j2' %}
+{%- endif %}
 </section>
 
 <!-- ==================== PUBLICATION ==================== -->
@@ -254,7 +262,7 @@
 {%- macro worklist(items) %}
 {%- for it in items %}
 
-    <article class="item reveal{% if it.teaser %} has-teaser{% endif %}{% if it.feature %} feature{% endif %}">
+    <article{% if it.id %} id="{{ it.id|e }}"{% endif %} class="item reveal{% if it.teaser %} has-teaser{% endif %}{% if it.feature %} feature{% endif %}">
 {%- if it.teaser %}
       <div class="teaser" aria-hidden="true"><canvas data-teaser="{{ it.teaser|e }}"></canvas></div>
 {%- endif %}
@@ -447,6 +455,7 @@
   }
   near('#fig-pipeline,#fig-results', '{{ figures_src }}', '800px 0px');
   near('canvas[data-teaser]', '{{ scenes_src }}', '1200px 0px');
+  near('#fig-shift', '{{ shift_src }}', '500px 0px');
 })();
 </script>
 

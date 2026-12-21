@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{ paper.title|e }} · {{ person.name|e }}</title>
+<meta name="description" content="{{ paper.description|e }}" />
+<meta name="author" content="{{ person.name|e }}" />
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#14151a" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index, follow" />
+<script>
+{{ head_js }}
+</script>
+<link rel="canonical" href="{{ meta.url|e }}paper.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="{{ person.name|e }}" />
+<meta property="og:title" content="{{ paper.title|e }} · {{ person.name|e }}" />
+<meta property="og:description" content="{{ paper.description|e }}" />
+<meta property="og:url" content="{{ meta.url|e }}paper.html" />
+<meta property="og:image" content="{{ meta.og_image|e }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="{{ meta.og_image_alt|e }}" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="fonts/gambetta-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/gambetta-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script type="application/ld+json">
+{{ jsonld }}
+</script>
+<style>
+{{ css }}
+</style>
+</head>
+<body>
+{#- Built by build.py from site/content.json, so the facts here and on the main page can never drift apart. #}
+<a class="skip" href="#abstract">Skip to content</a>
+<header class="bar">
+  <a href="./"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9.5 6h-7M5.5 3l-3 3 3 3"/></svg>Main site</a>
+  <button id="themebtn" type="button" aria-label="Switch to dark theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg></button>
+</header>
+
+<main>
+  <div class="front">
+    <p class="rev">Working notes, revised {{ meta.last_updated|e }}</p>
+    <h1>Learning to see, <em>carefully<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9C35 3 70 12 105 7S170 4 197 8"/></svg></em></h1>
+    <p class="sub">{{ paper.subtitle|e }}</p>
+    <p class="by"><b>{{ person.name|e }}</b><span>{{ education["items"][0].degree|e }}, {{ education["items"][0].institution|e }}</span><span><a href="mailto:{{ person.email|e }}">{{ person.email|e }}</a></span></p>
+  </div>
+
+  <section class="abstract" id="abstract" aria-labelledby="h-abs">
+    <h2 id="h-abs">Abstract</h2>
+    <p>{{ paper.abstract_html }}</p>
+    <p class="kw"><b>Keywords</b>&ensp;{% for t in interests.topics %}{{ t.name|lower if t.name[:2] != '3D' else t.name|e }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  </section>
+
+  <div class="cols">
+{%- macro entry(n, it) %}
+    <h3><span>{{ n }}</span>{{ it.title|e }}</h3>
+    <p class="meta">{% if it.ongoing %}<b>Ongoing</b> · {% endif %}{% for m in it["meta"] %}{{ m|e }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+{%- for p in it.paragraphs_html %}
+    <p>{{ p }}</p>
+{%- endfor %}
+{%- endmacro %}
+{%- set now = research["items"]|selectattr('ongoing')|list %}
+{%- set before = research["items"]|rejectattr('ongoing')|list + other["items"] %}
+    <section id="introduction">
+      <h2><span>1</span>Introduction</h2>
+{%- for p in paper.story_html %}
+      <p>{{ p }}</p>
+{%- endfor %}
+      <p>{{ interests.lead_html }}</p>
+    </section>
+
+    <section id="research">
+      <h2><span>2</span>What I am working on</h2>
+{%- for it in now %}{{ entry('2.%d'|format(loop.index), it) }}{% endfor %}
+      <figure>
+        <svg viewBox="0 0 720 420" role="img" aria-label="{{ places.map_alt|e }}">
+          <g class="grat"><path d="M0 105h720M0 210h720M0 315h720M180 0v420M360 0v420M540 0v420"/></g>
+          <text class="axis" x="8" y="99">51&deg;N</text><text class="axis" x="8" y="204">32&deg;N</text><text class="axis" x="8" y="309">13&deg;N</text>
+          <path class="move" d="{{ places.migration|e }}"/>
+{%- for a in places.arcs %}
+          <path class="arc" d="{{ a|e }}"/>
+{%- endfor %}
+{%- for n in places.nodes %}
+          <g class="pt{% if n.home %} home{% endif %}"><circle cx="{{ n.x|e }}" cy="{{ n.y|e }}" r="6"/><text x="{{ n.lx|e }}" y="{{ n.ly|e }}">{{ n.label|e }}</text></g>
+{%- endfor %}
+        </svg>
+        <figcaption><b>Figure 1.</b> Where the work happens, seen from the red dot. Plotted loosely by geography, with apologies to cartographers.</figcaption>
+      </figure>
+    </section>
+
+    <section id="earlier">
+      <h2><span>3</span>Earlier work</h2>
+{%- for it in before %}{{ entry('3.%d'|format(loop.index), it) }}{% endfor %}
+    </section>
+
+    <section id="tools">
+      <h2><span>4</span>Tools and training</h2>
+      <dl>
+{%- for k in education.kit %}
+        <div><dt>{{ k.heading|e }}</dt><dd>{{ k.text_html }}</dd></div>
+{%- endfor %}
+      </dl>
+    </section>
+
+    <section id="education">
+      <h2><span>5</span>Education</h2>
+      <table>
+        <thead><tr><th scope="col">Years</th><th scope="col">Degree</th><th scope="col">Institution</th></tr></thead>
+        <tbody>
+{%- for e in education["items"] %}
+          <tr><td>{{ e.years|e }}</td><td>{{ e.degree|e }}</td><td>{{ e.institution|e }}</td></tr>
+{%- endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section id="beyond">
+      <h2><span>6</span>Beyond the lab</h2>
+{%- for b in beyond["items"] %}
+      <p><b>{{ b.title|e }}.</b> {{ b.text_html }}</p>
+{%- endfor %}
+    </section>
+
+    <section id="contact">
+      <h2><span>7</span>Correspondence</h2>
+      <p>{{ contact.text_html }} The fastest way is email: <a href="mailto:{{ person.email|e }}">{{ person.email|e }}</a>. Code is on <a href="{{ person.github|e }}" rel="me noopener">GitHub</a>, papers on <a href="{{ person.scholar|e }}" rel="me noopener">Google Scholar</a>, the rest on <a href="{{ person.linkedin|e }}" rel="me noopener">LinkedIn</a>.</p>
+    </section>
+
+    <section id="publication">
+      <h2>Publications</h2>
+      <ol class="refs">
+        <li>{{ publication.authors_html }}. <b>{{ publication.title|e }}.</b> {{ publication.schema.proceedings|e }}{% for g in publication.glance if g.label == 'Proceedings' %}, {{ g.value_html }}{% endfor %}. {% for l in publication.links %}<a href="{{ l.href|e }}" rel="noopener">{{ l.label|e }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</li>
+      </ol>
+    </section>
+    <p class="fin" aria-hidden="true">&#8718;</p>
+  </div>
+  <footer>Set in Gambetta and Switzer. Print it and it comes out in two columns.<br />&copy; {{ year }} {{ person.name|e }} · <a href="mailto:{{ person.email|e }}?subject=Erratum">Found a mistake?</a></footer>
+</main>
+
+<script>
+(function(){
+  var root = document.documentElement, b = document.getElementById('themebtn'), mq = matchMedia('(prefers-color-scheme: dark)');
+  function dark(){ var t = root.getAttribute('data-theme'); return t ? t === 'dark' : mq.matches; }
+  function label(){ b.setAttribute('aria-label', dark() ? 'Switch to light theme' : 'Switch to dark theme'); }
+  b.addEventListener('click', function(){ var t = dark() ? 'light' : 'dark'; root.setAttribute('data-theme', t); window.setBar(t); try{ localStorage.setItem('theme', t); }catch(e){} label(); });
+  mq.addEventListener('change', label); label();
+})();
+</script>
+</body>
+</html>
