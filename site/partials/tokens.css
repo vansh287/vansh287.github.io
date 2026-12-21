@@ -10,6 +10,16 @@
 @font-face{font-family:Switzer;src:url('fonts/switzer-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:Switzer;src:url('fonts/switzer-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
 
+/* System fonts squeezed to the same measurements, shown until the real ones arrive.
+   Lines break in the same places, so the text does not move when they do. */
+@font-face{font-family:Switzer-alt;src:local('Arial'),local('ArialMT'),local('Liberation Sans');font-weight:400;size-adjust:100.2%;ascent-override:97.9%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:Switzer-alt;src:local('Arial'),local('ArialMT'),local('Liberation Sans');font-weight:500;size-adjust:101.3%;ascent-override:96.7%;descent-override:24.7%;line-gap-override:0%}
+@font-face{font-family:Switzer-alt;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');font-weight:600;size-adjust:94.9%;ascent-override:103.3%;descent-override:26.4%;line-gap-override:0%}
+@font-face{font-family:Switzer-android;src:local('Roboto'),local('Roboto-Regular');font-weight:400 500;size-adjust:98.4%;ascent-override:99.6%;descent-override:25.4%;line-gap-override:0%}
+@font-face{font-family:Gambetta-alt;src:local('Times New Roman'),local('TimesNewRomanPSMT'),local('Liberation Serif');font-weight:400;size-adjust:108.7%;ascent-override:85.5%;descent-override:26.7%;line-gap-override:0%}
+@font-face{font-family:Gambetta-alt;src:local('Times New Roman Italic'),local('TimesNewRomanPS-ItalicMT'),local('Liberation Serif Italic');font-weight:400;font-style:italic;size-adjust:98.8%;ascent-override:92.1%;descent-override:29.4%;line-gap-override:0%}
+@font-face{font-family:Gambetta-alt;src:local('Times New Roman Bold'),local('TimesNewRomanPS-BoldMT'),local('Liberation Serif Bold');font-weight:600 700;size-adjust:104.6%;ascent-override:88.9%;descent-override:27.7%;line-gap-override:0%}
+
 /* ---------- light (default) ---------- */
 :root{
   color-scheme:light;
@@ -39,8 +49,8 @@
   --shadow:0 20px 44px -30px rgba(28,27,23,.42);
   --grain:.032;
 
-  --serif:Gambetta,Georgia,'Times New Roman',serif;
-  --sans:Switzer,'Helvetica Neue',Arial,sans-serif;
+  --serif:Gambetta,Gambetta-alt,Georgia,'Times New Roman',serif;
+  --sans:Switzer,Switzer-alt,Switzer-android,'Helvetica Neue',Arial,sans-serif;
 
   --pad:clamp(20px,4.5vw,56px);
   --maxw:1240px;
