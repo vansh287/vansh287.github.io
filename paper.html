@@ -465,7 +465,7 @@ footer.colophon .fin{font-size:1.5rem;margin-top:22px;color:var(--red)}
     <div class="preprint rv in">
       <span class="tag">preprint · vansh/2026.09</span>
       <span class="tag">[ cs.CV&nbsp;∩&nbsp;math.ST ]</span>
-      <span class="tag">rev. September 2026</span>
+      <span class="tag">rev. December 2026</span>
     </div>
     <h1 class="paper-title">Learning to see,<br/><span class="careful">carefully<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 9 C 35 3, 70 12, 105 7 S 170 4, 197 8" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s .9s ease forwards"/></svg></span>.</h1>
     <p class="subtitle">Working notes of an applied mathematics student who builds vision systems, mostly, so far, for medicine.</p>
@@ -490,7 +490,8 @@ footer.colophon .fin{font-size:1.5rem;margin-top:22px;color:var(--red)}
       IIT&nbsp;Madras, fell for vision while chasing unknown objects through street scenes, spent a
       summer teaching PET/CT scans of head-and-neck cancer to answer three clinical questions at once,
       which became my first paper and placed in the top&nbsp;10 at MICCAI&nbsp;2026 HECKTOR, and am
-      currently being humbled by raw ultrasound signals at TU&nbsp;Dresden. Medicine is where most of
+      currently being humbled by ultrasound twice over: raw signals with TU&nbsp;Dresden, and a master's
+      thesis on 2D-3D ultrasound tomography with CREATIS in Lyon. Medicine is where most of
       this has happened, and it is a good place to work, because the standard is high and the failures
       matter. It is not the boundary of what interests me. What follows is a snapshot of that
       trajectory. This document is under active revision, and so am I.</p>
@@ -547,8 +548,8 @@ footer.colophon .fin{font-size:1.5rem;margin-top:22px;color:var(--red)}
         <p class="kw"><b>Currently drawn to:</b> medical image segmentation · radiomics &amp; quantitative
         imaging · representation &amp; self-supervised learning · 3D / volumetric vision · the geometry and
         statistics underneath it all.</p>
-        <p class="body" style="margin:14px 0 0">With my <b>master's thesis</b> approaching next year, I'm
-        actively scoping thesis directions across these areas, and very open to ideas and collaborations.</p>
+        <p class="body" style="margin:14px 0 0">Phase 1 of my <b>master's thesis</b> is under way: 2D-3D ultrasound tomography with
+        CREATIS, Lyon (remote, since December 2026). I'm always open to ideas and collaborations.</p>
       </div>
     </div>
   </section>
@@ -582,7 +583,7 @@ footer.colophon .fin{font-size:1.5rem;margin-top:22px;color:var(--red)}
       <div class="meta">
         <span class="chip live">in progress</span>
         <span class="chip">TU Dresden · Germany</span>
-        <span class="chip">Jan 2026 → present</span>
+        <span class="chip">Mar 2026 → present</span>
       </div>
       <p class="body">In the <b>QuantUS</b> open-source project I develop the core <b>B-mode radiomics
       pipeline</b> (QuantUS-Backend-QUS): first-order and <b>GLCM texture features</b> computed directly
@@ -612,6 +613,7 @@ footer.colophon .fin{font-size:1.5rem;margin-top:22px;color:var(--red)}
             <!-- the move south -->
             <path class="move" d="M430 64 Q 396 220 494 354"/>
             <!-- arcs from home -->
+            <path class="arc" d="M500 360 Q 230 290 104 125" pathLength="120"/>
             <path class="arc" d="M500 360 Q 240 240 152 92" pathLength="120"/>
             <path class="arc" d="M500 360 Q 540 190 472 98" pathLength="120"/>
             <path class="arc" d="M500 360 Q 552 342 558 306" pathLength="120"/>
@@ -620,6 +622,11 @@ footer.colophon .fin{font-size:1.5rem;margin-top:22px;color:var(--red)}
             <circle class="traveler t2" r="3.4"/>
             <circle class="traveler t3" r="3.4"/>
             <!-- nodes -->
+            <g class="node" data-blurb="Lyon, France. Master's thesis phase 1 with CREATIS: ultrasound tomography (remote).">
+              <circle class="pulse" cx="104" cy="125" r="6"/>
+              <circle class="c" cx="104" cy="125" r="6"/>
+              <text x="62" y="150">Lyon · CREATIS</text>
+            </g>
             <g class="node" data-blurb="Dresden, Germany. QuantUS radiomics, TU Dresden.">
               <circle class="pulse" cx="152" cy="92" r="6"/>
               <circle class="c" cx="152" cy="92" r="6"/>
@@ -796,7 +803,7 @@ footer.colophon .fin{font-size:1.5rem;margin-top:22px;color:var(--red)}
 </main>
 
 <footer class="colophon">
-  <div class="mono">set in Newsreader &amp; IBM Plex Mono · compiled September 2026 · errata welcome → <a href="mailto:vansh23@iisertvm.ac.in?subject=Erratum">email</a></div>
+  <div class="mono">set in Newsreader &amp; IBM Plex Mono · compiled December 2026 · errata welcome → <a href="mailto:vansh23@iisertvm.ac.in?subject=Erratum">email</a></div>
   <div class="mono">© <span id="yr"></span> Vansh Pandit. All rights reserved.</div>
   <div class="mono">← <a href="index.html">back to the main site</a></div>
   <div class="fin">∎</div>
@@ -840,7 +847,7 @@ const phrases = [
   'proving a lemma, slowly…',
   'reading about domain generalization…',
   'refactoring the QuantUS backend…',
-  'scoping a master’s thesis…',
+  'fusing ultrasound views…',
   'making chai, planning experiments…'
 ];
 const typed = document.getElementById('typed');

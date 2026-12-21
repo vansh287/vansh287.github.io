@@ -91,6 +91,7 @@ if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)
         "Representation Learning",
         "Domain Generalisation",
         "Anomaly Detection",
+        "Ultrasound Tomography",
         "Medical Image Analysis",
         "Radiomics",
         "Reinforcement Learning",
@@ -844,7 +845,7 @@ footer .altlink:hover{color:var(--band-link);border-bottom-color:currentColor}
         <p>I am a fourth-year BS-MS student in applied mathematics at <b>IISER Thiruvananthapuram</b>, and computer vision is the thing I keep coming back to. Most of my work so far has been on medical images: finding what matters in a scan, turning it into numbers that hold up, predicting something a clinician actually needs to know. But the questions that keep me there are not really about medicine.</p>
       </div>
 
-      <p class="nowline"><span class="pulse" aria-hidden="true"></span><b>Now</b> <span>building the B-mode radiomics pipeline for QuantUS at TU Dresden, and looking for a master's thesis for next year. Medical imaging is the likeliest home for it, but I would happily be talked into another corner of vision.</span></p>
+      <p class="nowline"><span class="pulse" aria-hidden="true"></span><b>Now</b> <span>phase 1 of my master's thesis, on 2D-3D ultrasound tomography with <b>CREATIS</b> in Lyon, France (remote). Alongside it, quantitative ultrasound with TU Dresden.</span></p>
 
       <div class="introlinks">
         <a class="btn primary" href="#publication">Read my paper</a>
@@ -882,10 +883,10 @@ footer .altlink:hover{color:var(--band-link);border-bottom-color:currentColor}
 <section class="news wrap" aria-labelledby="news-h">
   <div class="rail"><h2 id="news-h">Recent</h2></div>
   <ol class="newslist">
-    <li><span class="d">Aug 2026</span><p>First paper out. <a class="inline" href="#publication">Geometry Meets Metabolism</a> placed in the top 10 at the MICCAI 2026 HECKTOR challenge.</p></li>
-    <li><span class="d">Aug 2026</span><p>Wrapped up the PET/CT oncology work at IIT Jammu; code and feature tables released publicly.</p></li>
-    <li><span class="d">Jan 2026</span><p>Started on the QuantUS B-mode radiomics pipeline with TU Dresden.</p></li>
-    <li><span class="d">Dec 2025</span><p>LACAM-25, IISER Thiruvananthapuram.</p></li>
+    <li><span class="d">Dec 2026</span><p>Started phase 1 of my master's thesis: <a class="inline" href="#research">2D-3D ultrasound tomography</a> with CREATIS, Lyon.</p></li>
+    <li><span class="d">Oct 2026</span><p>Joined Mextropic AI as a research intern, working on how AI models for biology and medicine are evaluated.</p></li>
+    <li><span class="d">Aug 2026</span><p>First paper out. <a class="inline" href="#publication">Geometry Meets Metabolism</a> placed in the top 10 at the MICCAI 2026 HECKTOR challenge, with IIT Jammu. Code is public.</p></li>
+    <li><span class="d">Mar 2026</span><p>Started on quantitative ultrasound with TU Dresden, in the open-source QuantUS project.</p></li>
   </ol>
 </section>
 
@@ -999,13 +1000,25 @@ footer .altlink:hover{color:var(--band-link);border-bottom-color:currentColor}
   <div class="sbody">
 
     <article class="item reveal has-teaser">
+      <div class="teaser" aria-hidden="true"><canvas data-teaser="tomo"></canvas></div>
+      <div class="itembody">
+        <p class="meta"><span class="now">Ongoing</span><span>Master&#39;s thesis, phase 1</span><span>CREATIS, Lyon (remote)</span><span>Dec 2026 →</span></p>
+        <h3>Many partial views, one volume</h3>
+        <div class="prose">
+          <p>Phase 1 of my master's thesis. An ultrasound probe only sees a narrow piece of tissue at a time. Move it around and you get many partial views, in 2D and 3D, that overlap in some places and miss others. The goal is to bring them together into <b>one 3D volume</b>.</p>
+          <p>It has only just started, so the details will come once there is something worth showing.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="item reveal has-teaser">
       <div class="teaser" aria-hidden="true"><canvas data-teaser="quantus"></canvas></div>
       <div class="itembody">
-        <p class="meta"><span class="now">Ongoing</span><span>QuantUS · TU Dresden</span><span>Jan 2026 →</span></p>
+        <p class="meta"><span class="now">Ongoing</span><span>QuantUS · TU Dresden</span><span>Mar 2026 →</span></p>
         <h3>Reading ultrasound before it becomes a picture</h3>
         <div class="prose">
           <p>I develop the core B-mode radiomics pipeline of QuantUS, an open-source quantitative ultrasound platform. It computes first-order and GLCM texture features directly from <b>raw RF signals</b>, before the beamformed grey image most people picture as an ultrasound exists.</p>
-          <p>The features are the easy half. The hard half is making a number mean the same thing on two different machines, so I implemented phantom-based normalisation for device-independent, reproducible results. I also work on backend refactoring and GUI integration, because a method is only useful if a clinical researcher can reach it.</p>
+          <p>The features are the easy half. The hard half is making a number mean the same thing on two different machines, so I implemented phantom-based normalisation for device-independent, reproducible results. The question now is whether the raw signal says something about <b>liver lesions</b> that the finished image does not, which depends as much on clean, well-annotated data from several centres as on the model.</p>
         </div>
       </div>
     </article>
@@ -1058,7 +1071,7 @@ footer .altlink:hover{color:var(--band-link);border-bottom-color:currentColor}
       <!-- shown until the globe starts, and kept for browsers without WebGL -->
       <div class="globefallback" id="globefallback">
         <svg class="map" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg"
-             aria-label="Stylised map of the places Vansh has studied and worked: Dresden, Kashmir, Jammu, Chennai and Thiruvananthapuram">
+             aria-label="Stylised map of the places Vansh has studied and worked: Lyon, Dresden, Kashmir, Jammu, Chennai and Thiruvananthapuram">
           <g class="grat">
             <line x1="0" y1="105" x2="720" y2="105"/><line x1="0" y1="210" x2="720" y2="210"/><line x1="0" y1="315" x2="720" y2="315"/>
             <line x1="180" y1="0" x2="180" y2="420"/><line x1="360" y1="0" x2="360" y2="420"/><line x1="540" y1="0" x2="540" y2="420"/>
@@ -1067,9 +1080,14 @@ footer .altlink:hover{color:var(--band-link);border-bottom-color:currentColor}
           <text class="axis" x="8" y="205">32&deg;N</text>
           <text class="axis" x="8" y="310">13&deg;N</text>
           <path class="move" d="M430 64 Q 396 220 494 354"/>
+          <path class="arc" d="M500 360 Q 230 290 104 125"/>
           <path class="arc" d="M500 360 Q 240 240 152 92"/>
           <path class="arc" d="M500 360 Q 540 190 472 98"/>
           <path class="arc" d="M500 360 Q 552 342 558 306"/>
+          <g class="node">
+            <circle class="c" cx="104" cy="125" r="5.5"/>
+            <text x="90" y="150">Lyon</text>
+          </g>
           <g class="node">
             <circle class="c" cx="152" cy="92" r="5.5"/>
             <text x="138" y="76">Dresden</text>
@@ -1096,12 +1114,20 @@ footer .altlink:hover{color:var(--band-link);border-bottom-color:currentColor}
     </div>
 
     <div class="places">
-      <p class="placeslead">Five places, one globe.</p>
+      <p class="placeslead">Six places, one globe.</p>
       <ul class="placelist">
         <li>
           <button type="button" class="placebtn"
+                  data-lat="45.764" data-lng="4.8357"
+                  data-blurb="Lyon, France. Master&#39;s thesis phase 1 on ultrasound tomography with CREATIS, remote, since December 2026." aria-pressed="false">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="nm">Lyon</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="placebtn"
                   data-lat="51.0504" data-lng="13.7373"
-                  data-blurb="Dresden, Germany. QuantUS B-mode radiomics at TU Dresden, from January 2026." aria-pressed="false">
+                  data-blurb="Dresden, Germany. Quantitative ultrasound in QuantUS with TU Dresden, since March 2026." aria-pressed="false">
             <span class="dot" aria-hidden="true"></span>
             <span class="nm">Dresden</span>
           </button>
@@ -1158,6 +1184,16 @@ footer .altlink:hover{color:var(--band-link);border-bottom-color:currentColor}
         <div class="prose">
           <p>A custom 3D Gymnasium environment with simplified flight physics, 12-ray LiDAR sensing, procedurally generated terrain and moving observers with limited fields of view. I shaped a multi-objective reward and trained a <b>PPO</b> agent with Stable-Baselines3 and curriculum learning until it could reach its waypoints while staying out of the observers' cones.</p>
           <p>I also built interactive visualisers in Pygame and Ursina, because watching a policy fly is a much faster way to learn what it has understood than reading a reward curve.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="item reveal">
+      <div class="itembody">
+        <p class="meta"><span class="now">Ongoing</span><span>Mextropic AI (remote)</span><span>Oct – Dec 2026</span></p>
+        <h3>Asking whether an AI model for biology really works</h3>
+        <div class="prose">
+          <p>A remote research internship at a start-up building data infrastructure for AI-led drug discovery. I research how AI models in biology and medicine are evaluated, and what preclinical drug-discovery services offer.</p>
         </div>
       </div>
     </article>
@@ -1229,8 +1265,8 @@ footer .altlink:hover{color:var(--band-link);border-bottom-color:currentColor}
 <section id="contact">
   <div class="wrap inner">
     <div>
-      <h2>Looking for a master&#39;s thesis.</h2>
-      <p>Collaboration ideas, thesis directions, a hard question, or a note telling me something on this page is wrong. Especially that last one. I read everything, and I answer.</p>
+      <h2>Let&#39;s talk.</h2>
+      <p>Collaboration ideas, a hard question, or a note telling me something on this page is wrong. Especially that last one. I read everything, and I answer.</p>
     </div>
     <div>
       <a class="mailbig" href="mailto:vansh23@iisertvm.ac.in">vansh23@iisertvm.ac.in</a>
@@ -1530,6 +1566,108 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   }
 
   var SCENES = {};
+
+  /* ---------- tomography: a probe circles a heart slice, each view paints a strip,
+     the strips settle into one clean image, and the slices stack into a volume ---------- */
+  SCENES.tomo = {
+    period: 10.5, still: 8.6,
+    init: function(w, h){
+      var R = rng(31), rad = Math.min(.4 * h, .3 * w), n = Math.ceil(rad * 2), i, x, y;
+      var raw = document.createElement('canvas'), clean = document.createElement('canvas');
+      raw.width = raw.height = clean.width = clean.height = n;
+      var a = raw.getContext('2d'), b = clean.getContext('2d');
+      var ia = a.createImageData(n, n), ib = b.createImageData(n, n), lo = [13, 14, 17], hi = [236, 235, 230];
+      for(y = 0; y < n; y++) for(x = 0; x < n; x++){
+        i = (y * n + x) * 4;
+        var u = (x + .5) / n * 2 - 1, v = (y + .5) / n * 2 - 1, r = Math.hypot(u, v), th = Math.atan2(v, u);
+        if(r > 1) continue;
+        /* the muscle wall: a thick ring, a little uneven, darker outside and in the cavity */
+        var mid = .6 + .035 * Math.sin(2 * th + .6) + .02 * Math.sin(3 * th), half = .19 + .035 * Math.cos(th + .5);
+        var d = Math.abs(r - mid) / half, wall = 1 / (1 + Math.exp((d - 1) * 14));
+        /* fibres wind round the wall, their angle turning with depth */
+        var fib = .5 + .5 * Math.sin(th * 26 + (r - mid) * 34 * ((r - mid) / half));
+        var sp = Math.sqrt(-2 * Math.log(R() || 1e-6));
+        var va = clamp(sp * (.08 + .5 * wall), 0, 1), vb = .05 + wall * (.5 + .34 * fib);
+        for(var k = 0; k < 3; k++){
+          ia.data[i + k] = lo[k] + (hi[k] - lo[k]) * va;
+          ib.data[i + k] = lo[k] + (hi[k] - lo[k]) * vb;
+        }
+        ia.data[i + 3] = ib.data[i + 3] = 255 * clamp((1 - r) * rad, 0, 1);
+      }
+      a.putImageData(ia, 0, 0); b.putImageData(ib, 0, 0);
+      return {raw:raw, clean:clean, rad:rad, cx:.5 * w, cy:.52 * h, views:18};
+    },
+    draw: function(ctx, w, h, t, S){
+      var N = S.views, rad = S.rad, cx = S.cx, cy = S.cy, i;
+      var go = seg(t, .4, 5), pos = go * N, done = Math.min(N, Math.floor(pos + .35));
+      var a0 = -Math.PI / 2, step = Math.PI * 2 / N;
+      var merge = inout(seg(t, 5.1, 6.3)), lift = inout(seg(t, 6.6, 8)), fade = 1 - seg(t, 9.8, 10.4);
+      var half = rad * .2;
+
+      ctx.globalAlpha = fade;
+      if(lift === 0){
+        /* the circle the probe travels on */
+        ctx.setLineDash([2, 5]); ctx.strokeStyle = rgba(P.ink, .3 * (1 - merge)); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(cx, cy, rad * 1.13, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+
+        /* only what some view has seen is painted */
+        if(done > 0 && merge < 1){
+          ctx.save(); ctx.beginPath();
+          for(i = 0; i < done; i++){
+            var a = a0 + i * step, ca = Math.cos(a), sa = Math.sin(a);
+            ctx.moveTo(cx + ca * rad - sa * half, cy + sa * rad + ca * half);
+            ctx.lineTo(cx + ca * rad + sa * half, cy + sa * rad - ca * half);
+            ctx.lineTo(cx + ca * rad * .12 + sa * half, cy + sa * rad * .12 - ca * half);
+            ctx.lineTo(cx + ca * rad * .12 - sa * half, cy + sa * rad * .12 + ca * half);
+            ctx.closePath();
+          }
+          ctx.clip(); ctx.drawImage(S.raw, cx - rad, cy - rad, rad * 2, rad * 2); ctx.restore();
+        }
+        if(merge > 0){
+          ctx.globalAlpha = fade * merge;
+          ctx.drawImage(S.clean, cx - rad, cy - rad, rad * 2, rad * 2);
+          ctx.globalAlpha = fade;
+        }
+
+        /* the probe and its beam */
+        if(t > .15 && merge < 1){
+          var pa = a0 + Math.min(pos, N - 1) * step, on = (1 - merge) * seg(t, .15, .4);
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate(pa); ctx.globalAlpha = fade * on;
+          if(go < 1){
+            var gr = ctx.createLinearGradient(rad * 1.05, 0, rad * .12, 0);
+            gr.addColorStop(0, rgba(P.accent, .5)); gr.addColorStop(1, rgba(P.accent, .04));
+            ctx.fillStyle = gr; ctx.fillRect(rad * .12, -half, rad * .94, half * 2);
+            ctx.strokeStyle = rgba(P.accent, .75); ctx.lineWidth = 1.2;
+            for(i = 0; i < 3; i++){                          /* pulses travelling in */
+              var px = rad * (1.05 - .93 * ((t * 1.1 + i / 3) % 1));
+              ctx.beginPath(); ctx.moveTo(px, -half); ctx.lineTo(px, half); ctx.stroke();
+            }
+          }
+          ctx.fillStyle = P.accent;
+          ctx.fillRect(rad * 1.07, -half * 1.15, rad * .11, half * 2.3);
+          ctx.fillRect(rad * 1.18, -half * .5, rad * .1, half);
+          ctx.restore();
+        }
+      } else {
+        /* the slice tips over and its neighbours stack up under it */
+        var L = 9, sq = 1 - .56 * lift, gap = rad * .125 * lift, turn = (t - 6.6) * .28 * lift;
+        for(i = 0; i < L; i++){
+          var yy = cy + (L - 1) / 2 * gap - i * gap;
+          var top = i === L - 1;
+          ctx.save(); ctx.translate(cx, yy); ctx.scale(1, sq); ctx.rotate(turn);
+          ctx.globalAlpha = fade * (top ? 1 : lift);
+          ctx.drawImage(S.clean, -rad, -rad, rad * 2, rad * 2);
+          ctx.strokeStyle = rgba(P.accent, top ? .9 * lift : .5); ctx.lineWidth = top ? 1.4 : 1;
+          ctx.beginPath(); ctx.arc(0, 0, rad - .5, 0, 7); ctx.stroke();
+          ctx.restore();
+        }
+      }
+      ctx.globalAlpha = fade;
+      if(done > 0 && merge < .5) tag(ctx, done + (done === 1 ? ' view' : ' views'), 8, 22, rgba(P.paper, .9), P.accent);
+      if(merge >= .5) tag(ctx, lift > .5 ? 'one volume' : 'one image', 8, 22, P.accent, P.paper);
+      ctx.globalAlpha = 1;
+    }
+  };
 
   /* ---------- QuantUS: raw RF lines become a B-mode image behind a sweep ---------- */
   SCENES.quantus = {

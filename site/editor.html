@@ -428,7 +428,7 @@ const PAGES = {
       check('Ongoing', it, 'ongoing'),
       text('Ongoing label', it, 'ongoing_label', {hint:'defaults to “Ongoing”'}),
       lines('Side notes', it.meta, it, 'meta', {hint:'institution, dates — one per line'}),
-      text('Animation', it, 'teaser', {hint:'quantus, petct, road, fit or drone; blank for none'})
+      text('Animation', it, 'teaser', {hint:'tomo, quantus, petct, road, fit or drone; blank for none'})
     ], {title:'', paragraphs_html:[''], ongoing:false, ongoing_label:'', meta:['',''], teaser:''})
   ),
 
@@ -439,7 +439,7 @@ const PAGES = {
       lines('Paragraphs', it.paragraphs_html, it, 'paragraphs_html', {multiline:true, hint:HTML_HINT}),
       check('Ongoing', it, 'ongoing'),
       lines('Side notes', it.meta, it, 'meta'),
-      text('Animation', it, 'teaser', {hint:'quantus, petct, road, fit or drone; blank for none'})
+      text('Animation', it, 'teaser', {hint:'tomo, quantus, petct, road, fit or drone; blank for none'})
     ], {title:'', paragraphs_html:[''], ongoing:false, ongoing_label:'', meta:[''], teaser:''})
   ),
 

@@ -76,6 +76,108 @@
 
   var SCENES = {};
 
+  /* ---------- tomography: a probe circles a heart slice, each view paints a strip,
+     the strips settle into one clean image, and the slices stack into a volume ---------- */
+  SCENES.tomo = {
+    period: 10.5, still: 8.6,
+    init: function(w, h){
+      var R = rng(31), rad = Math.min(.4 * h, .3 * w), n = Math.ceil(rad * 2), i, x, y;
+      var raw = document.createElement('canvas'), clean = document.createElement('canvas');
+      raw.width = raw.height = clean.width = clean.height = n;
+      var a = raw.getContext('2d'), b = clean.getContext('2d');
+      var ia = a.createImageData(n, n), ib = b.createImageData(n, n), lo = [13, 14, 17], hi = [236, 235, 230];
+      for(y = 0; y < n; y++) for(x = 0; x < n; x++){
+        i = (y * n + x) * 4;
+        var u = (x + .5) / n * 2 - 1, v = (y + .5) / n * 2 - 1, r = Math.hypot(u, v), th = Math.atan2(v, u);
+        if(r > 1) continue;
+        /* the muscle wall: a thick ring, a little uneven, darker outside and in the cavity */
+        var mid = .6 + .035 * Math.sin(2 * th + .6) + .02 * Math.sin(3 * th), half = .19 + .035 * Math.cos(th + .5);
+        var d = Math.abs(r - mid) / half, wall = 1 / (1 + Math.exp((d - 1) * 14));
+        /* fibres wind round the wall, their angle turning with depth */
+        var fib = .5 + .5 * Math.sin(th * 26 + (r - mid) * 34 * ((r - mid) / half));
+        var sp = Math.sqrt(-2 * Math.log(R() || 1e-6));
+        var va = clamp(sp * (.08 + .5 * wall), 0, 1), vb = .05 + wall * (.5 + .34 * fib);
+        for(var k = 0; k < 3; k++){
+          ia.data[i + k] = lo[k] + (hi[k] - lo[k]) * va;
+          ib.data[i + k] = lo[k] + (hi[k] - lo[k]) * vb;
+        }
+        ia.data[i + 3] = ib.data[i + 3] = 255 * clamp((1 - r) * rad, 0, 1);
+      }
+      a.putImageData(ia, 0, 0); b.putImageData(ib, 0, 0);
+      return {raw:raw, clean:clean, rad:rad, cx:.5 * w, cy:.52 * h, views:18};
+    },
+    draw: function(ctx, w, h, t, S){
+      var N = S.views, rad = S.rad, cx = S.cx, cy = S.cy, i;
+      var go = seg(t, .4, 5), pos = go * N, done = Math.min(N, Math.floor(pos + .35));
+      var a0 = -Math.PI / 2, step = Math.PI * 2 / N;
+      var merge = inout(seg(t, 5.1, 6.3)), lift = inout(seg(t, 6.6, 8)), fade = 1 - seg(t, 9.8, 10.4);
+      var half = rad * .2;
+
+      ctx.globalAlpha = fade;
+      if(lift === 0){
+        /* the circle the probe travels on */
+        ctx.setLineDash([2, 5]); ctx.strokeStyle = rgba(P.ink, .3 * (1 - merge)); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(cx, cy, rad * 1.13, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+
+        /* only what some view has seen is painted */
+        if(done > 0 && merge < 1){
+          ctx.save(); ctx.beginPath();
+          for(i = 0; i < done; i++){
+            var a = a0 + i * step, ca = Math.cos(a), sa = Math.sin(a);
+            ctx.moveTo(cx + ca * rad - sa * half, cy + sa * rad + ca * half);
+            ctx.lineTo(cx + ca * rad + sa * half, cy + sa * rad - ca * half);
+            ctx.lineTo(cx + ca * rad * .12 + sa * half, cy + sa * rad * .12 - ca * half);
+            ctx.lineTo(cx + ca * rad * .12 - sa * half, cy + sa * rad * .12 + ca * half);
+            ctx.closePath();
+          }
+          ctx.clip(); ctx.drawImage(S.raw, cx - rad, cy - rad, rad * 2, rad * 2); ctx.restore();
+        }
+        if(merge > 0){
+          ctx.globalAlpha = fade * merge;
+          ctx.drawImage(S.clean, cx - rad, cy - rad, rad * 2, rad * 2);
+          ctx.globalAlpha = fade;
+        }
+
+        /* the probe and its beam */
+        if(t > .15 && merge < 1){
+          var pa = a0 + Math.min(pos, N - 1) * step, on = (1 - merge) * seg(t, .15, .4);
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate(pa); ctx.globalAlpha = fade * on;
+          if(go < 1){
+            var gr = ctx.createLinearGradient(rad * 1.05, 0, rad * .12, 0);
+            gr.addColorStop(0, rgba(P.accent, .5)); gr.addColorStop(1, rgba(P.accent, .04));
+            ctx.fillStyle = gr; ctx.fillRect(rad * .12, -half, rad * .94, half * 2);
+            ctx.strokeStyle = rgba(P.accent, .75); ctx.lineWidth = 1.2;
+            for(i = 0; i < 3; i++){                          /* pulses travelling in */
+              var px = rad * (1.05 - .93 * ((t * 1.1 + i / 3) % 1));
+              ctx.beginPath(); ctx.moveTo(px, -half); ctx.lineTo(px, half); ctx.stroke();
+            }
+          }
+          ctx.fillStyle = P.accent;
+          ctx.fillRect(rad * 1.07, -half * 1.15, rad * .11, half * 2.3);
+          ctx.fillRect(rad * 1.18, -half * .5, rad * .1, half);
+          ctx.restore();
+        }
+      } else {
+        /* the slice tips over and its neighbours stack up under it */
+        var L = 9, sq = 1 - .56 * lift, gap = rad * .125 * lift, turn = (t - 6.6) * .28 * lift;
+        for(i = 0; i < L; i++){
+          var yy = cy + (L - 1) / 2 * gap - i * gap;
+          var top = i === L - 1;
+          ctx.save(); ctx.translate(cx, yy); ctx.scale(1, sq); ctx.rotate(turn);
+          ctx.globalAlpha = fade * (top ? 1 : lift);
+          ctx.drawImage(S.clean, -rad, -rad, rad * 2, rad * 2);
+          ctx.strokeStyle = rgba(P.accent, top ? .9 * lift : .5); ctx.lineWidth = top ? 1.4 : 1;
+          ctx.beginPath(); ctx.arc(0, 0, rad - .5, 0, 7); ctx.stroke();
+          ctx.restore();
+        }
+      }
+      ctx.globalAlpha = fade;
+      if(done > 0 && merge < .5) tag(ctx, done + (done === 1 ? ' view' : ' views'), 8, 22, rgba(P.paper, .9), P.accent);
+      if(merge >= .5) tag(ctx, lift > .5 ? 'one volume' : 'one image', 8, 22, P.accent, P.paper);
+      ctx.globalAlpha = 1;
+    }
+  };
+
   /* ---------- QuantUS: raw RF lines become a B-mode image behind a sweep ---------- */
   SCENES.quantus = {
     period: 6.6, still: 3.1,

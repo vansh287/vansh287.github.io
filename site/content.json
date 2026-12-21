@@ -29,6 +29,7 @@
       "Representation Learning",
       "Domain Generalisation",
       "Anomaly Detection",
+      "Ultrasound Tomography",
       "Medical Image Analysis",
       "Radiomics",
       "Reinforcement Learning",
@@ -51,7 +52,7 @@
       "I am a fourth-year BS-MS student in applied mathematics at <b>IISER Thiruvananthapuram</b>, and computer vision is the thing I keep coming back to. Most of my work so far has been on medical images: finding what matters in a scan, turning it into numbers that hold up, predicting something a clinician actually needs to know. But the questions that keep me there are not really about medicine."
     ],
     "now_label": "Now",
-    "now_html": "building the B-mode radiomics pipeline for QuantUS at TU Dresden, and looking for a master's thesis for next year. Medical imaging is the likeliest home for it, but I would happily be talked into another corner of vision.",
+    "now_html": "phase 1 of my master's thesis, on 2D-3D ultrasound tomography with <b>CREATIS</b> in Lyon, France (remote). Alongside it, quantitative ultrasound with TU Dresden.",
     "buttons": [
       {
         "label": "Read my paper",
@@ -62,20 +63,20 @@
   },
   "updates": [
     {
-      "date": "Aug 2026",
-      "html": "First paper out. <a class=\"inline\" href=\"#publication\">Geometry Meets Metabolism</a> placed in the top 10 at the MICCAI 2026 HECKTOR challenge."
+      "date": "Dec 2026",
+      "html": "Started phase 1 of my master's thesis: <a class=\"inline\" href=\"#research\">2D-3D ultrasound tomography</a> with CREATIS, Lyon."
+    },
+    {
+      "date": "Oct 2026",
+      "html": "Joined Mextropic AI as a research intern, working on how AI models for biology and medicine are evaluated."
     },
     {
       "date": "Aug 2026",
-      "html": "Wrapped up the PET/CT oncology work at IIT Jammu; code and feature tables released publicly."
+      "html": "First paper out. <a class=\"inline\" href=\"#publication\">Geometry Meets Metabolism</a> placed in the top 10 at the MICCAI 2026 HECKTOR challenge, with IIT Jammu. Code is public."
     },
     {
-      "date": "Jan 2026",
-      "html": "Started on the QuantUS B-mode radiomics pipeline with TU Dresden."
-    },
-    {
-      "date": "Dec 2025",
-      "html": "LACAM-25, IISER Thiruvananthapuram."
+      "date": "Mar 2026",
+      "html": "Started on quantitative ultrasound with TU Dresden, in the open-source QuantUS project."
     }
   ],
   "interests": {
@@ -193,16 +194,31 @@
     "heading": "Research",
     "items": [
       {
+        "title": "Many partial views, one volume",
+        "paragraphs_html": [
+          "Phase 1 of my master's thesis. An ultrasound probe only sees a narrow piece of tissue at a time. Move it around and you get many partial views, in 2D and 3D, that overlap in some places and miss others. The goal is to bring them together into <b>one 3D volume</b>.",
+          "It has only just started, so the details will come once there is something worth showing."
+        ],
+        "ongoing": true,
+        "ongoing_label": "Ongoing",
+        "meta": [
+          "Master's thesis, phase 1",
+          "CREATIS, Lyon (remote)",
+          "Dec 2026 →"
+        ],
+        "teaser": "tomo"
+      },
+      {
         "title": "Reading ultrasound before it becomes a picture",
         "paragraphs_html": [
           "I develop the core B-mode radiomics pipeline of QuantUS, an open-source quantitative ultrasound platform. It computes first-order and GLCM texture features directly from <b>raw RF signals</b>, before the beamformed grey image most people picture as an ultrasound exists.",
-          "The features are the easy half. The hard half is making a number mean the same thing on two different machines, so I implemented phantom-based normalisation for device-independent, reproducible results. I also work on backend refactoring and GUI integration, because a method is only useful if a clinical researcher can reach it."
+          "The features are the easy half. The hard half is making a number mean the same thing on two different machines, so I implemented phantom-based normalisation for device-independent, reproducible results. The question now is whether the raw signal says something about <b>liver lesions</b> that the finished image does not, which depends as much on clean, well-annotated data from several centres as on the model."
         ],
         "ongoing": true,
         "ongoing_label": "Ongoing",
         "meta": [
           "QuantUS · TU Dresden",
-          "Jan 2026 →"
+          "Mar 2026 →"
         ],
         "teaser": "quantus"
       },
@@ -252,11 +268,22 @@
   },
   "places": {
     "heading": "Where I've worked",
-    "caption_lead": "Five places.",
+    "caption_lead": "Six places.",
     "caption_idle": "Pick a place and the globe turns to it. Drag to spin it yourself.",
-    "map_alt": "Stylised map of the places Vansh has studied and worked: Dresden, Kashmir, Jammu, Chennai and Thiruvananthapuram",
+    "map_alt": "Stylised map of the places Vansh has studied and worked: Lyon, Dresden, Kashmir, Jammu, Chennai and Thiruvananthapuram",
     "footnote": "Plotted loosely by geography, not to scale.",
     "nodes": [
+      {
+        "label": "Lyon",
+        "x": 104,
+        "y": 125,
+        "lx": 90,
+        "ly": 150,
+        "home": false,
+        "blurb": "Lyon, France. Master's thesis phase 1 on ultrasound tomography with CREATIS, remote, since December 2026.",
+        "lat": 45.764,
+        "lng": 4.8357
+      },
       {
         "label": "Dresden",
         "x": 152,
@@ -264,7 +291,7 @@
         "lx": 138,
         "ly": 76,
         "home": false,
-        "blurb": "Dresden, Germany. QuantUS B-mode radiomics at TU Dresden, from January 2026.",
+        "blurb": "Dresden, Germany. Quantitative ultrasound in QuantUS with TU Dresden, since March 2026.",
         "lat": 51.0504,
         "lng": 13.7373
       },
@@ -314,13 +341,14 @@
       }
     ],
     "arcs": [
+      "M500 360 Q 230 290 104 125",
       "M500 360 Q 240 240 152 92",
       "M500 360 Q 540 190 472 98",
       "M500 360 Q 552 342 558 306"
     ],
     "migration": "M430 64 Q 396 220 494 354",
-    "globe_caption": "Five places, one globe.",
-    "globe_alt": "Interactive globe marking the places Vansh has studied and worked: Dresden, Kashmir, Jammu, Chennai and Thiruvananthapuram."
+    "globe_caption": "Six places, one globe.",
+    "globe_alt": "Interactive globe marking the places Vansh has studied and worked: Lyon, Dresden, Kashmir, Jammu, Chennai and Thiruvananthapuram."
   },
   "other": {
     "heading": "Other work",
@@ -338,6 +366,19 @@
           "Deep reinforcement learning"
         ],
         "teaser": "drone"
+      },
+      {
+        "title": "Asking whether an AI model for biology really works",
+        "paragraphs_html": [
+          "A remote research internship at a start-up building data infrastructure for AI-led drug discovery. I research how AI models in biology and medicine are evaluated, and what preclinical drug-discovery services offer."
+        ],
+        "ongoing": true,
+        "ongoing_label": "Ongoing",
+        "meta": [
+          "Mextropic AI (remote)",
+          "Oct – Dec 2026"
+        ],
+        "teaser": ""
       }
     ]
   },
@@ -395,8 +436,8 @@
   "contact": {
     "heading": "Contact",
     "kicker": "09 · Contact",
-    "title": "Looking for a master's thesis.",
-    "text_html": "Collaboration ideas, thesis directions, a hard question, or a note telling me something on this page is wrong. Especially that last one. I read everything, and I answer.",
+    "title": "Let's talk.",
+    "text_html": "Collaboration ideas, a hard question, or a note telling me something on this page is wrong. Especially that last one. I read everything, and I answer.",
     "links": [
       {
         "label": "GitHub",
