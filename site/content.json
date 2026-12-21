@@ -68,7 +68,7 @@
     },
     {
       "date": "Oct 2026",
-      "html": "Joined Mextropic AI as a research intern, working on how AI models for biology and medicine are evaluated."
+      "html": "Started the RF versus B-mode project with TU Dresden: does the <a class=\"inline\" href=\"#research\">raw ultrasound signal</a> tell us more about liver lesions than the image?"
     },
     {
       "date": "Aug 2026",
@@ -366,19 +366,6 @@
           "Deep reinforcement learning"
         ],
         "teaser": "drone"
-      },
-      {
-        "title": "Asking whether an AI model for biology really works",
-        "paragraphs_html": [
-          "A remote research internship at a start-up building data infrastructure for AI-led drug discovery. I research how AI models in biology and medicine are evaluated, and what preclinical drug-discovery services offer."
-        ],
-        "ongoing": true,
-        "ongoing_label": "Ongoing",
-        "meta": [
-          "Mextropic AI (remote)",
-          "Oct – Dec 2026"
-        ],
-        "teaser": ""
       }
     ]
   },
