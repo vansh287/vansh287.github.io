@@ -310,13 +310,13 @@ html.theming *{
 
 @media (prefers-reduced-motion: no-preference){
 
-  /* The intro settles in on load. It is above the fold, so this always
-     completes; it is the one place a fade is safe. */
+  /* The intro settles in on load. It moves but never fades: everything on the
+     first screen is readable from the very first frame. */
   .introgrid > *{animation:intro-in .8s var(--ease) both}
   .introgrid > *:nth-child(2){animation-delay:.1s}
   @keyframes intro-in{
-    from{opacity:0;transform:translateY(14px)}
-    to{opacity:1;transform:none}
+    from{transform:translateY(16px)}
+    to{transform:none}
   }
 
   /* Everything below lifts as it scrolls into view, driven by the native
