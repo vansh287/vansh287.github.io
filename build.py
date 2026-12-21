@@ -35,7 +35,10 @@ def build_jsonld(c):
         graph.append({
             "@type": "ScholarlyArticle",
             "name": pub["title"],
-            "author": {"@type": "Person", "name": c["person"]["name"], "url": c["meta"]["url"]},
+            "author": [
+                {"@type": "Person", "name": n, **({"url": c["meta"]["url"]} if n == c["person"]["name"] else {})}
+                for n in schema.get("authors", [c["person"]["name"]])
+            ],
             "datePublished": schema.get("date_published", ""),
             "inLanguage": "en",
             "license": schema.get("license", ""),

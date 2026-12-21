@@ -10,7 +10,7 @@
     "description": "Vansh Pandit is a BS-MS student in applied mathematics at IISER Thiruvananthapuram working in computer vision: segmentation, representation learning and generalisation. Most of the work so far has been in medical imaging, but the questions are not specific to medicine.",
     "og_description": "Computer vision: segmentation, representation learning, and whether a model still works on data it has never seen. Mostly medical imaging so far; open to the rest.",
     "url": "https://vansh287.github.io/",
-    "og_image": "https://vansh287.github.io/og-image.png",
+    "og_image": "https://vansh287.github.io/og-image.png?v=2",
     "last_updated": "September 2026",
     "footer_link_label": "Also written as a paper: Learning to See, Carefully",
     "footer_link_href": "paper.html",
@@ -103,7 +103,7 @@
     "heading": "Publication",
     "venue": "MICCAI 2026 · HECKTOR Challenge",
     "title": "Geometry Meets Metabolism: Interpretable Segmentation, Staging, and Prognosis in Head and Neck PET/CT",
-    "authors_html": "<em>V. Pandit</em> et al. · team Vision-II · August 2026",
+    "authors_html": "<em>Vansh Pandit</em>*, Ovais Iqbal Shah*, Vinit Jakhetiya, Badri N. Subudhi <span class=\"eq\">* equal contribution</span>",
     "badge": "Ranked in the top 10 of the challenge",
     "paragraphs_html": [
       "The challenge pools head-and-neck PET/CT scans from several hospitals and asks three clinical questions at once: outline the primary tumour and the involved lymph nodes, assign the tumour and nodal stage, and predict recurrence-free survival. We built one pipeline for all three, and designed every component for <b>stability across centres</b> rather than for the leaderboard.",
@@ -127,6 +127,10 @@
       {
         "label": "Venue",
         "value_html": "MICCAI 2026 · HECKTOR Challenge"
+      },
+      {
+        "label": "Proceedings",
+        "value_html": "Springer LNCS 17271 (to appear)"
       },
       {
         "label": "Date",
@@ -166,6 +170,12 @@
         "Survival analysis",
         "Interpretable models",
         "Cross-centre generalisation"
+      ],
+      "authors": [
+        "Vansh Pandit",
+        "Ovais Iqbal Shah",
+        "Vinit Jakhetiya",
+        "Badri N. Subudhi"
       ]
     },
     "figures": [
@@ -224,7 +234,13 @@
           "QuantUS · TU Dresden",
           "Mar 2026 →"
         ],
-        "teaser": "quantus"
+        "teaser": "quantus",
+        "links": [
+          {
+            "label": "QuantUS on GitHub",
+            "href": "https://github.com/QuantUS-OpenSource/QuantUS"
+          }
+        ]
       },
       {
         "title": "One pipeline, three clinical questions",
@@ -239,7 +255,17 @@
           "MICCAI 2026 HECKTOR",
           "Jun – Aug 2026"
         ],
-        "teaser": "petct"
+        "teaser": "petct",
+        "links": [
+          {
+            "label": "Paper",
+            "href": "https://papers.miccai.org/miccai-2026-sat/paper/HECKTOR_016.pdf"
+          },
+          {
+            "label": "Code",
+            "href": "https://github.com/vansh287/HECKTOR2026-VisionII"
+          }
+        ]
       },
       {
         "title": "Segmenting things no dataset warned you about",

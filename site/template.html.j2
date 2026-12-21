@@ -35,7 +35,9 @@
 {{ jsonld }}
 </script>
 
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%231c1b17'/><text x='50' y='68' font-family='Georgia,serif' font-size='54' font-weight='700' fill='%23fbfaf7' text-anchor='middle'>V</text></svg>" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 <style>
 {{ css }}
@@ -267,6 +269,11 @@
           <p>{{ p }}</p>
 {%- endfor %}
         </div>
+{%- if it.links %}
+        <p class="itemlinks">
+{%- for l in it.links %}<a href="{{ l.href|e }}" target="_blank" rel="noopener">{{ l.label|e }} <i aria-hidden="true">&nearr;</i></a>{% endfor -%}
+        </p>
+{%- endif %}
       </div>
     </article>
 {%- endfor %}

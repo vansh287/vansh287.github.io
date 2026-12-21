@@ -428,8 +428,10 @@ const PAGES = {
       check('Ongoing', it, 'ongoing'),
       text('Ongoing label', it, 'ongoing_label', {hint:'defaults to “Ongoing”'}),
       lines('Side notes', it.meta, it, 'meta', {hint:'institution, dates — one per line'}),
-      text('Animation', it, 'teaser', {hint:'tomo, quantus, petct, road, fit or drone; blank for none'})
-    ], {title:'', paragraphs_html:[''], ongoing:false, ongoing_label:'', meta:['',''], teaser:''})
+      text('Animation', it, 'teaser', {hint:'tomo, quantus, petct, road, fit or drone; blank for none'}),
+      el('div', {class:'field'}, el('label', {}, 'Links')),
+      cards(it.links || (it.links = []), 'Link', (l) => [text('Label', l, 'label'), text('URL', l, 'href')], {label:'', href:''})
+    ], {title:'', paragraphs_html:[''], ongoing:false, ongoing_label:'', meta:['',''], teaser:'', links:[]})
   ),
 
   other: () => page('Other work', 'Side projects and anything that is not core research.',
@@ -439,8 +441,10 @@ const PAGES = {
       lines('Paragraphs', it.paragraphs_html, it, 'paragraphs_html', {multiline:true, hint:HTML_HINT}),
       check('Ongoing', it, 'ongoing'),
       lines('Side notes', it.meta, it, 'meta'),
-      text('Animation', it, 'teaser', {hint:'tomo, quantus, petct, road, fit or drone; blank for none'})
-    ], {title:'', paragraphs_html:[''], ongoing:false, ongoing_label:'', meta:[''], teaser:''})
+      text('Animation', it, 'teaser', {hint:'tomo, quantus, petct, road, fit or drone; blank for none'}),
+      el('div', {class:'field'}, el('label', {}, 'Links')),
+      cards(it.links || (it.links = []), 'Link', (l) => [text('Label', l, 'label'), text('URL', l, 'href')], {label:'', href:''})
+    ], {title:'', paragraphs_html:[''], ongoing:false, ongoing_label:'', meta:[''], teaser:'', links:[]})
   ),
 
   places: () => page("Where I've worked", 'The globe. Latitude and longitude place each marker and decide where the globe turns when that button is pressed. The x/y numbers only position the flat map that is shown when a browser cannot do WebGL.',

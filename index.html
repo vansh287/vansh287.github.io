@@ -22,14 +22,14 @@ if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)
 <meta property="og:title" content="Vansh Pandit · Computer vision" />
 <meta property="og:description" content="Computer vision: segmentation, representation learning, and whether a model still works on data it has never seen. Mostly medical imaging so far; open to the rest." />
 <meta property="og:url" content="https://vansh287.github.io/" />
-<meta property="og:image" content="https://vansh287.github.io/og-image.png" />
+<meta property="og:image" content="https://vansh287.github.io/og-image.png?v=2" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Vansh Pandit, computer vision" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Vansh Pandit · Computer vision" />
 <meta name="twitter:description" content="Computer vision: segmentation, representation learning, and whether a model still works on data it has never seen. Mostly medical imaging so far; open to the rest." />
-<meta name="twitter:image" content="https://vansh287.github.io/og-image.png" />
+<meta name="twitter:image" content="https://vansh287.github.io/og-image.png?v=2" />
 
 <link rel="preload" href="fonts/gambetta-700.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin />
@@ -41,11 +41,25 @@ if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)
     {
       "@type": "ScholarlyArticle",
       "name": "Geometry Meets Metabolism: Interpretable Segmentation, Staging, and Prognosis in Head and Neck PET/CT",
-      "author": {
-        "@type": "Person",
-        "name": "Vansh Pandit",
-        "url": "https://vansh287.github.io/"
-      },
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Vansh Pandit",
+          "url": "https://vansh287.github.io/"
+        },
+        {
+          "@type": "Person",
+          "name": "Ovais Iqbal Shah"
+        },
+        {
+          "@type": "Person",
+          "name": "Vinit Jakhetiya"
+        },
+        {
+          "@type": "Person",
+          "name": "Badri N. Subudhi"
+        }
+      ],
       "datePublished": "2026-08-09",
       "inLanguage": "en",
       "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -107,7 +121,9 @@ if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)
 }
 </script>
 
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%231c1b17'/><text x='50' y='68' font-family='Georgia,serif' font-size='54' font-weight='700' fill='%23fbfaf7' text-anchor='middle'>V</text></svg>" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 <style>
 /* ===========================================================
@@ -569,6 +585,7 @@ section.s::before,.news::before{
   line-height:1.2;letter-spacing:-.014em;margin-bottom:9px;text-wrap:balance;
 }
 .paper .authors{font-size:.92rem;color:var(--ink2);margin-bottom:20px}
+.paper .authors .eq{color:var(--faint);font-size:.86em;margin-left:6px;white-space:nowrap}
 .paper .authors em{font-style:normal;font-weight:600;color:var(--ink)}
 .badge{
   display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:none;
@@ -651,6 +668,11 @@ figure.plate figcaption b{color:var(--ink);font-weight:600}
   display:flex;flex-wrap:wrap;gap:3px 14px;margin-bottom:6px;
   font-size:.76rem;font-weight:500;color:var(--faint);
 }
+.itemlinks{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:.88rem;font-weight:600}
+.itemlinks a{color:var(--accent);border-bottom:1px solid transparent;transition:border-color .16s}
+.itemlinks a:hover{border-bottom-color:currentColor}
+.itemlinks i{font-style:normal;display:inline-block;transition:transform .25s var(--ease)}
+.itemlinks a:hover i{transform:translate(2px,-2px)}
 .item .meta .now{color:var(--accent);font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .item .meta .now::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
 @media (min-width:721px){
@@ -920,7 +942,7 @@ footer .visits b{color:var(--band-ink);font-weight:600;font-variant-numeric:tabu
   <article class="paper reveal">
     <p class="venue"><span>MICCAI 2026 · HECKTOR Challenge</span><span class="badge">Ranked in the top 10 of the challenge</span></p>
     <h3>Geometry Meets Metabolism: Interpretable Segmentation, Staging, and Prognosis in Head and Neck PET/CT</h3>
-    <p class="authors"><em>V. Pandit</em> et al. · team Vision-II · August 2026</p>
+    <p class="authors"><em>Vansh Pandit</em>*, Ovais Iqbal Shah*, Vinit Jakhetiya, Badri N. Subudhi <span class="eq">* equal contribution</span></p>
 
     <div class="paperbody">
     <div>
@@ -956,6 +978,8 @@ footer .visits b{color:var(--band-ink);font-weight:600;font-variant-numeric:tabu
       <dl>
         <dt>Venue</dt>
         <dd>MICCAI 2026 · HECKTOR Challenge</dd>
+        <dt>Proceedings</dt>
+        <dd>Springer LNCS 17271 (to appear)</dd>
         <dt>Date</dt>
         <dd>August 2026</dd>
         <dt>Team</dt>
@@ -1025,6 +1049,7 @@ footer .visits b{color:var(--band-ink);font-weight:600;font-variant-numeric:tabu
           <p>I develop the core B-mode radiomics pipeline of QuantUS, an open-source quantitative ultrasound platform. It computes first-order and GLCM texture features directly from <b>raw RF signals</b>, before the beamformed grey image most people picture as an ultrasound exists.</p>
           <p>The features are the easy half. The hard half is making a number mean the same thing on two different machines, so I implemented phantom-based normalisation for device-independent, reproducible results. The question now is whether the raw signal says something about <b>liver lesions</b> that the finished image does not, which depends as much on clean, well-annotated data from several centres as on the model.</p>
         </div>
+        <p class="itemlinks"><a href="https://github.com/QuantUS-OpenSource/QuantUS" target="_blank" rel="noopener">QuantUS on GitHub <i aria-hidden="true">&nearr;</i></a></p>
       </div>
     </article>
 
@@ -1037,6 +1062,7 @@ footer .visits b{color:var(--band-ink);font-weight:600;font-variant-numeric:tabu
           <p>A unified multimodal pipeline for head-and-neck cancer on FDG-PET/CT, answering three clinically linked questions at once: segmenting the primary tumour and the involved lymph nodes, predicting radiological TN stage, and estimating recurrence-free survival.</p>
           <p>Radiomics-inspired texture features and robust normalisation keep the numbers comparable between centres, and the whole thing is packaged with Docker so it reproduces. Written up as <a class="inline" href="#publication">Geometry Meets Metabolism</a>, which placed in the top 10 of the challenge.</p>
         </div>
+        <p class="itemlinks"><a href="https://papers.miccai.org/miccai-2026-sat/paper/HECKTOR_016.pdf" target="_blank" rel="noopener">Paper <i aria-hidden="true">&nearr;</i></a><a href="https://github.com/vansh287/HECKTOR2026-VisionII" target="_blank" rel="noopener">Code <i aria-hidden="true">&nearr;</i></a></p>
       </div>
     </article>
 

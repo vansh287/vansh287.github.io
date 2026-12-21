@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Page not found · Vansh Pandit</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<script>
+/* same theme choice as the main site; old /portfolio/ paths are forwarded by their own repo */
+try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}
+</script>
+<style>
+@font-face{font-family:Gambetta;src:url('/fonts/gambetta-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Switzer;src:url('/fonts/switzer-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Switzer;src:url('/fonts/switzer-600.woff2') format('woff2');font-weight:600;font-display:swap}
+:root{color-scheme:light;--paper:#fbfaf7;--ink:#1c1b17;--ink2:#56534a;--accent:#1d4f91;--on:#fff;--warn:#b5541c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#1a1b1f;--ink:#e9e6dd;--ink2:#b3afa5;--accent:#86aee3;--on:#14151a;--warn:#e39a5b}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#1a1b1f;--ink:#e9e6dd;--ink2:#b3afa5;--accent:#86aee3;--on:#14151a;--warn:#e39a5b}
+*{margin:0;box-sizing:border-box}
+body{min-height:100vh;display:grid;place-items:center;padding:32px 24px;background:var(--paper);color:var(--ink2);font:400 1.05rem/1.65 Switzer,Arial,sans-serif}
+main{max-width:460px}
+.box{position:relative;display:inline-block;border:2px dashed var(--warn);padding:14px 26px 18px;margin:26px 0 30px;font:700 clamp(3.6rem,16vw,5.4rem)/1 Gambetta,Georgia,serif;color:var(--ink)}
+.box span{position:absolute;left:-2px;bottom:100%;background:var(--warn);color:var(--paper);font:600 .8rem/1 Switzer,Arial,sans-serif;padding:6px 9px}
+h1{font:700 1.7rem/1.2 Gambetta,Georgia,serif;color:var(--ink);margin-bottom:10px}
+a{display:inline-block;margin-top:24px;background:var(--accent);color:var(--on);font-weight:600;padding:12px 22px;text-decoration:none}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <div class="box" aria-hidden="true"><span>unknown object</span>404</div>
+  <h1>I don't recognise this page.</h1>
+  <p>Nothing in the training data matches this address. It may have moved, or the link has a typo.</p>
+  <a href="/">Back to the homepage</a>
+</main>
+</body>
+</html>
