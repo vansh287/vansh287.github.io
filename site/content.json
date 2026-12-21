@@ -1,13 +1,13 @@
 {
   "_readme": "Everything on the site lives in this file. Edit it through the GUI (run 'Edit website.bat') or by hand, then run build.py. Type real characters (· – → &); they are escaped for you. Only fields ending in _html accept markup: <b>bold</b>, <i>italic</i>, <a class=\"inline\" href=\"...\">links</a>.",
   "meta": {
-    "title": "Vansh Pandit · Computer vision",
+    "title": "Vansh Pandit · Computer vision · IISER Thiruvananthapuram",
     "site_name": "Vansh Pandit",
     "site_alt_names": [
       "Vansh Pandit, personal website",
       "vansh287.github.io"
     ],
-    "description": "Vansh Pandit is a BS-MS student in applied mathematics at IISER Thiruvananthapuram working in computer vision: segmentation, representation learning and generalisation. Most of the work so far has been in medical imaging, but the questions are not specific to medicine.",
+    "description": "Vansh Pandit is a BS-MS student at IISER Thiruvananthapuram working on computer vision and medical imaging: segmentation, ultrasound and PET/CT.",
     "og_description": "Computer vision: segmentation, representation learning, and whether a model still works on data it has never seen. Mostly medical imaging so far; open to the rest.",
     "url": "https://vansh287.github.io/",
     "og_image": "https://vansh287.github.io/og-image.png?v=2",
@@ -176,7 +176,9 @@
         "Ovais Iqbal Shah",
         "Vinit Jakhetiya",
         "Badri N. Subudhi"
-      ]
+      ],
+      "proceedings": "Medical Image Computing and Computer Assisted Intervention – MICCAI 2026 Workshops and Challenges",
+      "publisher": "Springer Nature Switzerland"
     },
     "figures": [
       {
@@ -186,7 +188,7 @@
         "fallback": "figures/pipeline.png",
         "width": 2839,
         "height": 1520,
-        "srcset": "figures/pipeline-900.webp 900w, figures/pipeline-1400.webp 1400w, figures/pipeline-2000.webp 2000w",
+        "srcset": "figures/pipeline-640.webp 640w, figures/pipeline-900.webp 900w, figures/pipeline-1400.webp 1400w, figures/pipeline-2000.webp 2000w",
         "zoom": "figures/pipeline-full.webp",
         "zoom_label": "Open the pipeline diagram at full size"
       },
@@ -197,7 +199,7 @@
         "fallback": "figures/model_comparison.png",
         "width": 1181,
         "height": 382,
-        "srcset": "figures/models-800.webp 800w, figures/models-1181.webp 1181w",
+        "srcset": "figures/models-640.webp 640w, figures/models-800.webp 800w, figures/models-1181.webp 1181w",
         "zoom": "",
         "zoom_label": ""
       }

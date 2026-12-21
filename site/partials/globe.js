@@ -6,7 +6,7 @@
    it drifts west. The flat SVG map stays in the markup and is
    used whenever WebGL is missing, so nothing is lost.
    ============================================================ */
-import createGlobe from './js/cobe.js';
+let createGlobe = null;      /* COBE is imported when the section comes near */
 
 (function () {
   const canvas = document.getElementById('globe');
@@ -169,26 +169,44 @@ import createGlobe from './js/cobe.js';
   /* ---------- rebuild on theme change and on resize ---------- */
   let resizeTimer = null;
   addEventListener('resize', () => {
+    if (!globe) return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(build, 200);
   }, { passive: true });
 
-  new MutationObserver(build).observe(document.documentElement, {
+  const rebuild = () => { if (globe) build(); };
+  new MutationObserver(rebuild).observe(document.documentElement, {
     attributes: true, attributeFilter: ['data-theme'],
   });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', build);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rebuild);
 
-  /* only spend GPU time while it is actually on screen */
-  try {
-    build();
-    new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (globe) globe.toggle ? globe.toggle(en.isIntersecting) : null;
-        drifting = en.isIntersecting && !calm && active === -1;
-      });
-    }, { threshold: 0.05 }).observe(wrap);
-  } catch (err) {
-    /* no WebGL: the flat map is already in the markup, so just leave it */
-    wrap.classList.remove('live');
+  /* The library and WebGL start only when the section is about a screen
+     away, so the first screen never pays for them. After that the globe
+     only spends GPU time while it is actually on screen. */
+  let started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    import('./js/cobe.js').then((m) => {
+      createGlobe = m.default;
+      build();
+      new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (globe && globe.toggle) globe.toggle(en.isIntersecting);
+          drifting = en.isIntersecting && !calm && active === -1;
+        });
+      }, { threshold: 0.05 }).observe(wrap);
+    }).catch(() => {
+      /* no WebGL: the flat map is already in the markup, so just leave it */
+      wrap.classList.remove('live');
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver((entries) => {
+      if (entries.some((en) => en.isIntersecting)) { near.disconnect(); start(); }
+    }, { rootMargin: '900px 0px' });
+    near.observe(wrap);
+  } else {
+    start();
   }
 })();

@@ -35,7 +35,7 @@ sys.path.insert(0, str(ROOT))
 import build as builder  # noqa: E402
 
 PORTRAIT_RATIO = 880 / 1105
-PORTRAIT_SIZES = (880, 560, 340)
+PORTRAIT_SIZES = (880, 560, 460, 340)
 
 
 def json_bytes(obj, status_ok=True):

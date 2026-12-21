@@ -7,6 +7,7 @@ through untouched from site/partials/.
 """
 
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -26,50 +27,88 @@ def load_content():
 
 
 def build_jsonld(c):
-    """Person + ScholarlyArticle, kept in step with the visible content."""
+    """ProfilePage + WebSite + Person + ScholarlyArticle, linked by @id and
+    kept in step with the visible content. Checked with validator.schema.org."""
+    url = c["meta"]["url"]
+    me, site, page = url + "#me", url + "#website", url + "#page"
+    person = c["person"]
     pub = c["publication"]
     schema = pub.get("schema", {})
-    graph = []
+
+    graph = [
+        {
+            "@type": "ProfilePage",
+            "@id": page,
+            "url": url,
+            "name": c["meta"]["title"],
+            "inLanguage": "en",
+            "isPartOf": {"@id": site},
+            "mainEntity": {"@id": me},
+            "dateModified": date.today().isoformat(),
+        },
+        # Google reads the site name shown above search results from this,
+        # on the domain's home page (so the site must live at the root).
+        {
+            "@type": "WebSite",
+            "@id": site,
+            "name": c["meta"].get("site_name", person["name"]),
+            "alternateName": c["meta"].get("site_alt_names", []),
+            "url": url,
+            "publisher": {"@id": me},
+        },
+        {
+            "@type": "Person",
+            "@id": me,
+            "name": person["name"],
+            "url": url,
+            "image": url.rstrip("/") + "/img/vansh.jpg",
+            "email": "mailto:" + person["email"],
+            "jobTitle": person["job_title"],
+            "description": person["schema_description"],
+            "affiliation": {"@type": "CollegeOrUniversity", "name": person["affiliation"]},
+            "knowsAbout": person["knows_about"],
+            "sameAs": [u for u in (person["github"], person["linkedin"], person.get("scholar")) if u],
+        },
+    ]
 
     if pub.get("title"):
-        graph.append({
+        article = {
             "@type": "ScholarlyArticle",
+            "@id": url + "#paper",
+            "headline": pub["title"],
             "name": pub["title"],
             "author": [
-                {"@type": "Person", "name": n, **({"url": c["meta"]["url"]} if n == c["person"]["name"] else {})}
-                for n in schema.get("authors", [c["person"]["name"]])
+                {"@id": me, "@type": "Person", "name": n} if n == person["name"] else {"@type": "Person", "name": n}
+                for n in schema.get("authors", [person["name"]])
             ],
             "datePublished": schema.get("date_published", ""),
             "inLanguage": "en",
             "license": schema.get("license", ""),
-            "isPartOf": {"@type": "PublicationEvent", "name": schema.get("event", "")},
             "keywords": schema.get("keywords", []),
-            "codeRepository": schema.get("code_repository", ""),
             "url": next((l["href"] for l in pub.get("links", [])), ""),
-        })
-
-    person = c["person"]
-    # WebSite node: Google reads the site name shown above search results from
-    # this, on the domain's home page (so the site must live at the root).
-    graph.append({
-        "@type": "WebSite",
-        "name": c["meta"].get("site_name", person["name"]),
-        "alternateName": c["meta"].get("site_alt_names", []),
-        "url": c["meta"]["url"],
-    })
-    graph.append({
-        "@type": "Person",
-        "name": person["name"],
-        "url": c["meta"]["url"],
-        "image": c["meta"]["url"].rstrip("/") + "/img/vansh.jpg",
-        "jobTitle": person["job_title"],
-        "description": person["schema_description"],
-        "affiliation": {"@type": "CollegeOrUniversity", "name": person["affiliation"]},
-        "knowsAbout": person["knows_about"],
-        "sameAs": [u for u in (person["github"], person["linkedin"], person.get("scholar")) if u],
-    })
+        }
+        if schema.get("event"):
+            article["publication"] = {"@type": "PublicationEvent", "name": schema["event"]}
+        if schema.get("proceedings"):
+            book = {"@type": "Book", "name": schema["proceedings"]}
+            if schema.get("publisher"):
+                book["publisher"] = {"@type": "Organization", "name": schema["publisher"]}
+            article["isPartOf"] = book
+        graph.append(article)
 
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
+
+
+def stamp_sitemap(url):
+    """Give the home page in sitemap.xml today's date, so it never goes stale."""
+    sm = ROOT / "sitemap.xml"
+    if not sm.exists():
+        return
+    text = sm.read_text(encoding="utf-8")
+    new = re.sub(r"(<loc>" + re.escape(url) + r"</loc>\s*<lastmod>)[^<]*(</lastmod>)",
+                 lambda m: m.group(1) + date.today().isoformat() + m.group(2), text)
+    if new != text:
+        sm.write_text(new, encoding="utf-8")
 
 
 def render(content=None):
@@ -106,6 +145,7 @@ def render(content=None):
 def main():
     html = render()
     OUTPUT.write_text(html, encoding="utf-8")
+    stamp_sitemap(load_content()["meta"]["url"])
     kb = len(html.encode("utf-8")) / 1024
     print(f"built {OUTPUT.name}  {kb:.0f} KB  ({html.count(chr(10)) + 1} lines)")
 

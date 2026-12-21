@@ -85,42 +85,54 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   var menuLinks = group('#menu a[href^="#"]'),
       navLinks = group('#topnav a[href^="#"]');
 
-  function current(list){
-    var line = scrollY + innerHeight * 0.32, cur = null;
-    list.forEach(function(x){ if(x.t.getBoundingClientRect().top + scrollY <= line) cur = x; });
-    /* the last section is short: count it as reached once the page bottoms out */
-    if(innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && list.length) cur = list[list.length - 1];
-    return cur;
+  /* Positions are measured once, and again only when the page's size changes
+     (fonts, images, the summary opening), so a scroll frame only reads scrollY
+     and then writes. Nothing forces an extra layout while scrolling. */
+  var docH = 0, h1Bottom = 0, dirty = true;
+  function measure(){
+    var y = scrollY;
+    menuLinks.forEach(function(x){ x.top = x.t.getBoundingClientRect().top + y; });
+    navLinks.forEach(function(x){ x.left = x.a.offsetLeft; x.width = x.a.offsetWidth; });
+    docH = document.documentElement.scrollHeight;
+    h1Bottom = h1 ? h1.getBoundingClientRect().bottom + y : 0;
+    dirty = false;
   }
-  function moveInk(a){
-    if(!ink) return;
-    if(!a){ nav.classList.remove('on'); return; }
-    nav.style.setProperty('--x', a.offsetLeft + 13 + 'px');
-    nav.style.setProperty('--w', a.offsetWidth - 26 + 'px');
-    nav.classList.add('on');
+  function mark(list, on){
+    list.forEach(function(x){
+      x.a.classList.toggle('here', x === on);
+      if(x === on) x.a.setAttribute('aria-current', 'true'); else x.a.removeAttribute('aria-current');
+    });
   }
 
   var ticking = false;
   function update(){
     ticking = false;
-    var max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
-    top.classList.toggle('scrolled', scrollY > 8);
-    if(h1) top.classList.toggle('past', h1.getBoundingClientRect().bottom < 40);
-
-    var m = current(menuLinks);
-    menuLinks.forEach(function(x){ x.a.classList.toggle('here', x === m); });
+    if(dirty) measure();
+    var y = scrollY, vh = innerHeight, max = docH - vh, line = y + vh * 0.32, m = null, n = null;
+    menuLinks.forEach(function(x){ if(x.top <= line) m = x; });
+    /* the last section is short: count it as reached once the page bottoms out */
+    if(vh + y >= docH - 4 && menuLinks.length) m = menuLinks[menuLinks.length - 1];
     /* the bar lists fewer sections than the menu: mark one only when you are really in it */
-    var n = null;
     navLinks.forEach(function(x){ if(m && x.t === m.t) n = x; });
-    navLinks.forEach(function(x){ x.a.classList.toggle('here', x === n); });
-    moveInk(n ? n.a : null);
+
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+    top.classList.toggle('scrolled', y > 8);
+    if(h1) top.classList.toggle('past', h1Bottom - y < 40);
+    mark(menuLinks, m);
+    mark(navLinks, n);
+    if(ink){
+      if(n){ nav.style.setProperty('--x', n.left + 13 + 'px'); nav.style.setProperty('--w', n.width - 26 + 'px'); nav.classList.add('on'); }
+      else nav.classList.remove('on');
+    }
   }
   function ask(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
+  function remeasure(){ dirty = true; ask(); }
   addEventListener('scroll', ask, {passive:true});
-  addEventListener('resize', ask);
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(ask);
-  update();
+  addEventListener('resize', remeasure);
+  addEventListener('load', remeasure);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+  if('ResizeObserver' in window) new ResizeObserver(remeasure).observe(document.body);
+  ask();
 })();
 
 /* ---------- portrait: the detector pass, once on load and again on hover ---------- */

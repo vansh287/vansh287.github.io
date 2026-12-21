@@ -30,6 +30,8 @@
 
 <link rel="preload" href="fonts/gambetta-700.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/gambetta-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/switzer-500.woff2" as="font" type="font/woff2" crossorigin />
 
 <script type="application/ld+json">
 {{ jsonld }}
@@ -80,10 +82,10 @@
   <a href="{{ m.href|e }}">{{ m.label|e }}</a>
 {%- endfor %}
   <div class="sep"></div>
-  <a class="out" href="{{ person.github|e }}" rel="me noopener">GitHub <i>&nearr;</i></a>
-  <a class="out" href="{{ person.linkedin|e }}" rel="me noopener">LinkedIn <i>&nearr;</i></a>
+  <a class="out" href="{{ person.github|e }}" rel="me noopener">GitHub <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></a>
+  <a class="out" href="{{ person.linkedin|e }}" rel="me noopener">LinkedIn <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></a>
 {%- if person.scholar %}
-  <a class="out" href="{{ person.scholar|e }}" rel="me noopener">Google Scholar <i>&nearr;</i></a>
+  <a class="out" href="{{ person.scholar|e }}" rel="me noopener">Google Scholar <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></a>
 {%- endif %}
 </nav>
 
@@ -126,9 +128,9 @@
       <div class="frame">
         <picture>
           <source type="image/webp" sizes="(max-width:820px) 230px, (max-width:1180px) 32vw, 380px"
-                  srcset="img/vansh-340.webp 340w, img/vansh-560.webp 560w, img/vansh-880.webp 880w" />
+                  srcset="img/vansh-340.webp 340w, img/vansh-460.webp 460w, img/vansh-560.webp 560w, img/vansh-880.webp 880w" />
           <img src="img/vansh-560.jpg"
-               srcset="img/vansh-340.jpg 340w, img/vansh-560.jpg 560w, img/vansh-880.jpg 880w"
+               srcset="img/vansh-340.jpg 340w, img/vansh-460.jpg 460w, img/vansh-560.jpg 560w, img/vansh-880.jpg 880w"
                sizes="(max-width:820px) 230px, (max-width:1180px) 32vw, 380px"
                width="880" height="1105" alt="{{ person.photo_alt|e }}"
                fetchpriority="high" decoding="async" />
@@ -271,7 +273,7 @@
         </div>
 {%- if it.links %}
         <p class="itemlinks">
-{%- for l in it.links %}<a href="{{ l.href|e }}" target="_blank" rel="noopener">{{ l.label|e }} <i aria-hidden="true">&nearr;</i></a>{% endfor -%}
+{%- for l in it.links %}<a href="{{ l.href|e }}" target="_blank" rel="noopener">{{ l.label|e }} <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></a>{% endfor -%}
         </p>
 {%- endif %}
       </div>
@@ -382,7 +384,7 @@
   <ul class="beyond reveal">
 {%- for b in beyond["items"] %}
     <li>
-      <b>{{ b.title|e }}</b>
+      <h3>{{ b.title|e }}</h3>
       <p>{{ b.text_html }}</p>
 {%- if b.when %}
       <div class="when">{{ b.when|e }}</div>
@@ -417,7 +419,7 @@
   <div class="wrap inner">
     <span>&copy; <span id="yr">2026</span> {{ person.name|e }}</span>
 {%- if meta.footer_link_href %}
-    <span><a class="altlink" href="{{ meta.footer_link_href|e }}">{{ meta.footer_link_label|e }} &rarr;</a></span>
+    <span><a class="altlink" href="{{ meta.footer_link_href|e }}">{{ meta.footer_link_label|e }} <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></a></span>
 {%- endif %}
 {%- if meta.visits %}
     <span class="visits" id="visits" data-key="{{ meta.visits.key|e }}" data-base="{{ meta.visits.base|e }}" title="Counted live since December 2026, starting from {{ meta.visits.base|e }}" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3C4.4 3 1.6 5.3.5 8c1.1 2.7 3.9 5 7.5 5s6.4-2.3 7.5-5C14.4 5.3 11.6 3 8 3Zm0 8.2A3.2 3.2 0 1 1 8 4.8a3.2 3.2 0 0 1 0 6.4Zm0-1.6a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2Z"/></svg><b></b> profile views</span>

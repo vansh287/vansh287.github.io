@@ -559,25 +559,17 @@ footer.colophon .fin{font-size:1.5rem;margin-top:22px;color:var(--red)}
     <div class="shead"><span class="snum">§&thinsp;2</span><h2>What I'm building now<svg class="scribble" viewBox="0 0 220 12" preserveAspectRatio="none"><path d="M3 7 C 50 12, 100 3, 150 8 S 205 6, 217 7" pathLength="1"/></svg></h2></div>
     <div class="prose">
 
-      <h3 class="sub"><span class="no">2.1</span>Teaching one pipeline three clinical questions</h3>
+      <h3 class="sub"><span class="no">2.1</span>Many partial views, one volume</h3>
       <div class="meta">
-        <span class="chip">IIT Jammu · research intern</span>
-        <span class="chip">Jun → Aug 2026</span>
-        <span class="chip">MICCAI 2026 · HECKTOR</span>
-        <span class="chip">top 10</span>
+        <span class="chip live">in progress</span>
+        <span class="chip">CREATIS · Lyon, France (remote)</span>
+        <span class="chip">Dec 2026 → present</span>
+        <span class="chip">master's thesis, phase 1</span>
       </div>
-      <p class="body">For the <b>MICCAI 2026 HECKTOR challenge</b> I built a single, clean multimodal
-      pipeline that reads <b>FDG-PET/CT</b> scans of head-and-neck cancer and answers three clinically
-      linked questions: <i>where is the disease</i> (automatic segmentation of primary tumours and lymph
-      nodes), <i>how advanced is it</i> (radiological TN staging), and <i>what happens next</i>
-      (recurrence-free survival prognosis). It became <a href="#refs">my first paper</a>, and placed in
-      the top&nbsp;15 of the challenge.</p>
-      <ul class="dets">
-        <li><b>One pipeline, three heads.</b> Segmentation, staging and prognosis share one backbone instead of living in three scripts.</li>
-        <li><b>Radiomics-inspired texture features</b> with robust normalization, so results survive the jump between hospitals and scanners.</li>
-        <li><b>Docker-packaged and modular</b>, because "works on my machine" is not a clinical standard.</li>
-        <li><b>Chosen on the worst hospital, not the average one.</b> Every staging and survival component was selected by its accuracy on a centre held out during development.</li>
-      </ul>
+      <p class="body">Phase 1 of my master's thesis. An ultrasound probe only sees a narrow piece of
+      tissue at a time. Move it around and you get many partial views, in 2D and 3D, that overlap in
+      some places and miss others. The goal is to bring them together into <b>one 3D volume</b>. It has
+      only just started, so the details will come once there is something worth showing.</p>
 
       <h3 class="sub"><span class="no">2.2</span>Reading ultrasound before it becomes a picture</h3>
       <div class="meta">
@@ -666,7 +658,27 @@ footer.colophon .fin{font-size:1.5rem;margin-top:22px;color:var(--red)}
     <div class="shead"><span class="snum">§&thinsp;3</span><h2>Earlier work<svg class="scribble" viewBox="0 0 220 12" preserveAspectRatio="none"><path d="M3 8 C 45 3, 95 12, 140 5 S 205 8, 217 6" pathLength="1"/></svg></h2></div>
     <div class="prose">
 
-      <h3 class="sub"><span class="no">3.1</span>Segmenting things no dataset warned you about</h3>
+      <h3 class="sub"><span class="no">3.1</span>Teaching one pipeline three clinical questions</h3>
+      <div class="meta">
+        <span class="chip">IIT Jammu · research intern</span>
+        <span class="chip">Jun → Aug 2026</span>
+        <span class="chip">MICCAI 2026 · HECKTOR</span>
+        <span class="chip">top 10</span>
+      </div>
+      <p class="body">For the <b>MICCAI 2026 HECKTOR challenge</b> I built a single, clean multimodal
+      pipeline that reads <b>FDG-PET/CT</b> scans of head-and-neck cancer and answers three clinically
+      linked questions: <i>where is the disease</i> (automatic segmentation of primary tumours and lymph
+      nodes), <i>how advanced is it</i> (radiological TN staging), and <i>what happens next</i>
+      (recurrence-free survival prognosis). It became <a href="#refs">my first paper</a>, and placed in
+      the top&nbsp;10 of the challenge.</p>
+      <ul class="dets">
+        <li><b>One pipeline, three heads.</b> Segmentation, staging and prognosis share one backbone instead of living in three scripts.</li>
+        <li><b>Radiomics-inspired texture features</b> with robust normalization, so results survive the jump between hospitals and scanners.</li>
+        <li><b>Docker-packaged and modular</b>, because "works on my machine" is not a clinical standard.</li>
+        <li><b>Chosen on the worst hospital, not the average one.</b> Every staging and survival component was selected by its accuracy on a centre held out during development.</li>
+      </ul>
+
+      <h3 class="sub"><span class="no">3.2</span>Segmenting things no dataset warned you about</h3>
       <div class="meta">
         <span class="chip">IISER TVM</span>
         <span class="chip">Aug 2025 → Dec 2025</span>
@@ -678,7 +690,7 @@ footer.colophon .fin{font-size:1.5rem;margin-top:22px;color:var(--red)}
       yet <i>classify</i>. Proof-of-concept on <b>Cityscapes</b>; benchmarked on IDD, IDD-Anomaly and
       Carla-Anomaly.</p>
 
-      <h3 class="sub"><span class="no">3.2</span>Rebuilding machine learning before trusting it</h3>
+      <h3 class="sub"><span class="no">3.3</span>Rebuilding machine learning before trusting it</h3>
       <div class="meta">
         <span class="chip">IIT Madras</span>
         <span class="chip">May 2025 → Jul 2025</span>
@@ -688,7 +700,7 @@ footer.colophon .fin{font-size:1.5rem;margin-top:22px;color:var(--red)}
       comparing them honestly against their scikit-learn counterparts on real datasets. Regression,
       classification, the full report. It permanently changed how I read other people's models.</p>
 
-      <h3 class="sub"><span class="no">3.3</span>Teaching a drone to stay out of sight</h3>
+      <h3 class="sub"><span class="no">3.4</span>Teaching a drone to stay out of sight</h3>
       <div class="meta">
         <span class="chip">side project</span>
         <span class="chip">deep reinforcement learning</span>
