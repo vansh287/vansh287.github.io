@@ -165,6 +165,7 @@ let createGlobe = null;      /* COBE is imported when the section comes near */
   }
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('lostpointercapture', endDrag);
 
   /* ---------- rebuild on theme change and on resize ---------- */
   let resizeTimer = null;

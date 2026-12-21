@@ -16,13 +16,28 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   }
   label();
 
-  btn.addEventListener('click', function(){
-    var next = current() === 'dark' ? 'light' : 'dark';
-    /* damp the cross-fade so the swap reads as one movement, not a flash */
-    root.classList.add('theming');
+  function apply(next){
     root.setAttribute('data-theme', next);
     try{ localStorage.setItem('theme', next); }catch(e){}
     label();
+  }
+  btn.addEventListener('click', function(){
+    var next = current() === 'dark' ? 'light' : 'dark';
+    /* The new theme opens out of the switch like a lens aperture. Without
+       view transitions, or with reduced motion, it is a short cross-fade. */
+    if(document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2,
+          end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      var vt = document.startViewTransition(function(){ apply(next); });
+      vt.ready.then(function(){
+        root.animate({clipPath:['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)']},
+                     {duration:640, easing:'cubic-bezier(.16,1,.3,1)', pseudoElement:'::view-transition-new(root)'});
+      }).catch(function(){});
+      return;
+    }
+    /* damp the cross-fade so the swap reads as one movement, not a flash */
+    root.classList.add('theming');
+    apply(next);
     setTimeout(function(){ root.classList.remove('theming'); }, 420);
   });
 
@@ -247,4 +262,35 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     });
     io.observe(el);
   }
+})();
+
+/* ---------- contact: copy the address (a mail link does nothing without a mail app) ---------- */
+(function(){
+  var b = document.getElementById('copymail');
+  if(!b) return;
+  var word = b.querySelector('span'), status = document.getElementById('mailstatus'), timer = 0;
+  b.hidden = false;
+  function show(ok){
+    b.classList.toggle('done', ok);
+    word.textContent = ok ? 'Copied' : 'Copy failed';
+    if(status) status.textContent = ok ? 'Email address copied.' : 'Could not copy. The address is ' + b.getAttribute('data-copy') + '.';
+    clearTimeout(timer);
+    timer = setTimeout(function(){ b.classList.remove('done'); word.textContent = 'Copy'; if(status) status.textContent = ''; }, 2200);
+  }
+  function fallback(text){
+    var t = document.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', '');
+    t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(t);
+    show(ok);
+  }
+  b.addEventListener('click', function(){
+    var text = b.getAttribute('data-copy');
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ show(true); }, function(){ fallback(text); });
+    } else fallback(text);
+  });
 })();

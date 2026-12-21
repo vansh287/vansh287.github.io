@@ -6,6 +6,8 @@ Everything editable lives in site/content.json; the CSS and JS are copied
 through untouched from site/partials/.
 """
 
+import base64
+import io
 import json
 import re
 import sys
@@ -111,6 +113,19 @@ def stamp_sitemap(url):
         sm.write_text(new, encoding="utf-8")
 
 
+def portrait_lqip():
+    """A 12 x 15 px copy of the portrait as a data URI. The browser scales it up
+    into a soft blur that fills the frame until the real photo has loaded."""
+    try:
+        from PIL import Image
+        im = Image.open(ROOT / "img" / "vansh-340.jpg").convert("RGB").resize((12, 15), Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=60)
+        return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+    except Exception:
+        return ""          # no Pillow: the frame simply stays dark until the photo loads
+
+
 def render(content=None):
     c = content if content is not None else load_content()
 
@@ -136,6 +151,7 @@ def render(content=None):
         teasers_js=(PARTIALS / "teasers.js").read_text(encoding="utf-8"),
         head_js=(PARTIALS / "head.js").read_text(encoding="utf-8"),
         jsonld=build_jsonld(c),
+        lqip=portrait_lqip(),
         num=lambda href: by_href.get(href, ""),
         **c,
     )
