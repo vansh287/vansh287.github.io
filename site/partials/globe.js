@@ -60,8 +60,8 @@ let createGlobe = null;      /* COBE is imported when the section comes near */
     const dark = C.paper[0] < 128;
     return {
       dark: dark ? 1 : 0,
-      base: dark ? [0.34, 0.37, 0.43] : [0.9, 0.89, 0.86],
-      glow: dark ? [0.1, 0.115, 0.145] : [0.98, 0.98, 0.96],
+      base: dark ? [0.33, 0.38, 0.44] : [0.87, 0.905, 0.93],
+      glow: C.paper.map((v) => v / 255 * (dark ? 1.35 : 1)),
     };
   }
   const ink = (k, a) => 'rgba(' + C[k].join(',') + ',' + a + ')';
@@ -178,7 +178,18 @@ let createGlobe = null;      /* COBE is imported when the section comes near */
   }
 
   /* ---------- picking a place ---------- */
+  const lead = wrap.querySelector('.placeslead'), hint = lead ? lead.textContent : '', small = matchMedia('(max-width:899px)');
+  function tell(i) {                       /* on a phone the line above the names says what happened there */
+    if (!lead) return;
+    lead.textContent = i === -1 || !small.matches ? hint : '';
+    if (i === -1 || !small.matches) return;
+    const b = document.createElement('b');
+    b.textContent = places[i].name + '. ';
+    lead.append(b, buttons[i].querySelector('.what').textContent);
+  }
+  if (lead) lead.setAttribute('aria-live', 'polite');
   function go(i) {
+    if (i !== active) tell(i);
     active = i;
     buttons.forEach((b, n) => b.setAttribute('aria-pressed', n === i ? 'true' : 'false'));
     if (i === -1) { touched = performance.now() / 1000 - 5; return; }
@@ -256,7 +267,7 @@ let createGlobe = null;      /* COBE is imported when the section comes near */
       }, { threshold: 0.02 }).observe(wrap);
     }).catch(() => {
       /* no WebGL: the flat map is already in the markup, so just leave it */
-      wrap.classList.remove('live');
+      wrap.classList.remove('live', 'chips');
     });
   }
   if ('IntersectionObserver' in window) {

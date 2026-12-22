@@ -91,6 +91,12 @@
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   })();
 
+  /* ---------- results: on a phone the three tasks slide sideways, and the keyboard can reach them ---------- */
+  var row = document.querySelector('#fig-results .panels');
+  if(row && 'ResizeObserver' in window) new ResizeObserver(function(){
+    if(row.scrollWidth > row.clientWidth + 2) row.tabIndex = 0; else row.removeAttribute('tabindex');
+  }).observe(row);
+
   /* ---------- results: rank by the average, or by the weakest hospital ---------- */
   var rank = document.querySelector('#fig-results .rank');
   if(rank){

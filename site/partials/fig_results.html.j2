@@ -6,7 +6,7 @@
           <ul class="key"><li><i class="dot avg"></i>{{ R.avg|e }}</li><li><i class="dot worst"></i>{{ R.worst|e }}</li></ul>
           <div class="rank" role="group" aria-label="{{ R.rank|e }}" hidden><span aria-hidden="true">{{ R.rank|e }}</span><button type="button" data-by="worst" aria-pressed="true">{{ R.worst|lower|e }}</button><button type="button" data-by="avg" aria-pressed="false">{{ R.avg|lower|e }}</button></div>
         </div>
-        <div class="panels">
+        <div class="panels" role="region" aria-label="Results for the three tasks">
 {%- for p in R.panels %}{% set two = p.rows[0].worst is defined %}
           <table class="dots{% if not two %} one{% endif %}">
             <caption>{{ p.title|e }} <span>{{ p.measure|e }}</span></caption>

@@ -104,13 +104,14 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   /* Positions are measured once, and again only when the page's size changes
      (fonts, images, the summary opening), so a scroll frame only reads scrollY
      and then writes. Nothing forces an extra layout while scrolling. */
-  var docH = 0, h1Bottom = 0, dirty = true;
+  var docH = 0, h1Bottom = 0, dirty = true, room = document.querySelector('section.room'), roomA = 0, roomB = 0;
   function measure(){
     var y = scrollY;
     menuLinks.forEach(function(x){ x.top = x.t.getBoundingClientRect().top + y; });
     navLinks.forEach(function(x){ x.left = x.a.offsetLeft; x.width = x.a.offsetWidth; });
     docH = document.documentElement.scrollHeight;
     h1Bottom = h1 ? h1.getBoundingClientRect().bottom + y : 0;
+    if(room){ var q = room.getBoundingClientRect(); roomA = q.top + y - top.offsetHeight / 2; roomB = q.bottom + y - top.offsetHeight / 2; }
     dirty = false;
   }
   function mark(list, on){
@@ -134,6 +135,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
     top.classList.toggle('scrolled', y > 8);
     if(h1) top.classList.toggle('past', h1Bottom - y < 40);
+    if(room) top.classList.toggle('room', y >= roomA && y < roomB);
     mark(menuLinks, m);
     mark(navLinks, n);
     if(ink){
@@ -159,7 +161,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   var fig = document.getElementById('portrait');
   if(!fig) return;
   var frame = fig.querySelector('.frame'), img = frame.querySelector('img'), cv = fig.querySelector('.edges'),
-      line = fig.querySelector('.scanline'), ring = fig.querySelector('.lens'),
+      seam = fig.querySelector('.seam'),
       btn = document.getElementById('seebtn'), cap = document.getElementById('seecap'),
       calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
       machine = false, busy = true;
@@ -213,80 +215,51 @@ document.getElementById('yr').textContent = new Date().getFullYear();
         if((y & 7) === 0 && performance.now() - t0 > 5){ setTimeout(slice, 0); return; }
       }
       cv.width = W; cv.height = H;
-      cv.getContext('2d').putImageData(d, 0, 0);
+      cv.getContext('2d', {willReadFrequently:true}).putImageData(d, 0, 0);     /* kept in main memory, so a busy graphics card can't lose it */
       done();
     })();
   }
 
-  function mask(v){ cv.style.webkitMask = cv.style.mask = v; cv.style.visibility = 'visible'; }
-  function ease(p){ return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
-  function play(ms, step, end){
-    if(calm || !ms){ step(1); end(); return; }
+  /* A seam splits the picture: photo on its left, machine view on its right.
+     It rests beside the face, follows a mouse, and can be dragged by a finger. */
+  var REST = 65, at = 100, goal = 100, home = REST, raf = 0, last = 0;
+  function put(v){
+    at = v;
+    cv.style.clipPath = 'inset(0 0 0 ' + v.toFixed(2) + '%)';
+    seam.style.transform = 'translateX(' + v.toFixed(2) + 'cqw)';
+    seam.style.opacity = v < 99.5 && v > .5 ? 1 : 0;
+  }
+  function follow(now){
+    raf = 0;
+    var dt = Math.min(50, now - last); last = now;
+    put(calm ? goal : at + (goal - at) * (1 - Math.exp(-dt / 62)));
+    if(Math.abs(goal - at) > .06) raf = requestAnimationFrame(follow); else put(goal);
+  }
+  function to(v){ goal = Math.max(0, Math.min(100, v)); if(!raf){ last = performance.now(); raf = requestAnimationFrame(follow); } }
+  function glide(from, dest, ms, end){
+    if(calm){ put(dest); goal = dest; end(); return; }
     var t0 = 0;
     requestAnimationFrame(function f(now){
       if(!t0) t0 = now;
-      var p = Math.min(1, (now - t0) / ms);
-      step(p);
-      if(p < 1) requestAnimationFrame(f); else end();
+      var p = Math.min(1, (now - t0) / ms), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      put(from + (dest - from) * e);
+      if(p < 1) requestAnimationFrame(f); else { goal = dest; end(); }
     });
   }
-
-  /* on load: a band of machine vision passes down the photo, then the detector locks on */
-  function scan(){
-    var locked = false;
-    function lock(){ if(!locked){ locked = true; fig.classList.remove('wait'); fig.classList.add('run'); } }
-    play(1500, function(p){
-      var h = frame.clientHeight, band = h * .36, y = -band + (h + band) * (.5 * p + .5 * ease(p));
-      mask('linear-gradient(to bottom,transparent,#000 70%) 0 ' + y + 'px / 100% ' + band + 'px no-repeat');
-      line.style.transform = 'translateY(' + (y + band) + 'px)';
-      line.style.opacity = p < 1 && y + band < h ? 1 : 0;
-      if(p > .62) lock();
-    }, function(){ lock(); busy = false; rest(); });
-  }
-
-  /* the lens follows a mouse; the button turns the whole photo, for touch and keyboard */
-  var L = {x:0, y:0, r:0, tx:0, ty:0, tr:0}, raf = 0;
-  function rest(){ if(machine) mask('none'); else { cv.style.visibility = 'hidden'; } }
-  function lens(){
-    raf = 0;
-    var k = calm ? 1 : .24;
-    L.x += (L.tx - L.x) * k; L.y += (L.ty - L.y) * k; L.r += (L.tr - L.r) * (calm ? 1 : .16);
-    var on = L.r > .8;
-    ring.style.opacity = on ? 1 : 0;
-    ring.style.width = ring.style.height = 2 * L.r + 'px';
-    ring.style.transform = 'translate(' + (L.x - L.r) + 'px,' + (L.y - L.r) + 'px)';
-    if(on) mask('radial-gradient(circle ' + L.r + 'px at ' + L.x + 'px ' + L.y + 'px,' +
-                (machine ? 'transparent calc(100% - 1px),#000' : '#000 calc(100% - 1px),transparent') + ')');
-    else rest();
-    if(Math.abs(L.tr - L.r) + Math.abs(L.tx - L.x) + Math.abs(L.ty - L.y) > .4) raf = requestAnimationFrame(lens);
-    else if(!L.tr) L.r = 0;
-  }
-  function aim(e, enter){
-    if(busy || e.pointerType === 'touch') return;
-    var b = frame.getBoundingClientRect();
-    L.tx = e.clientX - b.left; L.ty = e.clientY - b.top;
-    if(enter || !L.tr){ if(L.r < 1){ L.x = L.tx; L.y = L.ty; } L.tr = Math.min(104, b.width * .23); say(true); }
-    if(!raf) raf = requestAnimationFrame(lens);
-  }
-  function say(active){ cap.textContent = cap.getAttribute(active || machine ? 'data-machine' : 'data-photo'); }
+  function say(){ cap.textContent = cap.getAttribute(machine ? 'data-machine' : 'data-photo'); }
+  function x(e){ var b = frame.getBoundingClientRect(); return (e.clientX - b.left) / b.width * 100; }
 
   function flip(){
     if(busy) return;
-    busy = true;
-    var to = !machine;
-    L.tr = L.r = 0; ring.style.opacity = 0;
-    btn.setAttribute('aria-pressed', to);
-    btn.lastChild.textContent = btn.getAttribute(to ? 'data-on' : 'data-off');
-    play(760, function(p){
-      var h = to ? ease(p) : 1 - ease(p);
-      mask('linear-gradient(#000,#000) 0 0 / 100% ' + h * 100 + '% no-repeat');
-      line.style.transform = 'translateY(' + h * frame.clientHeight + 'px)';
-      line.style.opacity = p < 1 ? 1 : 0;
-    }, function(){ machine = to; busy = false; rest(); say(false); });
+    busy = true; machine = !machine; home = machine ? 0 : REST;
+    btn.setAttribute('aria-pressed', machine);
+    btn.lastChild.textContent = btn.getAttribute(machine ? 'data-on' : 'data-off');
+    glide(at, home, 760, function(){ busy = false; say(); });
   }
 
   if(!calm) fig.classList.add('wait');
   var idle = window.requestIdleCallback || function(f){ setTimeout(f, 200); };
+  function lock(){ fig.classList.remove('wait'); fig.classList.add('run'); }
   function begin(){
     idle(function(){
       try{
@@ -294,12 +267,17 @@ document.getElementById('yr').textContent = new Date().getFullYear();
           fig.classList.add('see');
           btn.hidden = false;
           btn.addEventListener('click', flip);
-          frame.addEventListener('pointerenter', function(e){ aim(e, true); });
-          frame.addEventListener('pointermove', function(e){ aim(e, false); });
-          frame.addEventListener('pointerleave', function(){ L.tr = 0; say(false); if(!raf) raf = requestAnimationFrame(lens); });
-          scan();
+          frame.addEventListener('pointermove', function(e){ if(!busy && e.pointerType !== 'touch') to(x(e)); });
+          frame.addEventListener('pointerleave', function(e){ if(!busy && e.pointerType !== 'touch') to(home); });
+          /* a finger moves the seam by dragging sideways; up and down still scrolls the page */
+          var held = null;
+          frame.addEventListener('pointerdown', function(e){ if(!busy && e.pointerType === 'touch') held = {x:x(e), at:at}; });
+          frame.addEventListener('pointermove', function(e){ if(held && e.pointerType === 'touch') to(held.at + x(e) - held.x); });
+          ['pointerup', 'pointercancel'].forEach(function(n){ frame.addEventListener(n, function(){ held = null; }); });
+          glide(100, REST, 1500, function(){ busy = false; });
+          setTimeout(lock, calm ? 0 : 900);
         });
-      }catch(err){ fig.classList.remove('wait'); fig.classList.add('run'); }
+      }catch(err){ lock(); }
     }, {timeout:1200});
   }
   if(img.complete && img.naturalWidth) begin();
@@ -359,6 +337,13 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     n.addEventListener('mouseleave', function(){ out.textContent = idle; });
     n.addEventListener('click', function(){ out.textContent = n.dataset.blurb; });
   });
+})();
+
+/* ---------- places: on a phone the list is a row of names, if this browser can draw the globe they steer.
+   Decided before the first paint, so the page never changes length later. ---------- */
+(function(){
+  var w = document.getElementById('globewrap');
+  if(w && window.WebGLRenderingContext) w.classList.add('chips');
 })();
 
 /* ---------- visit counter: a real count kept by a free counter service.

@@ -6,8 +6,8 @@
 <title>{{ paper.title|e }} · {{ person.name|e }}</title>
 <meta name="description" content="{{ paper.description|e }}" />
 <meta name="author" content="{{ person.name|e }}" />
-<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#14151a" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#d2dee6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#1d2833" media="(prefers-color-scheme: dark)" />
 <meta name="robots" content="index, follow" />
 <script>
 {{ head_js }}
@@ -140,8 +140,8 @@
     </section>
     <p class="fin" aria-hidden="true">&#8718;</p>
   </div>
-  <footer>Set in Gambetta and Switzer. Print it and it comes out in two columns.<br />&copy; {{ year }} {{ person.name|e }} · <a href="mailto:{{ person.email|e }}?subject=Erratum">Found a mistake?</a></footer>
 </main>
+<footer>Set in Gambetta and Switzer. Print it and it comes out in two columns.<br />&copy; {{ year }} {{ person.name|e }} · <a href="mailto:{{ person.email|e }}?subject=Erratum">Found a mistake?</a></footer>
 
 <script>
 (function(){

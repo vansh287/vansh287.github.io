@@ -20,13 +20,18 @@ Two static pages from one content file. No framework. The only outside request i
 
 ## Design notes
 
-**One idea: two ways of looking.** The tagline is *I teach machines to see*, so the page shows what a
-machine sees. Move over the photo and a lens shows its edges, found in the browser from the real
-pixels (blur, Sobel gradients, non-maximum suppression, coloured by direction). The project drawings
-follow the same rule: where one shows a computation, the computation is real.
+**One idea: two ways of looking.** The tagline is *I teach machines to see*, so the portrait is split
+by a seam: the photo on the left, the machine's view of it on the right. The edges are found in the
+browser from the real pixels (blur, Sobel gradients, non-maximum suppression, coloured by direction).
+The seam follows a mouse, can be dragged by a finger, and a button turns the whole picture. The
+project drawings follow the same rule: where one shows a computation, the computation is real.
 
-**Quiet, loud, quiet.** Text sections keep a heading rail on the left. Publication, Research and
-Where I've worked (`.wide`) take the full measure, because they carry pictures.
+**The page is the sky of the portrait.** The background starts in the grey-blue of that sky and fades
+into a paler page; the dark theme is the same sky at night. Figures lie on it as white sheets.
+
+**The reading room.** Scans are read in the dark, so *Research* (`.room`) goes dark from edge to edge
+in either theme, and the top bar goes dark with it. A section only needs the class: its colours are
+tokens, and the drawings take their colours from where they sit.
 
 **Figures are drawn in the page**, not pasted in, so they follow the theme and stay readable on a
 phone. The pipeline's wires are routed from where its boxes really are; the results can be ranked
@@ -44,14 +49,15 @@ the same numbers. Add `?lab=1` to the address to read them from the console (`__
 prints as a two-column paper on two.
 
 
-Warm white ground, near-black ink, and a **single** accent — the ink blue `#1d4f91` — used
-only for links, small markers and the primary button. Gambetta sets the headings, Switzer
-sets everything else. Type sizes are deliberately moderate.
+A **single** accent, the ink blue `#1d4f91`, used only for links, small markers and the primary button.
+Orange marks the unknown and the weakest. Gambetta sets the headings, Switzer everything else.
+All colours live in `site/partials/tokens.css`:
 
 ```
---paper #fbfaf7    --ink   #1c1b17    --accent #1d4f91
---paper2 #f3f0e9   --ink2  #56534a    --dark   #15161a
---rule  #e3dfd5    --faint #8d8a80
+        sky      page     sheets   text     muted    accent
+day     #d2dee6  #eef3f6  #ffffff  #121920  #43505b  #1d4f91
+night   #1d2833  #11161c  #1a2129  #e8edf1  #a9b4be  #8bb4e8
+room    -        #0b0f14  #151b22  #eef2f5  #abb6c0  #8fb8ea
 ```
 
 Navigation is a three-line button fixed to the top right; it opens a panel of numbered

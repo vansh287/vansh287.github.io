@@ -161,7 +161,7 @@
   /* ---------- the page ---------- */
   var L = Lab(), x = new Float32Array(L.D), SHOW = L.scene(8, 4), order = [1, 0, 3, 2, 4, 5, 7, 6],
       tiles = all('.scan'), range = one('input[type=range]'), say = one('.labsay'), note = one('.labnote'),
-      wcv = one('.weights canvas'), wx = wcv.getContext('2d'), words = JSON.parse(fig.getAttribute('data-words')),
+      wcv = one('.weights canvas'), wx = wcv.getContext('2d', {willReadFrequently:true}), words = JSON.parse(fig.getAttribute('data-words')),
       R = null, s = 0, help = 'none', snaps = [], W = new Float32Array(L.D), curve = null, seen = 0, touched = false, live = false, said = '';
 
   function lerp(a, t){ var k = Math.max(0, Math.min(1, t)) * (a.length - 1), i = Math.min(a.length - 2, k | 0); return a[i] + (a[i + 1] - a[i]) * (k - i); }
@@ -181,7 +181,7 @@
 
   function scans(){
     tiles.forEach(function(t, i){
-      var j = order[i], cv = t.querySelector('canvas'), c = cv.getContext('2d'), im = c.createImageData(L.N, L.N), q, v;
+      var j = order[i], cv = t.querySelector('canvas'), c = cv.getContext('2d', {willReadFrequently:true}), im = c.createImageData(L.N, L.N), q, v;
       L.look(SHOW, j, s, x);
       for(q = 0; q < L.D; q++){ v = Math.max(0, Math.min(255, 255 * x[q])); im.data[q * 4] = v; im.data[q * 4 + 1] = v; im.data[q * 4 + 2] = Math.min(255, v + 4); im.data[q * 4 + 3] = 255; }
       c.putImageData(im, 0, 0);

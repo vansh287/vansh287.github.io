@@ -6,14 +6,14 @@
 <title>Learning to see, carefully · Vansh Pandit</title>
 <meta name="description" content="Working notes of Vansh Pandit, laid out as a paper: how a mathematics student from Kashmir came to work on computer vision, and what the work has been so far." />
 <meta name="author" content="Vansh Pandit" />
-<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#14151a" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#d2dee6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#1d2833" media="(prefers-color-scheme: dark)" />
 <meta name="robots" content="index, follow" />
 <script>
 /* set the theme before first paint so there is no flash */
 document.documentElement.classList.add('js');
 /* phones colour their own bar from this tag, so a theme chosen by hand has to reach it too */
-window.setBar=function(t){document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=t==='dark'?'#14151a':'#fbfaf7';});};
+window.setBar=function(t){document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=t==='dark'?'#1d2833':'#d2dee6';});};
 (function(){try{var t=localStorage.getItem('theme');
 if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);window.setBar(t);}}catch(e){}})();
 </script>
@@ -23,7 +23,7 @@ if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t
 <meta property="og:title" content="Learning to see, carefully · Vansh Pandit" />
 <meta property="og:description" content="Working notes of Vansh Pandit, laid out as a paper: how a mathematics student from Kashmir came to work on computer vision, and what the work has been so far." />
 <meta property="og:url" content="https://vansh287.github.io/paper.html" />
-<meta property="og:image" content="https://vansh287.github.io/og-image.png?v=3" />
+<meta property="og:image" content="https://vansh287.github.io/og-image.png?v=4" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Vansh Pandit: half photograph, half the edges a vision network sees" />
@@ -60,7 +60,8 @@ if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t
 <style>
 /* ===========================================================
    Gambetta (headings) + Switzer (text), Indian Type Foundry,
-   self-hosted. Warm white, ink, one blue accent.
+   self-hosted. The page is the sky of the portrait: overcast by
+   day, the same sky at night. Ink from the far hills, one blue accent.
    =========================================================== */
 @font-face{font-family:Gambetta;src:url('fonts/gambetta-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:Gambetta;src:url('fonts/gambetta-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
@@ -80,34 +81,36 @@ if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t
 @font-face{font-family:Gambetta-alt;src:local('Times New Roman Italic'),local('TimesNewRomanPS-ItalicMT'),local('Liberation Serif Italic');font-weight:400;font-style:italic;size-adjust:98.8%;ascent-override:92.1%;descent-override:29.4%;line-gap-override:0%}
 @font-face{font-family:Gambetta-alt;src:local('Times New Roman Bold'),local('TimesNewRomanPS-BoldMT'),local('Liberation Serif Bold');font-weight:600 700;size-adjust:104.6%;ascent-override:88.9%;descent-override:27.7%;line-gap-override:0%}
 
-/* ---------- light (default) ---------- */
+/* ---------- light (default): the sky by day ---------- */
 :root{
   color-scheme:light;
-  --paper:#fbfaf7;
-  --paper2:#f3f0e9;
+  --sky:#d2dee6;           /* where the page starts, at the top of the portrait's sky */
+  --paper:#eef3f6;
+  --paper2:#ffffff;        /* sheets that carry figures */
   --card:#ffffff;
-  --ink:#1c1b17;
-  --ink2:#56534a;
-  --faint:#6f6c63;
-  --rule:#e3dfd5;
+  --ink:#121920;
+  --ink2:#43505b;
+  --faint:#5a6671;
+  --rule:#ced8df;
   --accent:#1d4f91;
   --accent-2:#163d70;
-  --accent-tint:#eaf0f7;
+  --accent-tint:#dfe9f4;
   --on-accent:#ffffff;
-  --warn:#b5541c;          /* the "unknown object" in the road teaser */
+  --warn:#b5541c;          /* the "unknown object" in the road drawing */
   --lock:#a9d1ff;          /* the detector box on the portrait, same in both themes */
   --s-avg:#1d4f91;         /* chart series, stepped per theme and checked for colour-blind separation */
   --s-worst:#b5541c;
 
-  --band:#15161a;          /* contact + footer band */
+  --band:#0e1319;          /* contact + footer, the same dark as the reading room */
   --band-ink:#ffffff;
-  --band-ink2:#b3afa5;
-  --band-faint:#8d8a80;
-  --band-rule:#26272c;
+  --band-ink2:#aab5bf;
+  --band-faint:#87929d;
+  --band-rule:#232b34;
   --band-link:#9dc0ee;
 
-  --shadow:0 20px 44px -30px rgba(28,27,23,.42);
-  --grain:.032;
+  --shadow:0 20px 44px -30px rgba(16,30,44,.5);
+  --sheet:0 1px 2px rgba(16,30,44,.05),0 22px 44px -38px rgba(16,30,44,.45);
+  --grain:.028;
 
   --serif:Gambetta,Gambetta-alt,Georgia,'Times New Roman',serif;
   --sans:Switzer,Switzer-alt,Switzer-android,'Helvetica Neue',Arial,sans-serif;
@@ -120,62 +123,87 @@ if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t
   --ease:cubic-bezier(.16,1,.3,1);
 }
 
-/* ---------- dark tokens, shared by the toggle and the system default ---------- */
+/* ---------- dark: the same sky at night. Shared by the toggle and the system default ---------- */
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --paper:#14151a;
-  --paper2:#1b1d24;
-  --card:#191b21;
-  --ink:#e9e7e1;
-  --ink2:#a8a59d;
-  --faint:#8a877f;
-  --rule:#2a2d35;
-  --accent:#85acdf;
-  --accent-2:#a6c6ef;
-  --accent-tint:#1a2432;
-  --on-accent:#10131a;
+  --sky:#1d2833;
+  --paper:#11161c;
+  --paper2:#1a2129;
+  --card:#1a2129;
+  --ink:#e8edf1;
+  --ink2:#a9b4be;
+  --faint:#87929d;
+  --rule:#2a333d;
+  --accent:#8bb4e8;
+  --accent-2:#aecdf3;
+  --accent-tint:#182534;
+  --on-accent:#0d131a;
   --warn:#e39a5b;
   --s-avg:#6296e2;
   --s-worst:#d9823a;
 
-  --band:#1d2027;
-  --band-ink:#f3f1eb;
-  --band-ink2:#a8a59d;
-  --band-faint:#8a877f;
-  --band-rule:#2d313a;
+  --band:#1a212a;
+  --band-ink:#f1f5f8;
+  --band-ink2:#a9b4be;
+  --band-faint:#87929d;
+  --band-rule:#2c3640;
   --band-link:#9dc0ee;
 
   --shadow:0 20px 48px -26px rgba(0,0,0,.72);
+  --sheet:none;
   --grain:.05;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --paper:#14151a;
-    --paper2:#1b1d24;
-    --card:#191b21;
-    --ink:#e9e7e1;
-    --ink2:#a8a59d;
-    --faint:#8a877f;
-    --rule:#2a2d35;
-    --accent:#85acdf;
-    --accent-2:#a6c6ef;
-    --accent-tint:#1a2432;
-    --on-accent:#10131a;
+    --sky:#1d2833;
+    --paper:#11161c;
+    --paper2:#1a2129;
+    --card:#1a2129;
+    --ink:#e8edf1;
+    --ink2:#a9b4be;
+    --faint:#87929d;
+    --rule:#2a333d;
+    --accent:#8bb4e8;
+    --accent-2:#aecdf3;
+    --accent-tint:#182534;
+    --on-accent:#0d131a;
     --warn:#e39a5b;
     --s-avg:#6296e2;
     --s-worst:#d9823a;
 
-    --band:#1d2027;
-    --band-ink:#f3f1eb;
-    --band-ink2:#a8a59d;
-    --band-faint:#8a877f;
-    --band-rule:#2d313a;
+    --band:#1a212a;
+    --band-ink:#f1f5f8;
+    --band-ink2:#a9b4be;
+    --band-faint:#87929d;
+    --band-rule:#2c3640;
     --band-link:#9dc0ee;
 
     --shadow:0 20px 48px -26px rgba(0,0,0,.72);
+    --sheet:none;
     --grain:.05;
   }
+}
+
+/* ---------- the reading room: scans are read in the dark, in either theme ---------- */
+.room{
+  color-scheme:dark;
+  --paper:#0b0f14;
+  --paper2:#151b22;
+  --card:#151b22;
+  --ink:#eef2f5;
+  --ink2:#abb6c0;
+  --faint:#8792a0;
+  --rule:#27303a;
+  --accent:#8fb8ea;
+  --accent-2:#b2d0f4;
+  --accent-tint:#162130;
+  --on-accent:#0d131a;
+  --warn:#e39a5b;
+  --s-avg:#6296e2;
+  --s-worst:#d9823a;
+  --shadow:0 20px 48px -26px rgba(0,0,0,.72);
+  --sheet:none;
 }
 
 /* ===========================================================
@@ -188,7 +216,7 @@ if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t
 
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font:400 1.125rem/1.62 var(--serif);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+body{background:linear-gradient(180deg,var(--sky) 0,var(--paper) min(960px,118vh)) no-repeat,var(--paper);color:var(--ink);font:400 1.125rem/1.62 var(--serif);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
 a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent)}
 @media (hover:hover){a:hover{text-decoration-color:currentColor}}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
@@ -212,8 +240,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 }
 
 main{max-width:44rem;margin:0 auto;padding:clamp(20px,5vw,52px) 22px clamp(60px,9vw,110px)}
+@media (min-width:760px){
+  main{max-width:51rem;margin-top:4px;padding:clamp(44px,6vw,74px) clamp(48px,7vw,86px) clamp(44px,6vw,70px);background:var(--paper2);box-shadow:var(--sheet),0 0 0 1px color-mix(in srgb,var(--ink) 7%,transparent)}
+}
 .front{text-align:center}
-.front .rev{font:500 .84rem/1.5 var(--sans);color:var(--faint)}
+.front .rev{font:500 .84rem/1.5 var(--sans);color:var(--ink2)}
 h1{font-weight:700;font-size:clamp(2.5rem,7.4vw,4.1rem);line-height:1.04;letter-spacing:-.03em;margin:14px 0 16px;text-wrap:balance}
 h1 em{position:relative;display:inline-block;font-weight:400}
 h1 em svg{position:absolute;left:-2%;bottom:-.1em;width:104%;height:.2em;overflow:visible}
@@ -275,7 +306,7 @@ tr + tr td{border-top:1px solid var(--rule)}
 .refs em{font-style:normal;font-weight:600}
 .refs .eq{color:var(--faint);font-size:.9em;white-space:nowrap}
 .fin{margin-top:46px;text-align:center;color:var(--pen);font-size:1.3rem;line-height:1}
-footer{margin-top:22px;text-align:center;font:400 .84rem/1.7 var(--sans);color:var(--faint)}
+footer{margin:0 auto;padding:26px 22px 54px;text-align:center;font:400 .84rem/1.7 var(--sans);color:var(--faint)}
 footer a{color:var(--ink2)}
 
 @media (prefers-reduced-motion:no-preference){
@@ -287,12 +318,13 @@ footer a{color:var(--ink2)}
 @page{size:A4;margin:15mm 16mm 15mm}
 @media print{
   :root,:root[data-theme="dark"],:root:not([data-theme="light"]){
-    color-scheme:light;--paper:#fff;--paper2:#fff;--ink:#000;--ink2:#222;--faint:#444;--rule:#bbb;--accent:#1d4f91;--pen:#a23b2e;--mark:transparent}
+    color-scheme:light;--sky:#fff;--paper:#fff;--paper2:#fff;--ink:#000;--ink2:#222;--faint:#444;--rule:#bbb;--accent:#1d4f91;--pen:#a23b2e;--mark:transparent}
   *{animation:none!important}
   h1 em path{stroke-dashoffset:0!important}
   .bar,.skip,footer{display:none}
   body{font-size:9.25pt;line-height:1.34}
-  main{max-width:none;padding:0}
+  body{background:none}
+  main{max-width:none;margin:0;padding:0;background:none;box-shadow:none}
   h1{font-size:22pt;margin:2pt 0 4pt}
   .front .rev{font-size:8pt}.front .sub{font-size:11pt}.by{margin-top:7pt}.by b{font-size:11.5pt}.by span{font-size:8.6pt;line-height:1.45}
   .abstract{margin:10pt 20mm 0;padding:6pt 0 7pt;border-width:.8pt}
@@ -435,8 +467,8 @@ footer a{color:var(--ink2)}
     </section>
     <p class="fin" aria-hidden="true">&#8718;</p>
   </div>
-  <footer>Set in Gambetta and Switzer. Print it and it comes out in two columns.<br />&copy; 2026 Vansh Pandit · <a href="mailto:vansh23@iisertvm.ac.in?subject=Erratum">Found a mistake?</a></footer>
 </main>
+<footer>Set in Gambetta and Switzer. Print it and it comes out in two columns.<br />&copy; 2026 Vansh Pandit · <a href="mailto:vansh23@iisertvm.ac.in?subject=Erratum">Found a mistake?</a></footer>
 
 <script>
 (function(){

@@ -12,13 +12,16 @@
   var P = {}, FZ = 11, LOCK = '#a9d1ff', TAU = Math.PI * 2;
 
   /* ---------- helpers ---------- */
-  function readPalette(){
-    var s = getComputedStyle(document.documentElement);
+  /* colours come from where a drawing sits, so the same scene works on a light page and in the dark room */
+  function readPalette(el){
+    var s = getComputedStyle(el), p = {};
     ['ink','ink2','faint','rule','accent','paper','paper2','warn'].forEach(function(k){
-      P[k] = s.getPropertyValue('--' + k).trim() || '#888888';
+      p[k] = s.getPropertyValue('--' + k).trim() || '#888888';
     });
-    P.dark = rgb(P.paper)[0] < 128;
+    p.dark = rgb(p.paper)[0] < 128;
+    return p;
   }
+  function use(it){ if(!it.P) it.P = readPalette(it.c); P = it.P; }
   function rgb(hex){
     var h = hex.replace('#','');
     if(h.length === 3) h = h.replace(/./g, '$&$&');
@@ -751,6 +754,7 @@
   function fit(it){
     var r = it.c.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
     if(!w || !h) return false;
+    use(it);
     FZ = clamp(w / 42, 10.5, w > 800 ? 14.5 : 13);
     if(w !== it.w || h !== it.h){
       it.w = w; it.h = h;
@@ -784,7 +788,6 @@
   function kick(){ if(!raf && !still) raf = requestAnimationFrame(frame); }
 
   function start(){
-    readPalette();
     if(still || !('IntersectionObserver' in window)){
       stills();
       addEventListener('resize', stills);
@@ -813,8 +816,7 @@
 
   /* a theme change swaps the colours; cached images are rebuilt on the next draw */
   function retheme(){
-    readPalette();
-    items.forEach(function(it){ it.w = 0; });
+    items.forEach(function(it){ it.w = 0; it.P = null; });
     if(still || !('IntersectionObserver' in window)) stills();
   }
   new MutationObserver(retheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
