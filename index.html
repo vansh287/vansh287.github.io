@@ -182,6 +182,15 @@ if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t
 @font-face{font-family:Gambetta-alt;src:local('Times New Roman'),local('TimesNewRomanPSMT'),local('Liberation Serif');font-weight:400;size-adjust:108.7%;ascent-override:85.5%;descent-override:26.7%;line-gap-override:0%}
 @font-face{font-family:Gambetta-alt;src:local('Times New Roman Italic'),local('TimesNewRomanPS-ItalicMT'),local('Liberation Serif Italic');font-weight:400;font-style:italic;size-adjust:98.8%;ascent-override:92.1%;descent-override:29.4%;line-gap-override:0%}
 @font-face{font-family:Gambetta-alt;src:local('Times New Roman Bold'),local('TimesNewRomanPS-BoldMT'),local('Liberation Serif Bold');font-weight:600 700;size-adjust:104.6%;ascent-override:88.9%;descent-override:27.7%;line-gap-override:0%}
+/* and for computers that have none of those, mostly Linux and some phones */
+@font-face{font-family:Switzer-noto;src:local('Noto Sans'),local('NotoSans-Regular'),local('Open Sans');font-weight:400 500;size-adjust:94%;ascent-override:104%;descent-override:26.6%;line-gap-override:0%}
+@font-face{font-family:Switzer-noto;src:local('Noto Sans Bold'),local('NotoSans-Bold'),local('Open Sans Bold');font-weight:600;size-adjust:88%;ascent-override:111%;descent-override:28.4%;line-gap-override:0%}
+@font-face{font-family:Switzer-wide;src:local('DejaVu Sans'),local('DejaVuSans'),local('Verdana');font-weight:400 500;size-adjust:86.6%;ascent-override:113%;descent-override:28.9%;line-gap-override:0%}
+@font-face{font-family:Switzer-wide;src:local('DejaVu Sans Bold'),local('DejaVuSans-Bold'),local('Verdana Bold');font-weight:600;size-adjust:80%;ascent-override:122%;descent-override:31%;line-gap-override:0%}
+@font-face{font-family:Gambetta-noto;src:local('Noto Serif'),local('NotoSerif');font-weight:400;size-adjust:94%;ascent-override:99%;descent-override:31%;line-gap-override:0%}
+@font-face{font-family:Gambetta-noto;src:local('Noto Serif Bold'),local('NotoSerif-Bold');font-weight:600 700;size-adjust:90%;ascent-override:103%;descent-override:32%;line-gap-override:0%}
+@font-face{font-family:Gambetta-wide;src:local('DejaVu Serif'),local('DejaVuSerif');font-weight:400;size-adjust:84%;ascent-override:111%;descent-override:34.5%;line-gap-override:0%}
+@font-face{font-family:Gambetta-wide;src:local('DejaVu Serif Bold'),local('DejaVuSerif-Bold');font-weight:600 700;size-adjust:80%;ascent-override:116%;descent-override:36%;line-gap-override:0%}
 
 /* ---------- light (default): the sky by day ---------- */
 :root{
@@ -214,8 +223,8 @@ if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t
   --sheet:0 1px 2px rgba(16,30,44,.05),0 22px 44px -38px rgba(16,30,44,.45);
   --grain:.028;
 
-  --serif:Gambetta,Gambetta-alt,Georgia,'Times New Roman',serif;
-  --sans:Switzer,Switzer-alt,Switzer-android,'Helvetica Neue',Arial,sans-serif;
+  --serif:Gambetta,Gambetta-alt,Gambetta-noto,Gambetta-wide,Georgia,'Times New Roman',serif;
+  --sans:Switzer,Switzer-alt,Switzer-android,Switzer-noto,Switzer-wide,'Helvetica Neue',Arial,sans-serif;
 
   --pad:clamp(20px,4.5vw,56px);
   --maxw:1240px;
@@ -535,6 +544,7 @@ h1{
   font-family:var(--serif);font-weight:700;
   font-size:clamp(2.95rem,6.9vw,6rem);line-height:.98;letter-spacing:-.036em;
   margin:-.07em 0 0 -.035em;
+  white-space:nowrap;       /* a wider stand-in font must not push the name onto two lines while the real one loads */
 }
 .role{
   font-family:var(--serif);font-style:italic;font-weight:400;

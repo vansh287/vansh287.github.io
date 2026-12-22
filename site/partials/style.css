@@ -226,6 +226,7 @@ h1{
   font-family:var(--serif);font-weight:700;
   font-size:clamp(2.95rem,6.9vw,6rem);line-height:.98;letter-spacing:-.036em;
   margin:-.07em 0 0 -.035em;
+  white-space:nowrap;       /* a wider stand-in font must not push the name onto two lines while the real one loads */
 }
 .role{
   font-family:var(--serif);font-style:italic;font-weight:400;
