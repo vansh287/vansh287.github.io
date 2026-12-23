@@ -361,8 +361,8 @@ const PAGES = {
     page('Photo', 'Drop in a new picture, then nudge the crop until your face sits well. The sliders show the crop that is actually in use, and every size the site needs is regenerated for you.',
       wrap,
       text('Alt text', C.person, 'photo_alt', {hint:'described for screen readers'}),
-      text('Caption', C.person, 'photo_caption_right', {hint:'under the photo, while it is split; keep it to about 95 characters'}),
-      text('Caption, machine view', C.person, 'machine_caption', {hint:'shown while the whole photo is seen as edges; keep it to about 95 characters'}),
+      text('Caption', C.person, 'photo_caption_right', {hint:'under the photo; it tells people they can slide the line. Keep it to about 60 characters'}),
+      text('Caption, machine view', C.person, 'machine_caption', {hint:'shown once the line is past the middle; keep it as long as the caption above, so the page does not jump'}),
       text('Button', C.person, 'machine_on', {hint:'turns the photo into the machine view'}),
       text('Button, pressed', C.person, 'machine_off')
     );

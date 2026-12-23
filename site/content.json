@@ -46,14 +46,14 @@
     "scholar": "https://scholar.google.com/citations?user=r351yLgAAAAJ",
     "photo_alt": "Portrait of Vansh Pandit",
     "photo_caption_left": "Vansh Pandit",
-    "photo_caption_right": "Left, me. Right, the edges a vision network learns first.",
+    "photo_caption_right": "Drag the line to see the edges a vision network learns first.",
     "photo_offset": 0.025,
     "photo_zoom": 1.095,
     "cv_label": "CV on request",
     "cv_href": "mailto:vansh23@iisertvm.ac.in?subject=CV%20request",
     "machine_on": "See it as a machine",
     "machine_off": "Back to the photo",
-    "machine_caption": "Every edge in the photo, coloured by its direction. Found in your browser just now.",
+    "machine_caption": "Edges coloured by direction, found just now in your browser.",
     "orcid": "https://orcid.org/0009-0002-5514-0716"
   },
   "intro": {

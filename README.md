@@ -20,11 +20,12 @@ Two static pages from one content file. No framework. The only outside request i
 
 ## Design notes
 
-**One idea: two ways of looking.** The tagline is *I teach machines to see*, so the portrait is split
-by a seam: the photo on the left, the machine's view of it on the right. The edges are found in the
-browser from the real pixels (blur, Sobel gradients, non-maximum suppression, coloured by direction).
-The seam follows a mouse, can be dragged by a finger, and a button turns the whole picture. The
-project drawings follow the same rule: where one shows a computation, the computation is real.
+**One idea: two ways of looking.** The tagline is *I teach machines to see*, so the portrait is a slider:
+under the photo lies the machine's view of it. The edges are found in the browser from the real pixels
+(blur, Sobel gradients, non-maximum suppression, coloured by direction). The line rests at the right
+end, where a thin strip and a handle show that there is something to slide. A mouse or a finger drags
+it, it stays where it is left, and a button turns the whole picture. The project drawings follow the
+same rule: where one shows a computation, the computation is real.
 
 **The page is the sky of the portrait.** The background starts in the grey-blue of that sky and fades
 into a paler page; the dark theme is the same sky at night. Figures lie on it as white sheets.

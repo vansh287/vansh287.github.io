@@ -137,7 +137,7 @@
                srcset="img/vansh-340.jpg 340w, img/vansh-460.jpg 460w, img/vansh-560.jpg 560w, img/vansh-700.jpg 700w, img/vansh-880.jpg 880w"
                sizes="{{ photo_sizes }}"
                width="880" height="1105" alt="{{ person.photo_alt|e }}"
-               fetchpriority="high" decoding="async" />
+               fetchpriority="high" decoding="async" draggable="false" />
         </picture>
         <!-- a detector pass that locks onto the face: the page's one signature moment -->
         <canvas class="edges" aria-hidden="true"></canvas>
@@ -146,7 +146,7 @@
       </div>
       <figcaption>
         <span id="seecap" data-photo="{{ person.photo_caption_right|e }}" data-machine="{{ person.machine_caption|e }}">{{ person.photo_caption_right|e }}</span>
-        <button id="seebtn" type="button" aria-pressed="false" data-on="{{ person.machine_off|e }}" data-off="{{ person.machine_on|e }}" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5V2.5a1 1 0 0 1 1-1H5M11 1.5h2.5a1 1 0 0 1 1 1V5M14.5 11v2.5a1 1 0 0 1-1 1H11M5 14.5H2.5a1 1 0 0 1-1-1V11"/><circle cx="8" cy="8" r="2.4"/></svg><span>{{ person.machine_on|e }}</span></button>
+        <button id="seebtn" type="button" data-on="{{ person.machine_off|e }}" data-off="{{ person.machine_on|e }}" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5V2.5a1 1 0 0 1 1-1H5M11 1.5h2.5a1 1 0 0 1 1 1V5M14.5 11v2.5a1 1 0 0 1-1 1H11M5 14.5H2.5a1 1 0 0 1-1-1V11"/><circle cx="8" cy="8" r="2.4"/></svg><span>{{ person.machine_on|e }}</span></button>
       </figcaption>
     </figure>
   </div>

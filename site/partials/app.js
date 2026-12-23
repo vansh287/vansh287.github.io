@@ -163,8 +163,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   var frame = fig.querySelector('.frame'), img = frame.querySelector('img'), cv = fig.querySelector('.edges'),
       seam = fig.querySelector('.seam'),
       btn = document.getElementById('seebtn'), cap = document.getElementById('seecap'),
-      calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
-      machine = false, busy = true;
+      calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function edges(done){
     var W = Math.round(Math.min(720, Math.max(480, frame.clientWidth * Math.min(1.6, devicePixelRatio || 1)))),
@@ -175,6 +174,8 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     var d = x.getImageData(0, 0, W, H), px = d.data,
         g = new Float32Array(n), t = new Float32Array(n), gx = new Float32Array(n), gy = new Float32Array(n),
         m = new Float32Array(n), r = new Float32Array(n), A = .0614, B = .2448, C = .3877;
+    for(var q = 0, o = (H >> 1) * W * 4, rough = 0; q < W - 1; q++) rough += Math.abs(px[o + q * 4] - px[o + q * 4 + 4]) / W;
+    if(!rough || rough > 40) throw new Error('no real pixels');            /* some private browsers hand back blank or random ones */
     var passes = [
       function(y){ for(var i = y * W, e = i + W; i < e; i++) g[i] = .299 * px[i * 4] + .587 * px[i * 4 + 1] + .114 * px[i * 4 + 2]; },
       function(y){ for(var o = y * W, u = 0; u < W; u++){
@@ -220,41 +221,66 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     })();
   }
 
-  /* A seam splits the picture: photo on its left, machine view on its right.
-     It rests beside the face, follows a mouse, and can be dragged by a finger. */
-  var REST = 65, at = 100, goal = 100, home = REST, raf = 0, last = 0;
+  /* A line splits the picture: photo on its left, machine view on its right.
+     It rests at the right end, where a thin strip and a handle say there is
+     something to slide. A mouse or a finger drags it, and it stays where it is left. */
+  var STRIP = 32, at = 100, goal = 100, raf = 0, last = 0, run = 0, held = null, used = false, machine = false;
+  function end(){ return 100 - STRIP / frame.clientWidth * 100; }          /* the left end mirrors it: 100 - end() */
+  function within(v){ var e = end(); return Math.max(100 - e, Math.min(e, v)); }
   function put(v){
     at = v;
     cv.style.clipPath = 'inset(0 0 0 ' + v.toFixed(2) + '%)';
     seam.style.transform = 'translateX(' + v.toFixed(2) + 'cqw)';
-    seam.style.opacity = v < 99.5 && v > .5 ? 1 : 0;
+    seam.style.opacity = v < 99.5 ? 1 : 0;
   }
   function follow(now){
     raf = 0;
     var dt = Math.min(50, now - last); last = now;
-    put(calm ? goal : at + (goal - at) * (1 - Math.exp(-dt / 62)));
+    put(calm ? goal : at + (goal - at) * (1 - Math.exp(-dt / 45)));
     if(Math.abs(goal - at) > .06) raf = requestAnimationFrame(follow); else put(goal);
   }
-  function to(v){ goal = Math.max(0, Math.min(100, v)); if(!raf){ last = performance.now(); raf = requestAnimationFrame(follow); } }
-  function glide(from, dest, ms, end){
-    if(calm){ put(dest); goal = dest; end(); return; }
-    var t0 = 0;
+  function to(v){                                                          /* by hand */
+    run++; used = true; goal = within(v);
+    if((goal < 50) !== machine) show(goal < 50);
+    if(!raf){ last = performance.now(); raf = requestAnimationFrame(follow); }
+  }
+  function glide(dest, ms, then){                                          /* by itself; a hand on the line stops it */
+    var me = ++run, from = at, t0 = 0;
+    cancelAnimationFrame(raf); raf = 0; goal = dest;
+    if(calm){ put(dest); if(then) then(); return; }
     requestAnimationFrame(function f(now){
+      if(me !== run) return;
       if(!t0) t0 = now;
       var p = Math.min(1, (now - t0) / ms), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
       put(from + (dest - from) * e);
-      if(p < 1) requestAnimationFrame(f); else { goal = dest; end(); }
+      if(p < 1) requestAnimationFrame(f); else if(then) then();
     });
   }
-  function say(){ cap.textContent = cap.getAttribute(machine ? 'data-machine' : 'data-photo'); }
   function x(e){ var b = frame.getBoundingClientRect(); return (e.clientX - b.left) / b.width * 100; }
+  function show(m){                                                        /* the button and the caption go with the picture */
+    machine = m;
+    btn.lastChild.textContent = btn.getAttribute(m ? 'data-on' : 'data-off');
+    cap.textContent = cap.getAttribute(m ? 'data-machine' : 'data-photo');
+  }
 
-  function flip(){
-    if(busy) return;
-    busy = true; machine = !machine; home = machine ? 0 : REST;
-    btn.setAttribute('aria-pressed', machine);
-    btn.lastChild.textContent = btn.getAttribute(machine ? 'data-on' : 'data-off');
-    glide(at, home, 760, function(){ busy = false; say(); });
+  function slider(){
+    btn.hidden = false;
+    btn.addEventListener('click', function(){ used = true; show(!machine); glide(machine ? 100 - end() : end(), 760); });
+    /* a mouse brings the line to itself, a finger moves it by as much as it moves; up and down still scrolls the page */
+    frame.addEventListener('pointerdown', function(e){
+      if(e.button || held) return;
+      var p = x(e), finger = e.pointerType === 'touch';
+      held = {id:e.pointerId, off:finger || Math.abs(at - p) * frame.clientWidth < 2600 ? at - p : 0};
+      if(!finger){ frame.setPointerCapture(e.pointerId); to(p + held.off); }
+    });
+    frame.addEventListener('pointermove', function(e){ if(held && e.pointerId === held.id) to(x(e) + held.off); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(n){
+      frame.addEventListener(n, function(e){ if(held && e.pointerId === held.id) held = null; });
+    });
+    /* until someone has used it, the strip opens a little under a passing mouse */
+    frame.addEventListener('pointerenter', function(e){ if(!used && !calm && e.pointerType === 'mouse') glide(end() - 5, 260); });
+    frame.addEventListener('pointerleave', function(){ if(!used) glide(end(), 420); });
+    addEventListener('resize', function(){ if(!raf) put(within(at)); });
   }
 
   if(!calm) fig.classList.add('wait');
@@ -265,19 +291,11 @@ document.getElementById('yr').textContent = new Date().getFullYear();
       try{
         edges(function(){
           fig.classList.add('see');
-          btn.hidden = false;
-          btn.addEventListener('click', flip);
-          frame.addEventListener('pointermove', function(e){ if(!busy && e.pointerType !== 'touch') to(x(e)); });
-          frame.addEventListener('pointerleave', function(e){ if(!busy && e.pointerType !== 'touch') to(home); });
-          /* a finger moves the seam by dragging sideways; up and down still scrolls the page */
-          var held = null;
-          frame.addEventListener('pointerdown', function(e){ if(!busy && e.pointerType === 'touch') held = {x:x(e), at:at}; });
-          frame.addEventListener('pointermove', function(e){ if(held && e.pointerType === 'touch') to(held.at + x(e) - held.x); });
-          ['pointerup', 'pointercancel'].forEach(function(n){ frame.addEventListener(n, function(){ held = null; }); });
-          glide(100, REST, 1500, function(){ busy = false; });
+          slider();
+          glide(84, 1000, function(){ glide(end(), 800); });               /* out a little, then back: it moves */
           setTimeout(lock, calm ? 0 : 900);
         });
-      }catch(err){ lock(); }
+      }catch(err){ cap.hidden = true; lock(); }                            /* no slider, so no line to drag */
     }, {timeout:1200});
   }
   if(img.complete && img.naturalWidth) begin();
