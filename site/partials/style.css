@@ -221,6 +221,7 @@ p + p{margin-top:13px}
   display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,31vw,440px);
   gap:clamp(32px,5vw,72px);align-items:start;
 }
+/* widths on the first screen are in em: a ch changes with the font, so lines would break anew when the real one arrives */
 .introtext{display:flex;flex-direction:column}
 h1{
   font-family:var(--serif);font-weight:700;
@@ -233,10 +234,10 @@ h1{
   font-size:clamp(1.36rem,2.55vw,2.15rem);line-height:1.2;letter-spacing:-.01em;
   color:var(--ink2);margin:clamp(10px,1.2vw,18px) 0 clamp(22px,2.5vw,34px);
 }
-.introtext .prose{max-width:57ch;font-size:clamp(1rem,1.16vw,1.0625rem)}
+.introtext .prose{max-width:32.83em;font-size:clamp(1rem,1.16vw,1.0625rem)}
 .nowline{
   display:flex;align-items:baseline;gap:10px;
-  margin-top:clamp(20px,2vw,28px);max-width:60ch;padding:14px 0;
+  margin-top:clamp(20px,2vw,28px);max-width:34.56em;padding:14px 0;
   border-block:1px solid var(--rule);
   font-size:.96rem;color:var(--ink2);line-height:1.6;
 }
@@ -280,7 +281,7 @@ h1{
   margin-top:12px;min-height:2.9em;font-size:.8rem;line-height:1.45;color:var(--faint);
   display:flex;justify-content:space-between;align-items:flex-start;gap:8px 20px;
 }
-#seecap{max-width:42ch;text-wrap:pretty}
+#seecap{max-width:24.19em;text-wrap:pretty}
 html:not(.js) #seecap{display:none}
 #seebtn{
   position:relative;flex:none;display:inline-flex;align-items:center;gap:7px;padding:1px 0 5px;margin-top:-1px;
