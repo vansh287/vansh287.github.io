@@ -266,12 +266,13 @@ h1{
 /* the line between the two ways of looking. It rests at the right end; its handle says it slides */
 .frame{container-type:inline-size}
 .seam{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;background:var(--lock);opacity:0;pointer-events:none}
-.seam svg{
-  position:absolute;left:50%;top:30%;width:44px;height:32px;margin:-16px 0 0 -22px;padding:8px 11px;
-  background:var(--lock);box-shadow:0 2px 10px rgba(6,12,22,.45);
+/* the same block with two arrows means "this can be dragged", here and on the probe in the first drawing */
+.seam svg,.grip svg{
+  background:var(--lock);box-shadow:0 2px 10px rgba(6,12,22,.45);forced-color-adjust:none;
   fill:none;stroke:#0b1a2e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
   transition:transform .25s var(--ease);
 }
+.seam svg{position:absolute;left:50%;top:30%;width:44px;height:32px;margin:-16px 0 0 -22px;padding:8px 11px}
 .see .frame{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
 @media (hover:hover){
   .see .frame{cursor:ew-resize}
@@ -283,7 +284,7 @@ h1{
 }
 #seecap{max-width:24.19em;text-wrap:pretty}
 html:not(.js) #seecap{display:none}
-#seebtn{
+#seebtn,.trial button{
   position:relative;flex:none;display:inline-flex;align-items:center;gap:7px;padding:1px 0 5px;margin-top:-1px;
   font:600 .8rem/1.45 var(--sans);color:var(--accent);background:none;border:0;cursor:pointer;
   background-image:linear-gradient(currentColor,currentColor);
@@ -291,7 +292,7 @@ html:not(.js) #seecap{display:none}
   transition:background-size .35s var(--ease);
 }
 #seebtn[hidden]{display:none}
-@media (hover:hover){#seebtn:hover{background-size:100% 1px}}
+@media (hover:hover){#seebtn:hover,.trial button:hover{background-size:100% 1px}}
 #seebtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 
 /* the detector: thin box, heavier corners, a label that slides out */
@@ -696,7 +697,28 @@ i.dot.worst{background:var(--paper2);border:3px solid var(--s-worst)}
 .item{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
 .teaser{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--paper2);box-shadow:var(--sheet)}
 .teaser canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-html:not(.js) .teaser{display:none}
+html:not(.js) .teaser,html:not(.js) .trial{display:none}
+/* the probe in the first drawing can be taken: the ring listens to the mouse, the grip to a finger */
+.ring{
+  position:absolute;left:50%;transform:translate(-50%,-50%);border-radius:50%;cursor:grab;
+  touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.grip{position:absolute;left:50%;top:50%;opacity:0;touch-action:none;outline:none}
+.grip::after{content:'';position:absolute;inset:-14px}
+.grip svg{display:block;width:100%;height:100%;padding:17% 21%}
+.gone .grip{pointer-events:none}
+.held .ring{cursor:grabbing}
+@media (hover:hover){.ring:hover svg{transform:scale(1.12)}}
+.grip:focus-visible svg{outline:2px solid var(--ink);outline-offset:3px}
+.teaser.gone:has(.grip:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.trial{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:8px 20px;min-height:2.9em;
+  font-size:.8rem;line-height:1.45;color:var(--faint);visibility:hidden;
+}
+.trial.on{visibility:visible}
+.trial span{max-width:min(24.19em,100% - 9em);text-wrap:pretty}      /* 9em: the longest button and the gap, so the lines never change with its words */
+@media (max-width:339px){.trial{min-height:4.35em}}
+.item .teaser + .trial{margin-top:-6px}
 .item h3{
   font-family:var(--serif);font-weight:600;font-size:clamp(1.34rem,1.9vw,1.62rem);line-height:1.2;letter-spacing:-.012em;
   margin-bottom:10px;text-wrap:balance;
@@ -716,6 +738,8 @@ html:not(.js) .teaser{display:none}
   .work{grid-template-columns:repeat(2,minmax(0,1fr))}
   .feature{grid-column:1/-1;gap:24px}
   .feature .teaser{aspect-ratio:2.5}
+  .feature .teaser + .trial{margin-top:-10px;min-height:0;justify-content:flex-start}
+  .feature .trial span{max-width:none}
   .feature .itembody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,3.6vw,52px)}
   .feature h3{font-size:clamp(1.6rem,2.9vw,2.4rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:0}
 }
@@ -871,7 +895,7 @@ footer .visits b{color:var(--band-ink);font-weight:600;font-variant-numeric:tabu
   :root,:root[data-theme="dark"],:root:not([data-theme="light"]),.room{
     color-scheme:light;--sky:#fff;--sheet:none;--paper:#fff;--paper2:#fff;--card:#fff;--ink:#000;--ink2:#1e1e1e;--faint:#4a4a4a;--rule:#c4c4c4;--accent:#1d4f91;--accent-tint:#fff;--on-accent:#1d4f91}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .top,#menu,#scrim,.skip,.teaser,.try,.fig,#places,.edges,.seam,.detect,.portrait figcaption,.introlinks,.morebtn,.paperlinks .btn[type],.copymail,.pulse,#visits,footer .altlink{display:none!important}
+  .top,#menu,#scrim,.skip,.teaser,.trial,.try,.fig,#places,.edges,.seam,.detect,.portrait figcaption,.introlinks,.morebtn,.paperlinks .btn[type],.copymail,.pulse,#visits,footer .altlink{display:none!important}
   .printonly{display:block}
   html{font-size:9.2pt}
   body{line-height:1.4}

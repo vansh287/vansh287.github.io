@@ -567,7 +567,15 @@
         ],
         "teaser": "tomo",
         "feature": true,
-        "id": "tomography"
+        "id": "tomography",
+        "hands": {
+          "drag": "Drag the probe around the ring. What it never sees stays empty.",
+          "done": "Nothing is missing now, so the views can become one volume.",
+          "start": "Scan it yourself",
+          "again": "Start over",
+          "probe": "Ultrasound probe",
+          "value": "Place {i} of 24, {n} of 24 views taken"
+        }
       },
       {
         "title": "Reading ultrasound before it becomes a picture",

@@ -445,6 +445,10 @@ const PAGES = {
       text('Ongoing label', it, 'ongoing_label', {hint:'defaults to “Ongoing”'}),
       lines('Side notes', it.meta, it, 'meta', {hint:'institution, dates — one per line'}),
       text('Animation', it, 'teaser', {hint:'tomo, quantus, petct, road, fit or drone; blank for none'}),
+      ...(it.hands ? [
+        text('Under the drawing', it.hands, 'drag', {hint:'visitors can move the probe in this one'}),
+        text('Once every view is in', it.hands, 'done', {hint:'keep it about as long as the line above'}),
+        text('Button', it.hands, 'start'), text('Button after that', it.hands, 'again')] : []),
       el('div', {class:'field'}, el('label', {}, 'Links')),
       cards(it.links || (it.links = []), 'Link', (l) => [text('Label', l, 'label'), text('URL', l, 'href')], {label:'', href:''})
     ], {title:'', paragraphs_html:[''], ongoing:false, ongoing_label:'', meta:['',''], teaser:'', links:[]})

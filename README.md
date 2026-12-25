@@ -27,6 +27,12 @@ end, where a thin strip and a handle show that there is something to slide. A mo
 it, it stays where it is left, and a button turns the whole picture. The project drawings follow the
 same rule: where one shows a computation, the computation is real.
 
+**The probe can be taken.** The first project drawing plays by itself until a visitor drags the probe, taps
+the ring, uses the arrow keys or presses the button under it. Then only what they have scanned is painted,
+the rest stays empty, and once all 24 views are in, the volume builds. The block with two arrows means
+"this can be dragged" both here and on the portrait. The code is `hands()` in `scenes.js`, the words are
+under `hands` in `content.json`.
+
 **The page is the sky of the portrait.** The background starts in the grey-blue of that sky and fades
 into a paler page; the dark theme is the same sky at night. Figures lie on it as white sheets.
 

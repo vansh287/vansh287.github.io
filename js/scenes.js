@@ -86,12 +86,14 @@
   var SCENES = {};
 
   /* ---------- tomography: a probe circles the sample, every view is laid in its
-     place, the views settle into one clean image, and the slices build a volume ---------- */
+     place, the views settle into one clean image, and the slices build a volume.
+     A visitor can take the probe (hands(), further down): then the same drawing
+     shows the places they have scanned instead of the ones it scans by itself ---------- */
   SCENES.tomo = {
     period: 14.4, still: 11.5,
     init: function(w, h){
       var wide = w / h > 1.9, R = rng(31);
-      var rad = wide ? Math.min(.355 * h, .15 * w) : Math.min(.37 * h, .3 * w), n = Math.ceil(rad * 2 * Math.min(DPR, 1.5));
+      var rad = wide ? Math.min(.34 * h, .15 * w) : Math.min(.35 * h, .3 * w), n = Math.ceil(rad * 2 * Math.min(DPR, 1.5));
       var S = {wide:wide, rad:rad, cy:(wide ? .468 : .5) * h, cx:.5 * w, lx:.155 * w, vx:wide ? .845 * w : .5 * w, N:24, K:22, rings:[]};
       var raw = canvas(n, n), clean = canvas(n, n), a = raw.getContext('2d'), b = clean.getContext('2d');
       var ia = a.createImageData(n, n), ib = b.createImageData(n, n), lo = [11, 12, 16], hi = [238, 237, 232];
@@ -176,33 +178,48 @@
       }
       ctx.globalAlpha = 1;
     },
-    draw: function(ctx, w, h, t, S){
-      var N = S.N, rad = S.rad, cx = S.cx, cy = S.cy, i, self = this;
-      var go = seg(t, .4, 6.2), pos = go * N, done = Math.min(N, Math.floor(pos + .35)), a0 = -Math.PI / 2, step = TAU / N;
+    draw: function(ctx, w, h, t, S, it){
+      var N = S.N, rad = S.rad, cx = S.cx, cy = S.cy, half = rad * .2, a0 = -Math.PI / 2, step = TAU / N, i, self = this;
+      var H = it.hand && it.hand.on ? it.hand : null, T = t, beat = t, seen = [], slip = 0, cur, live, stack;
+      function turnOf(i){ return a0 + i * step; }
+      if(H){                                                                              /* the visitor has the probe */
+        T = H.time(); t = Math.min(T, 13.45); beat = H.beat; seen = H.seen; cur = H.at; live = !H.full && !H.hop;
+        stack = [cur].concat(seen.slice(-4).reverse().map(turnOf));
+      } else {
+        var pos = seg(t, .4, 6.2) * N, done = Math.min(N, Math.floor(pos + .35));
+        for(i = 0; i < done; i++) seen.push(i);
+        cur = turnOf(Math.min(pos, N - 1)); live = pos < N;
+        stack = (done ? seen.slice(-5).reverse() : [0]).map(turnOf);
+        if(live && done) slip = (pos + .35) % 1 * .999;
+      }
       var merge = inout(seg(t, 6.4, 7.6)), fly = inout(seg(t, 7.7, 8.8)), built = 1 + (S.K - 1) * inout(seg(t, 8.5, 10.7)),
-          fade = 1 - seg(t, 13.7, 14.3), half = rad * .2;
-      var cutT = seg(t, 10.9, 13.4), cut = cutT > 0 ? (S.K - 1) * (.5 + .5 * Math.cos(cutT * TAU)) : null;
-      var turn = (t - 7.7) * .32, cur = a0 + Math.min(pos, N - 1) * step, narrowVol = !S.wide && fly > 0;
+          fade = H ? 1 : 1 - seg(t, 13.7, 14.3), show = H ? 1 : fade * seg(t, .1, .4);
+      var cutT = T > 13.45 ? seg((T - 13.45) % 6.5, 4, 6.5) : seg(T, 10.9, 13.4), cut = T > 10.9 ? (S.K - 1) * (.5 + .5 * Math.cos(cutT * TAU)) : null;
+      var turn = (T - 7.7) * .32, narrowVol = !S.wide && fly > 0;
+
+      function lane(a){                                                                   /* the strip one view covers, from the rim to just past the middle */
+        var ca = Math.cos(a), sa = Math.sin(a), r0 = rad * .1;
+        ctx.moveTo(cx + ca * rad - sa * half, cy + sa * rad + ca * half);
+        ctx.lineTo(cx + ca * rad + sa * half, cy + sa * rad - ca * half);
+        ctx.lineTo(cx + ca * r0 + sa * half, cy + sa * r0 - ca * half);
+        ctx.lineTo(cx + ca * r0 - sa * half, cy + sa * r0 + ca * half);
+        ctx.closePath();
+      }
 
       if(!narrowVol){
-        /* where the probe will stop */
+        /* the rim of the sample, and the places where the probe takes a view */
+        ctx.strokeStyle = rgba(P.ink, .2 * (1 - merge)); ctx.lineWidth = 1; ctx.setLineDash([2, 5]); dot(ctx, cx, cy, rad); ctx.stroke(); ctx.setLineDash([]);
         for(i = 0; i < N; i++){
-          var an = a0 + i * step, hit = i < done;
+          var an = turnOf(i), hit = seen.indexOf(i) >= 0;
           ctx.strokeStyle = hit ? rgba(P.accent, .9 * (1 - merge) + .1) : rgba(P.ink, .28 * (1 - merge) + .02); ctx.lineWidth = hit ? 2 : 1.2;
           ctx.beginPath(); ctx.moveTo(cx + Math.cos(an) * rad * 1.08, cy + Math.sin(an) * rad * 1.08); ctx.lineTo(cx + Math.cos(an) * rad * 1.14, cy + Math.sin(an) * rad * 1.14); ctx.stroke();
         }
         ctx.globalAlpha = fade;
-        /* only what some view has seen is painted */
-        if(done > 0 && merge < 1){
+        /* only what some view has seen is painted; in the visitor's hands also what the probe sees right now */
+        if(seen.length && merge < 1){
           ctx.save(); ctx.beginPath();
-          for(i = 0; i < done; i++){
-            var a = a0 + i * step, ca = Math.cos(a), sa = Math.sin(a), r0 = rad * .1;
-            ctx.moveTo(cx + ca * rad - sa * half, cy + sa * rad + ca * half);
-            ctx.lineTo(cx + ca * rad + sa * half, cy + sa * rad - ca * half);
-            ctx.lineTo(cx + ca * r0 + sa * half, cy + sa * r0 - ca * half);
-            ctx.lineTo(cx + ca * r0 - sa * half, cy + sa * r0 + ca * half);
-            ctx.closePath();
-          }
+          seen.forEach(function(i){ lane(turnOf(i)); });
+          if(H && live) lane(cur);
           ctx.clip(); ctx.drawImage(S.raw, cx - rad, cy - rad, rad * 2, rad * 2); ctx.restore();
         }
         if(merge > 0){
@@ -210,31 +227,30 @@
           ctx.drawImage(S.clean, cx - rad, cy - rad, rad * 2, rad * 2); ctx.restore();
           if(merge < 1){ dot(ctx, cx, cy, rad * merge); ctx.strokeStyle = LOCK; ctx.lineWidth = 1.5; ctx.stroke(); }
         }
-        /* the probe and its beam */
-        if(merge < 1){
-          ctx.save(); ctx.translate(cx, cy); ctx.rotate(cur); ctx.globalAlpha = fade * (1 - merge) * seg(t, .1, .4);
-          if(go < 1){
-            var gr = ctx.createLinearGradient(rad * 1.05, 0, rad * .1, 0);
-            gr.addColorStop(0, rgba(P.accent, .55)); gr.addColorStop(1, rgba(P.accent, .05));
-            ctx.fillStyle = gr; ctx.fillRect(rad * .1, -half, rad * .96, half * 2);
-            ctx.strokeStyle = LOCK; ctx.lineWidth = 1.2;
-            for(i = 0; i < 4; i++){                                                        /* pulses travelling in */
-              var px = rad * (1.05 - .95 * ((t * .9 + i / 4) % 1));
-              ctx.beginPath(); ctx.moveTo(px, -half); ctx.lineTo(px, half); ctx.stroke();
-            }
+        /* the probe, and its beam while it is looking */
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(cur); ctx.globalAlpha = show;
+        if(live){
+          var gr = ctx.createLinearGradient(rad * 1.04, 0, rad * .1, 0);
+          gr.addColorStop(0, rgba(P.accent, H ? .42 : .55)); gr.addColorStop(1, rgba(P.accent, .05));
+          ctx.fillStyle = gr; ctx.fillRect(rad * .1, -half, rad * .94, half * 2);
+          ctx.strokeStyle = LOCK; ctx.lineWidth = 1.2;
+          for(i = 0; i < 4; i++){                                                          /* pulses travelling in */
+            var px = rad * (1.03 - .93 * ((beat * .9 + i / 4) % 1));
+            ctx.beginPath(); ctx.moveTo(px, -half); ctx.lineTo(px, half); ctx.stroke();
           }
-          ctx.fillStyle = P.accent; ctx.fillRect(rad * 1.07, -half * 1.14, rad * .1, half * 2.28); ctx.fillRect(rad * 1.17, -half * .5, rad * .1, half);
-          ctx.restore();
         }
+        ctx.fillStyle = P.accent; ctx.fillRect(rad * 1.04, -half * 1.14, rad * .07, half * 2.28);
+        if(!it.place) ctx.fillRect(rad * 1.11, -half * .5, rad * .1, half);
+        ctx.restore();
       }
 
       if(S.wide){
-        /* left: the view the probe has just taken, with the last few behind it */
-        var k = 1.28, sy = cy - rad * .47 * k + 8, hw = half * k, len = rad * .94 * k;
-        for(i = Math.min(4, Math.max(0, done - 1)); i >= 0; i--){
-          var idx = Math.max(0, done - 1 - i), off = i + (done < N && done > 0 ? (pos + .35) % 1 : 0) * .999;
+        /* left: what the probe sees, with the last few views behind it */
+        var k = 1.28 * 1.044, sy = cy - rad * .47 * k + 8, hw = half * k, len = rad * .94 * k;
+        for(i = stack.length - 1; i >= 0; i--){
+          var off = i + slip;
           ctx.globalAlpha = i === 0 ? 1 : .5 - .1 * i;
-          self.strip(ctx, S, a0 + idx * step, S.lx - off * 13 + 13, sy - off * 7 + 7, k);
+          self.strip(ctx, S, stack[i], S.lx - off * 13 + 13, sy - off * 7 + 7, k);
           ctx.strokeStyle = i === 0 ? P.accent : rgba(P.ink, .35); ctx.lineWidth = i === 0 ? 1.5 : 1;
           ctx.strokeRect(S.lx - off * 13 + 13 - hw, sy - off * 7 + 7, hw * 2, len);
         }
@@ -256,22 +272,24 @@
           if(fly > .8) self.volume(ctx, S, built, cut, turn, fade * soft(.8, 1, fly));
         }
         /* small arrows and a caption under each stage */
-        [[.318, .4, 6.4], [.682, 7.6, 10.7]].forEach(function(q){
-          var x = q[0] * w, live = t > q[1] && t < q[2];
-          ctx.strokeStyle = live ? P.accent : rgba(P.ink, .3); ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.moveTo(x - 11, cy); ctx.lineTo(x + 11, cy); ctx.moveTo(x + 5, cy - 6); ctx.lineTo(x + 11, cy); ctx.lineTo(x + 5, cy + 6); ctx.stroke();
+        var al = w > 900 ? 11 : 8;
+        [[.305, .4, 6.4], [.695, 7.6, 10.7]].forEach(function(q){
+          var x = q[0] * w, on = t > q[1] && t < q[2];
+          ctx.strokeStyle = on ? P.accent : rgba(P.ink, .3); ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(x - al, cy); ctx.lineTo(x + al, cy); ctx.moveTo(x + al * .45, cy - al * .55); ctx.lineTo(x + al, cy); ctx.lineTo(x + al * .45, cy + al * .55); ctx.stroke();
         });
         var by = h - FZ * 1.25;
-        text(ctx, 'One view at a time: ' + Math.max(1, done) + ' of ' + N, S.lx, by, t < 6.3 ? P.ink : P.faint, 'center', 1.06, 500);
+        text(ctx, 'One view at a time: ' + Math.max(1, seen.length) + ' of ' + N, S.lx, by, t < 6.3 ? P.ink : P.faint, 'center', 1.06, 500);
         text(ctx, merge > .5 ? 'One clean image' : 'Each view in its place', cx, by, t < 7.7 ? P.ink : P.faint, 'center', 1.06, 500);
         text(ctx, 'One volume', S.vx, by, t > 8.4 ? P.ink : P.faint, 'center', 1.06, 500);
       } else {
         if(narrowVol) self.volume(ctx, S, built, cut, turn, fade);
         ctx.globalAlpha = fade;
-        if(done > 0 && merge < .5) tag(ctx, done + (done === 1 ? ' view' : ' views'), 10, 10 + FZ * 1.62, P.ink, P.paper);
+        if(seen.length && merge < .5) tag(ctx, H ? seen.length + ' of ' + N + ' views' : seen.length + (seen.length === 1 ? ' view' : ' views'), 10, 10 + FZ * 1.62, P.ink, P.paper);
         if(merge >= .5) tag(ctx, fly > .5 ? 'one volume' : 'one image', 10, 10 + FZ * 1.62, P.accent, P.paper);
       }
       ctx.globalAlpha = 1;
+      if(it.place) it.place(cur, narrowVol ? 0 : show);
     }
   };
 
@@ -760,6 +778,7 @@
       it.w = w; it.h = h;
       it.c.width = Math.round(w * DPR); it.c.height = Math.round(h * DPR);
       it.S = it.sc.init(w, h);
+      if(it.refit) it.refit();
     }
     return true;
   }
@@ -769,7 +788,11 @@
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, it.w, it.h);
     ctx.globalAlpha = 1; ctx.setLineDash([]); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    it.sc.draw(ctx, it.w, it.h, t, it.S);
+    it.sc.draw(ctx, it.w, it.h, t, it.S, it);
+    if(it.ghost){
+      var left = 1 - (it.hand.beat - it.since) / .35;
+      if(left > 0){ ctx.globalAlpha = left * left; ctx.drawImage(it.ghost, 0, 0, it.w, it.h); ctx.globalAlpha = 1; } else it.ghost = null;
+    }
   }
   function stills(){ items.forEach(function(it){ draw(it, it.sc.still); }); }
 
@@ -781,11 +804,118 @@
       if(!it.vis) return;
       any = true;
       if(!it.t0) it.t0 = now;                          /* every scene starts at its beginning when first seen */
+      if(it.hand && it.hand.on) it.hand.step(now);
       draw(it, ((now - it.t0) / 1000) % it.sc.period);
     });
     if(any && !document.hidden) raf = requestAnimationFrame(frame);
   }
   function kick(){ if(!raf && !still) raf = requestAnimationFrame(frame); }
+
+  /* ---------- the tomography drawing hands its probe over ----------
+     A mouse can press anywhere on the ring and the probe is set down there. A finger
+     takes the grip, so swiping across the drawing still scrolls the page, and a tap
+     sets the probe down at that place. The arrow keys move it one place at a time.
+     Every place it is moved across gives one view, and a scan stays as it was left. */
+  function hands(it){
+    var box = it.c.parentNode, ring = box.querySelector('.ring'), grip = box.querySelector('.grip'), line = box.parentNode.querySelector('.trial');
+    if(!ring || !grip || !line) return;
+    var say = line.querySelector('span'), btn = line.querySelector('button'), N = 24, STEP = TAU / N, TOP = -Math.PI / 2;
+    var held = null, tap = null, last = 0, shown = TOP, spot = '', gone = false;
+
+    var H = it.hand = {
+      on:false, at:TOP, goal:TOP, pace:9, hop:false, beat:1, full:0, seen:[],
+      time: function(){ return H.full ? 6.3 + H.beat - H.full : 5; },                    /* the moment of the drawing this stands for */
+      step: function(now){
+        var dt = Math.min(.05, (now - last) / 1000), gap = H.goal - H.at, by;
+        last = now; H.beat += dt;
+        if(!gap && !H.hop) return;
+        by = Math.abs(gap) < .003 ? gap : clamp(gap * (1 - Math.exp(-dt / .05)), -H.pace * dt, H.pace * dt);
+        if(H.hop){ H.at += by; if(Math.abs(gap - by) < .05) land(); } else sweep(by);
+        value();
+      }
+    };
+    function near(d){ return d - TAU * Math.round(d / TAU); }                             /* the short way round */
+    function take(k){ k = (k % N + N) % N; if(H.seen.indexOf(k) < 0) H.seen.push(k); }
+    function done(){ if(!H.full && H.seen.length === N){ H.full = H.beat; tell(); } }
+    function sweep(by){                                                                   /* along the skin: a view from every place it passes */
+      var d = by < 0 ? -1 : 1, k = Math.round((H.at - TOP) / STEP), end;
+      H.at += by; end = (H.at - TOP) / STEP;
+      for(; d * (end - k) > -.3; k += d) take(k);
+      done();
+    }
+    function land(){ H.hop = false; take(Math.round((H.at - TOP) / STEP)); done(); }      /* set down again: one view */
+    function begin(){                                                                     /* an empty ring, with the probe where it stands */
+      if(!still && it.w){                                                                 /* what was there dissolves */
+        it.ghost = canvas(it.c.width, it.c.height); it.ghost.getContext('2d').drawImage(it.c, 0, 0); it.since = H.beat;
+      }
+      H.on = true; H.at = H.goal = shown; H.seen = []; H.full = 0; H.hop = true;          /* the first view comes when it is set down */
+      tell(); value();
+    }
+    function put(el, words){ if(el.textContent !== words) el.textContent = words; }
+    function tell(){
+      put(say, say.getAttribute(H.full ? 'data-done' : 'data-drag'));
+      put(btn, btn.getAttribute(H.on ? 'data-again' : 'data-start'));
+    }
+    function value(){
+      var i = ((Math.round((H.at - TOP) / STEP) % N) + N) % N + 1, v = grip.getAttribute('data-value').replace('{i}', i).replace('{n}', H.seen.length);
+      if(v === spot) return;
+      spot = v; grip.setAttribute('aria-valuenow', i); grip.setAttribute('aria-valuetext', v);
+    }
+    function move(goal, pace){
+      H.goal = goal; H.pace = pace;
+      if(!still && 'IntersectionObserver' in window){ kick(); return; }
+      if(H.hop){ H.at = H.goal; land(); } else sweep(H.goal - H.at);                      /* no moving pictures: it simply is where it was put */
+      value();
+      if(H.full) H.beat = H.full + 5.2;
+      draw(it, it.sc.still);
+    }
+    function from(e){ var b = ring.getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2; return {a:Math.atan2(y, x), r:Math.hypot(x, y) / b.width}; }
+    function aim(p){ if(p.r > .08) move(H.goal + near(p.a + held.off - H.goal), 9); }     /* right in the middle there is no direction */
+
+    ring.addEventListener('pointerdown', function(e){
+      var finger = e.pointerType === 'touch', on = grip.contains(e.target), p = from(e);
+      tap = finger && !on ? p : null;
+      if(e.button || held || tap) return;
+      if(!H.on || H.full) begin();
+      if(on) land(); else H.hop = true;
+      held = {id:e.pointerId, off:on ? near(H.goal - p.a) : 0};
+      ring.setPointerCapture(e.pointerId); box.classList.add('held');
+      aim(p);
+    });
+    ring.addEventListener('pointermove', function(e){ if(held && e.pointerId === held.id) aim(from(e)); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(n){
+      ring.addEventListener(n, function(e){ if(held && e.pointerId === held.id){ held = null; box.classList.remove('held'); } });
+    });
+    ring.addEventListener('click', function(){
+      if(!tap) return;
+      if(!H.on || H.full) begin();
+      H.hop = true; move(H.goal + near(tap.a - H.goal), 9); tap = null;
+    });
+    grip.addEventListener('keydown', function(e){
+      var d = {ArrowRight:1, ArrowUp:1, ArrowLeft:-1, ArrowDown:-1, PageUp:6, PageDown:-6}[e.key];
+      if(!d || e.ctrlKey || e.metaKey || e.altKey) return;
+      e.preventDefault();
+      if(!H.on || H.full){ begin(); land(); }
+      move(TOP + (Math.round((H.goal - TOP) / STEP) + d) * STEP, 9);
+    });
+    /* the button starts a scan: the probe takes a few views itself, to show how, and waits */
+    btn.addEventListener('click', function(){ begin(); land(); grip.focus({preventScroll:true}); move(TOP + (Math.round((H.at - TOP) / STEP) + 3) * STEP, 1.5); });
+
+    it.refit = function(){
+      var r = it.S.rad, gw = clamp(r * .3, 34, 46), gh = clamp(r * .2, 20, 30), d = 2 * (r * 1.11 + gh);
+      ring.style.width = ring.style.height = d.toFixed(1) + 'px'; ring.style.top = it.S.cy.toFixed(1) + 'px';
+      grip.style.width = gw + 'px'; grip.style.height = gh + 'px'; grip.style.margin = -gh / 2 + 'px 0 0 ' + -gw / 2 + 'px';
+      it.reach = r * 1.11 + gh / 2 - 1;
+    };
+    it.place = function(a, show){
+      shown = a;
+      grip.style.transform = 'translate(' + (Math.cos(a) * it.reach).toFixed(2) + 'px,' + (Math.sin(a) * it.reach).toFixed(2) + 'px) rotate(' + (a - TOP).toFixed(4) + 'rad)';
+      grip.style.opacity = show.toFixed(3);
+      if((show < .05) !== gone){ gone = !gone; box.classList.toggle('gone', gone); }
+    };
+    tell(); value(); line.classList.add('on');
+  }
+  items.forEach(function(it){ if(it.sc === SCENES.tomo) hands(it); });
 
   function start(){
     if(still || !('IntersectionObserver' in window)){
